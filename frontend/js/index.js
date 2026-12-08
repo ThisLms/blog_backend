@@ -26,7 +26,12 @@ fetch("https://api.moonlog.dev/posts")
             author.textContent = `投稿者 · ${post.user_name}`;
 
             const title = document.createElement("h3");
-            title.textContent = post.title;
+            const link = document.createElement("a");
+
+            link.href = `/pages/posts/detail.html?post_id=${post.post_id}`;
+            link.textContent = post.title;
+
+            title.append(link);
 
             const info = document.createElement("div");
             info.className = "post-info";
