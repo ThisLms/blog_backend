@@ -1,4 +1,18 @@
-from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag
+from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list
+
+def service_get_list():
+    result = get_post_list()
+
+    if not result:
+        return {
+            "result" : result
+            ,"not_exist_flag" : True
+        }
+
+    return {
+        "result" : result
+        ,"not_exist_flag" : False
+    }
 
 def service_post_register(data,user_id):
     # 입력 받은 값 검사

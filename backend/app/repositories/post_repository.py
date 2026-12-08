@@ -148,3 +148,48 @@ def connect_post_tag(conn,post_id,tag):
         if cursor is not None:
             cursor.close()
 #############################
+
+def get_post_list():
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_connect()
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                u.user_id,
+                p.post_id,
+                u.user_name,
+                p.title,
+                p.views,
+                p.is_notice,
+                DATE(p.created_at) as created_at
+            FROM
+                users as u INNER JOIN post as p
+            ON
+                u.user_id = p.user_id
+            WHERE
+                p.is_notice = 0
+            ORDER BY 
+                p.created_at DESC,
+                p.post_id DESC 
+            LIMIT
+                5;
+        """
+
+        cursor.execute(sql)
+
+        result = cursor.fetchall()
+
+        return result
+    except Exception as e:
+        logger.exception("投稿一覧の取り出しに失敗しました。")
+        raise
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if conn is not None:
+            conn.close()

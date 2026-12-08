@@ -1,10 +1,26 @@
 from fastapi import APIRouter,HTTPException,Header
 
 from app.schemas.post import PostRequest
-from app.services.post_service import service_post_register
+from app.services.post_service import service_post_register,service_get_list
 from app.services.auth_service import service_verify
 
 router = APIRouter()
+
+# indexメニューに表示する投稿一覧を取得
+@router.get("")
+def router_get_list():
+    result = service_get_list()
+
+    if result["not_exist_flag"] == True:
+        return {
+            "posts": [],
+            "message" : "まだ投稿が登録されていません。"
+        }
+    elif result["not_exist_flag"] == False:
+        return {
+            "posts" : result["result"]
+            ,"message" : ""
+        }
 
 @router.post("", status_code=201)
 def router_post_register(data: PostRequest,authorization : str | None = Header(default=None)):
