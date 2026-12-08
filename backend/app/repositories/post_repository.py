@@ -159,24 +159,32 @@ def get_post_list():
 
         sql = """
             SELECT
-                u.user_id,
+                p.user_id,
                 p.post_id,
                 u.user_name,
                 p.title,
                 p.views,
                 p.is_notice,
-                DATE(p.created_at) as created_at
-            FROM
-                users as u INNER JOIN post as p
-            ON
-                u.user_id = p.user_id
-            WHERE
-                p.is_notice = 0
-            ORDER BY 
+                DATE(p.created_at) AS created_at,
+                t.tag_id,
+                t.tag_name
+            FROM (
+                SELECT *
+                FROM post
+                WHERE is_notice = 0
+                ORDER BY created_at DESC, post_id DESC
+                LIMIT 5
+            ) AS p
+            INNER JOIN users AS u
+                ON u.user_id = p.user_id
+            LEFT JOIN post_tags AS pt
+                ON pt.post_id = p.post_id
+            LEFT JOIN tags AS t
+                ON t.tag_id = pt.tag_id
+            ORDER BY
                 p.created_at DESC,
-                p.post_id DESC 
-            LIMIT
-                5;
+                p.post_id DESC,
+                t.tag_id;
         """
 
         cursor.execute(sql)

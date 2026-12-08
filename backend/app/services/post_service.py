@@ -2,16 +2,32 @@ from app.repositories.post_repository import transaction,save_post,search_tag,sa
 
 def service_get_list():
     result = get_post_list()
+    posts = {}
 
-    if not result:
-        return {
-            "result" : result
-            ,"not_exist_flag" : True
-        }
+    for row in result:
+        post_id = row["post_id"]
+
+        if post_id not in posts:
+            posts[post_id] = {
+                "user_id": row["user_id"],
+                "post_id": post_id,
+                "user_name": row["user_name"],
+                "title": row["title"],
+                "views": row["views"],
+                "is_notice": row["is_notice"],
+                "created_at": row["created_at"],
+                "tags": [],
+            }
+
+        if row["tag_id"] is not None:
+            posts[post_id]["tags"].append({
+                "tag_id": row["tag_id"],
+                "tag_name": row["tag_name"],
+            })
 
     return {
-        "result" : result
-        ,"not_exist_flag" : False
+        "result": list(posts.values()),
+        "not_exist_flag": not posts,
     }
 
 def service_post_register(data,user_id):

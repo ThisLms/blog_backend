@@ -31,6 +31,13 @@ fetch("https://api.moonlog.dev/posts")
             const info = document.createElement("div");
             info.className = "post-info";
 
+            for (const tag of post.tags) {
+                const tagElement = document.createElement("span");
+                tagElement.className = "tag";
+                tagElement.textContent = tag.tag_name;
+                info.append(tagElement);
+            }
+
             const createdAt = document.createElement("time");
             createdAt.dateTime = post.created_at;
             createdAt.textContent = post.created_at;
