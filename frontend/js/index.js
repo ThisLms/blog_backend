@@ -43,7 +43,7 @@ fetch("https://api.moonlog.dev/posts")
             createdAt.textContent = post.created_at;
 
             const views = document.createElement("span");
-            views.textContent = `閲覧数 ${post.views}`;
+            views.textContent = `views ${post.views}`;
 
             info.append(createdAt, views);
             article.append(author, title, info);
