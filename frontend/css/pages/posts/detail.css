@@ -1,0 +1,304 @@
+/* 게시글 상세 페이지 */
+.post-detail-page {
+    min-width: 0;
+    color: var(--text);
+}
+
+.post-detail-page [hidden] {
+    display: none !important;
+}
+
+/* 목록으로 돌아가기 */
+.post-detail-page .post-detail-navigation {
+    margin-bottom: 20px;
+}
+
+.post-detail-page .post-detail-navigation a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.post-detail-page .post-detail-navigation a:hover {
+    color: var(--accent);
+}
+
+/* 로딩과 오류 */
+.post-detail-page #post-detail-status,
+.post-detail-page #post-detail-error {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page #post-detail-status {
+    color: var(--muted);
+}
+
+.post-detail-page #post-detail-error {
+    color: #ff9b9b;
+}
+
+/* 게시글 카드 */
+.post-detail-page .post-detail-article {
+    margin: 0;
+    padding: clamp(20px, 4vw, 35px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page .post-detail-article:hover {
+    border-color: var(--line);
+    background-color: var(--panel);
+}
+
+.post-detail-page .post-detail-heading {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.post-detail-page #post-detail-notice {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background-color: var(--panel2);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.post-detail-page #post-detail-title {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page .post-detail-author {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.post-detail-page #post-detail-author-name {
+    margin-left: 6px;
+    color: var(--text);
+}
+
+/* 작성일, 수정일, 조회수 */
+.post-detail-page .post-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.post-detail-page .post-detail-meta > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.post-detail-page .post-detail-meta dt,
+.post-detail-page .post-detail-meta dd {
+    margin: 0;
+}
+
+/* 태그 */
+.post-detail-page .post-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.post-detail-page .post-detail-tags > li {
+    max-width: 100%;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background-color: var(--panel2);
+    color: var(--aqua);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Markdown 본문 */
+.post-detail-page .post-detail-content {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page .post-detail-content > :first-child {
+    margin-top: 0;
+}
+
+.post-detail-page .post-detail-content > :last-child {
+    margin-bottom: 0;
+}
+
+.post-detail-page .post-detail-content h1,
+.post-detail-page .post-detail-content h2,
+.post-detail-page .post-detail-content h3,
+.post-detail-page .post-detail-content h4,
+.post-detail-page .post-detail-content h5,
+.post-detail-page .post-detail-content h6 {
+    margin: 1.5em 0 0.6em;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.post-detail-page .post-detail-content h1 {
+    font-size: 28px;
+}
+
+.post-detail-page .post-detail-content h2 {
+    font-size: 24px;
+}
+
+.post-detail-page .post-detail-content h1,
+.post-detail-page .post-detail-content h2 {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.post-detail-page .post-detail-content h3 {
+    font-size: 20px;
+}
+
+.post-detail-page .post-detail-content h4 {
+    font-size: 17px;
+}
+
+.post-detail-page .post-detail-content h5,
+.post-detail-page .post-detail-content h6 {
+    font-size: 15px;
+}
+
+.post-detail-page .post-detail-content p,
+.post-detail-page .post-detail-content ul,
+.post-detail-page .post-detail-content ol {
+    margin: 0 0 18px;
+}
+
+.post-detail-page .post-detail-content ul,
+.post-detail-page .post-detail-content ol {
+    padding-left: 26px;
+}
+
+.post-detail-page .post-detail-content li + li {
+    margin-top: 5px;
+}
+
+.post-detail-page .post-detail-content li > ul,
+.post-detail-page .post-detail-content li > ol {
+    margin: 8px 0 0;
+}
+
+.post-detail-page .post-detail-content a {
+    color: var(--aqua);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.post-detail-page .post-detail-content code {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background-color: var(--bg);
+    font: 13px/1.6 Consolas, "Courier New", monospace;
+}
+
+.post-detail-page .post-detail-content pre {
+    margin: 0 0 18px;
+    padding: 16px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--bg);
+}
+
+.post-detail-page .post-detail-content pre code {
+    padding: 0;
+    background: transparent;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.post-detail-page .post-detail-content blockquote {
+    margin: 0 0 18px;
+    padding: 10px 16px;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+}
+
+.post-detail-page .post-detail-content blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.post-detail-page .post-detail-content img,
+.post-detail-page .post-detail-content video {
+    max-width: 100%;
+    height: auto;
+}
+
+.post-detail-page .post-detail-content table {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 18px;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+.post-detail-page .post-detail-content th,
+.post-detail-page .post-detail-content td {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+.post-detail-page .post-detail-content th {
+    background-color: var(--panel2);
+    font-weight: 600;
+}
+
+.post-detail-page .post-detail-content hr {
+    margin: 26px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.post-detail-page .post-detail-content input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+/* 키보드 포커스 */
+.post-detail-page a:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+/* 좁은 화면의 공통 레이아웃 조정 */
+@media (max-width: 800px) {
+    .layout:has(> .post-detail-page) {
+        flex-direction: column;
+    }
+
+    .layout:has(> .post-detail-page) > #sidebar {
+        width: 100%;
+    }
+
+    .layout > .post-detail-page {
+        width: 100%;
+    }
+}

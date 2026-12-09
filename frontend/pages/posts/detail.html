@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿詳細 | MoonLog</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/posts/detail.css">
+</head>
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="post-detail-page">
+            <nav class="post-detail-navigation" aria-label="投稿ナビゲーション">
+                <a href="../../index.html">← ホームへ</a>
+            </nav>
+
+            <p id="post-detail-status" role="status" aria-live="polite">
+                投稿を読み込んでいます。
+            </p>
+
+            <p id="post-detail-error" role="alert" hidden></p>
+
+            <article
+                id="post-detail-article"
+                class="post-detail-article"
+                aria-labelledby="post-detail-title"
+                hidden
+            >
+                <div class="post-detail-heading">
+                    <span id="post-detail-notice" hidden>お知らせ</span>
+
+                    <h1 id="post-detail-title"></h1>
+
+                    <p class="post-detail-author">
+                        投稿者
+                        <span id="post-detail-author-name"></span>
+                    </p>
+
+                    <dl class="post-detail-meta">
+                        <div>
+                            <dt>公開日</dt>
+                            <dd>
+                                <time id="post-detail-created-at"></time>
+                            </dd>
+                        </div>
+
+                        <div id="post-detail-updated-row" hidden>
+                            <dt>更新日</dt>
+                            <dd>
+                                <time id="post-detail-updated-at"></time>
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>閲覧数</dt>
+                            <dd id="post-detail-views"></dd>
+                        </div>
+                    </dl>
+
+                    <ul
+                        id="post-detail-tags"
+                        class="post-detail-tags"
+                        aria-label="投稿タグ"
+                        hidden
+                    ></ul>
+                </div>
+
+                <div
+                    id="post-detail-content"
+                    class="post-detail-content"
+                ></div>
+            </article>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+</body>
+</html>
