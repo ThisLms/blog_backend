@@ -1,6 +1,20 @@
-from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list,get_post_detail,get_post_author
+from app.repositories.post_repository import (
+    transaction
+    ,save_post
+    ,search_tag
+    ,save_tag
+    ,connect_post_tag
+    ,get_post_list
+    ,get_post_detail
+    ,get_post_author
+    ,get_post_for_change
+    ,get_post_tag_names
+    ,update_post_content
+    ,delete_post_tag_links
+    ,delete_post_record
+    )
 
-def service_get_list(page=1, page_size=5, tag=None, is_notice=0):
+def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
     tag = tag.strip() if tag else None
     tag = tag or None
 
@@ -9,6 +23,7 @@ def service_get_list(page=1, page_size=5, tag=None, is_notice=0):
         page_size,
         tag,
         is_notice=is_notice,
+        user_id=user_id
     )
 
     posts = {}
@@ -119,3 +134,110 @@ def service_post_register(data, user_id):
         "post_id": post_id,
         "flag": True,
     }
+
+def service_get_post_editor(post_id, user_id):
+    with transaction() as conn:
+        post = get_post_for_change(conn, post_id)
+
+        if post is None:
+            return {
+                "flag": False
+                ,"error_code": "E009"
+                }
+
+        if post["user_id"] != user_id:
+            return {
+                "flag": False
+                ,"error_code": "E007"
+                }
+
+        return {
+            "flag": True,
+            "post": {
+                "post_id": post["post_id"],
+                "title": post["title"],
+                "content": post["content"],
+                "tags": get_post_tag_names(conn, post_id),
+            },
+        }
+
+def service_update_post(post_id, data, user_id):
+    title = data.title.strip()
+    content = data.content
+
+    if not title or not content.strip():
+        return {
+            "flag": False
+            ,"error_code": "E015"
+            }
+
+    tags = [tag.strip() for tag in data.tags]
+    tags = [tag for tag in tags if tag]
+
+    if any(len(tag) > 10 for tag in tags):
+        return {
+            "flag": False
+            ,"error_code": "E016"
+            }
+
+    with transaction() as conn:
+        post = get_post_for_change(conn, post_id)
+
+        if post is None:
+            return {
+                "flag": False
+                ,"error_code": "E009"
+                }
+
+        if post["user_id"] != user_id:
+            return {
+                "flag": False
+                ,"error_code": "E007"
+                }
+
+        update_post_content(conn, post_id, title, content)
+
+        tag_ids = set()
+
+        for tag in tags:
+            existing = search_tag(conn, tag)
+
+            if existing is not None:
+                tag_id = existing["tag_id"]
+            else:
+                tag_id = save_tag(conn, tag)
+
+            tag_ids.add(tag_id)
+
+        delete_post_tag_links(conn, post_id)
+
+        for tag_id in tag_ids:
+            connect_post_tag(conn, post_id, tag_id)
+
+    return {
+        "flag": True
+        ,"post_id": post_id
+        }
+
+
+def service_delete_post(post_id, user_id):
+    with transaction() as conn:
+        post = get_post_for_change(conn, post_id)
+
+        if post is None:
+            return {
+                "flag": False
+                ,"error_code": "E009"
+                }
+
+        if post["user_id"] != user_id:
+            return {
+                "flag": False
+                ,"error_code": "E007"
+                }
+
+        delete_post_record(conn, post_id)
+
+    return {
+        "flag": True
+        }

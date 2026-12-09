@@ -174,13 +174,21 @@ def get_post_author(conn, user_id):
         if cursor is not None:
             cursor.close()
 
-def get_post_list(page=1, page_size=5, tag=None, is_notice=0):
+def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
     conn = None
     cursor = None
 
     offset = (page - 1) * page_size
-    conditions = "p.is_notice = %s"
-    parameters = [is_notice]
+    conditions = "1 = 1"
+    parameters = []
+
+    if is_notice is not None:
+        conditions += " AND p.is_notice = %s"
+        parameters.append(is_notice)
+
+    if user_id is not None:
+        conditions += " AND p.user_id = %s"
+        parameters.append(user_id)
 
     if tag is not None:
         conditions += """
@@ -337,3 +345,120 @@ def get_post_detail(post_id):
         finally:
             if cursor is not None:
                 cursor.close()
+
+def get_post_for_change(conn, post_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT post_id, user_id, title, content
+            FROM post
+            WHERE post_id = %s
+            FOR UPDATE;
+        """
+
+        cursor.execute(sql,(post_id,))
+
+        return cursor.fetchone()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def get_post_tag_names(conn, post_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT t.tag_name
+            FROM post_tags AS pt
+            INNER JOIN tags AS t
+                ON t.tag_id = pt.tag_id
+            WHERE pt.post_id = %s
+            ORDER BY t.tag_id;
+        """
+
+        cursor.execute(sql,(post_id,))
+
+        return [row["tag_name"] for row in cursor.fetchall()]
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+def update_post_content(conn, post_id, title, content):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            UPDATE post
+            SET
+                title = %s,
+                content = %s,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE post_id = %s;
+        """
+
+        cursor.execute(sql,(title, content, post_id))
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def delete_post_tag_links(conn, post_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            DELETE FROM post_tags
+            WHERE post_id = %s;
+        """
+
+        cursor.execute(sql, (post_id,))
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def delete_post_record(conn, post_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql_comment = """
+            DELETE FROM comment
+            WHERE post_id = %s;
+        """
+
+        sql_post_tags = """
+            DELETE FROM post_tags
+            WHERE post_id = %s;
+        """
+
+        sql_post = """
+            DELETE FROM post
+            WHERE post_id = %s;
+        """
+
+        # 現在のcommentテーブルはpost削除時のCASCADEがないため先に削除
+        cursor.execute(sql_comment, (post_id,))
+
+        cursor.execute(sql_post_tags, (post_id,))
+
+        cursor.execute(sql_post, (post_id,))
+
+    finally:
+        if cursor is not None:
+            cursor.close()

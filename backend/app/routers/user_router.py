@@ -1,9 +1,10 @@
-from fastapi import APIRouter,HTTPException,Header,Response
+from fastapi import APIRouter,HTTPException,Header,Response,Query
 
 
 from app.schemas.signup import SignupRequest
 from app.services.user_service import service_signup,service_get_profile
 from app.services.auth_service import service_verify
+from app.services.post_service import service_get_list
 
 router = APIRouter()
 
@@ -38,6 +39,46 @@ def router_get_profile(
 
     response.headers["Cache-Control"] = "no-store"
     return profile
+
+@router.get("/me/posts")
+def router_get_my_posts(
+    response: Response,
+    page: int = Query(default=1, ge=1, le=1_000_000),
+    authorization: str | None = Header(default=None),
+):
+    auth_result = service_verify(authorization)
+
+    if not auth_result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=auth_result["status"],
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    # 삭제된 계정의 남은 액세스 토큰도 거절
+    if service_get_profile(auth_result["user_id"]) is None:
+        raise HTTPException(
+            status_code=401,
+            detail="invalid",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    result = service_get_list(
+        page=page,
+        page_size=5,
+        is_notice=None,
+        user_id=auth_result["user_id"],
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return {
+        "posts": result["result"],
+        "total": result["total"],
+    }
 
 @router.post("/")
 def router_join_member(data: SignupRequest):

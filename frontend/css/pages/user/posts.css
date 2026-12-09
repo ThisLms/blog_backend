@@ -1,0 +1,144 @@
+.my-posts-page {
+    min-width: 0;
+    color: var(--text);
+}
+
+.my-posts-page [hidden] {
+    display: none !important;
+}
+
+.my-posts-page .my-posts-back {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.my-posts-page h2 {
+    margin: 16px 0 24px;
+    font-size: 28px;
+}
+
+.my-posts-page #my-posts-status {
+    color: var(--muted);
+}
+
+.my-posts-page #my-posts-error,
+.my-posts-page #my-post-edit-error {
+    color: #ff9b9b;
+    overflow-wrap: anywhere;
+}
+
+.my-posts-page article {
+    overflow-wrap: anywhere;
+}
+
+.my-posts-page .my-posts-actions,
+.my-posts-page #my-posts-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.my-posts-page #my-posts-pagination {
+    justify-content: center;
+    margin-top: 26px;
+}
+
+.my-posts-page button,
+.my-posts-page #my-posts-pagination a {
+    padding: 9px 15px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel2);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.my-posts-page button:hover,
+.my-posts-page #my-posts-pagination a:hover {
+    border-color: var(--accent);
+}
+
+.my-posts-page button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+}
+
+.my-posts-page .my-post-delete {
+    color: #ff9b9b;
+}
+
+.my-posts-page #my-post-edit-save {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.my-posts-page #my-post-edit-dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: clamp(20px, 4vw, 30px);
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+}
+
+.my-posts-page #my-post-edit-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+.my-posts-page #my-post-edit-form h3 {
+    margin: 0 0 20px;
+}
+
+.my-posts-page #my-post-edit-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+}
+
+.my-posts-page #my-post-edit-form input,
+.my-posts-page #my-post-edit-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.my-posts-page #my-post-edit-form textarea {
+    resize: vertical;
+    font-family: Consolas, monospace;
+}
+
+.my-posts-page #my-post-edit-tags-help {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.my-posts-page a:focus-visible,
+.my-posts-page button:focus-visible,
+.my-posts-page input:focus-visible,
+.my-posts-page textarea:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    .layout:has(> .my-posts-page) {
+        flex-direction: column;
+    }
+
+    .layout:has(> .my-posts-page) > #sidebar,
+    .layout > .my-posts-page {
+        width: 100%;
+    }
+}

@@ -1,10 +1,41 @@
 from fastapi import APIRouter,HTTPException,Header,Path,Query,Response
 
-from app.schemas.post import PostRequest
-from app.services.post_service import service_post_register,service_get_list,service_get_post_detail
+from app.schemas.post import PostRequest,PostEditRequest
+from app.services.post_service import service_post_register,service_get_list,service_get_post_detail,service_get_post_editor,service_update_post,service_delete_post
 from app.services.auth_service import service_verify
 
 router = APIRouter()
+
+def get_authenticated_user_id(authorization):
+    result = service_verify(authorization)
+
+    if not result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=result["status"],
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    return result["user_id"]
+
+
+def check_post_operation(result):
+    if result["flag"]:
+        return
+
+    errors = {
+        "E009": (404, "投稿が見つかりませんでした。"),
+        "E007": (403, "この投稿を操作する権限がありません。"),
+        "E015": (422, "タイトルと本文を入力してください。"),
+        "E016": (422, "タグは各10文字以内で入力してください。"),
+    }
+
+    status_code, message = errors.get(
+        result["error_code"],
+        (500, "投稿の処理に失敗しました。"),
+    )
+
+    raise HTTPException(status_code=status_code, detail=message)
 
 # indexメニューに表示する投稿一覧を取得
 @router.get("")
@@ -105,3 +136,41 @@ def router_post_register(
         )
 
     return result
+
+@router.get("/{post_id}/edit")
+def router_get_post_editor(
+    response: Response,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    user_id = get_authenticated_user_id(authorization)
+    result = service_get_post_editor(post_id, user_id)
+    check_post_operation(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["post"]
+
+
+@router.patch("/{post_id}")
+def router_update_post(
+    data: PostEditRequest,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    user_id = get_authenticated_user_id(authorization)
+    result = service_update_post(post_id, data, user_id)
+    check_post_operation(result)
+
+    return result
+
+
+@router.delete("/{post_id}", status_code=204)
+def router_delete_post(
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    user_id = get_authenticated_user_id(authorization)
+    result = service_delete_post(post_id, user_id)
+    check_post_operation(result)
+
+    return Response(status_code=204)
