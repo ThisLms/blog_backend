@@ -278,47 +278,62 @@ def get_post_list(page=1, page_size=5, tag=None, is_notice=0):
             conn.close()
 
 def get_post_detail(post_id):
-    conn = None
-    cursor = None
+    with transaction() as conn:
+        cursor = None
 
-    try:
-        conn = get_connect()
-        cursor = conn.cursor()
+        try:
+            cursor = conn.cursor()
 
-        sql = """
-            SELECT
-                p.post_id,
-                u.user_name,
-                p.title,
-                p.content,
-                p.views,
-                p.is_notice,
-                p.created_at,
-                p.updated_at,
-                t.tag_id,
-                t.tag_name
-            FROM post AS p
-            INNER JOIN users AS u
-                ON u.user_id = p.user_id
-            LEFT JOIN post_tags AS pt
-                ON pt.post_id = p.post_id
-            LEFT JOIN tags AS t
-                ON t.tag_id = pt.tag_id
-            WHERE p.post_id = %s
-            ORDER BY t.tag_id;
-        """
+            # 조회수 증가 시 게시글 수정 시각은 유지
+            update_sql = """
+                UPDATE post
+                SET
+                    views = COALESCE(views, 0) + 1,
+                    updated_at = updated_at
+                WHERE post_id = %s;
+            """
 
-        cursor.execute(sql,(post_id,))
+            cursor.execute(update_sql, (post_id,))
 
-        result = cursor.fetchall()
+            # 존재하지 않는 게시글
+            if cursor.rowcount == 0:
+                return []
 
-        return result
-    except Exception as e:
-        logger.exception("該当する投稿が見つかりませんでした。")
-        raise
-    finally:
-        if cursor is not None:
-            cursor.close()
+            select_sql = """
+                SELECT
+                    p.post_id,
+                    u.user_name,
+                    p.title,
+                    p.content,
+                    p.views,
+                    p.is_notice,
+                    p.created_at,
+                    p.updated_at,
+                    t.tag_id,
+                    t.tag_name
+                FROM post AS p
+                INNER JOIN users AS u
+                    ON u.user_id = p.user_id
+                LEFT JOIN post_tags AS pt
+                    ON pt.post_id = p.post_id
+                LEFT JOIN tags AS t
+                    ON t.tag_id = pt.tag_id
+                WHERE p.post_id = %s
+                ORDER BY t.tag_id;
+            """
 
-        if conn is not None:
-            conn.close()
+            cursor.execute(select_sql, (post_id,))
+            rows = cursor.fetchall()
+
+            if not rows:
+                raise RuntimeError("投稿の詳細情報を取得できませんでした。")
+
+            return rows
+
+        except Exception:
+            logger.exception("投稿詳細の取得に失敗しました。")
+            raise
+
+        finally:
+            if cursor is not None:
+                cursor.close()

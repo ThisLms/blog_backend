@@ -23,7 +23,10 @@ async function initPostDetailPage() {
         }
 
         const response = await fetch(
-            `https://api.moonlog.dev/posts/${encodeURIComponent(postId)}`
+            `https://api.moonlog.dev/posts/${encodeURIComponent(postId)}`,
+            {
+                cache: "no-store",
+            }
         );
 
         if (response.status === 404) {

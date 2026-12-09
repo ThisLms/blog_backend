@@ -1,4 +1,4 @@
-from fastapi import APIRouter,HTTPException,Header,Path,Query
+from fastapi import APIRouter,HTTPException,Header,Path,Query,Response
 
 from app.schemas.post import PostRequest
 from app.services.post_service import service_post_register,service_get_list,service_get_post_detail
@@ -43,14 +43,20 @@ def router_get_notices():
 
 # post詳細
 @router.get("/{post_id}")
-def router_get_post_detail(post_id: int = Path(gt=0)):
+def router_get_post_detail(
+    response: Response,
+    post_id: int = Path(gt=0),
+):
     result = service_get_post_detail(post_id)
 
     if result is None:
         raise HTTPException(
             status_code=404,
-            detail="投稿が見つかりませんでした。"
+            detail="投稿が見つかりませんでした。",
+            headers={"Cache-Control": "no-store"},
         )
+
+    response.headers["Cache-Control"] = "no-store"
 
     return result
 
