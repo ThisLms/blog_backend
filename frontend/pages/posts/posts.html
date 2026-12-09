@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿一覧 | MoonLog</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/posts/posts.css">
+</head>
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="post-list-page">
+            <div class="post-list-heading">
+                <h2 id="post-list-title">投稿一覧</h2>
+                <a class="post-list-write" href="./post.html">投稿する</a>
+            </div>
+
+            <p id="post-list-status" role="status" aria-live="polite">
+                読み込み中です。
+            </p>
+
+            <p id="post-list-error" role="alert" hidden></p>
+
+            <section
+                id="post-list-items"
+                aria-labelledby="post-list-title"
+            ></section>
+
+            <nav
+                id="post-list-pagination"
+                class="post-list-pagination"
+                aria-label="投稿一覧のページ切り替え"
+                hidden
+            >
+                <a id="post-list-prev" hidden>← 前へ</a>
+                <span id="post-list-page-info"></span>
+                <a id="post-list-next" hidden>次へ →</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/posts/posts.js"></script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list,get_post_detail
 
-def service_get_list():
-    result = get_post_list()
+def service_get_list(page=1, page_size=5, tag=None):
+    tag = tag.strip() if tag else None
+    tag = tag or None
+
+    result = get_post_list(page, page_size, tag)
     posts = {}
 
-    for row in result:
+    for row in result["rows"]:
         post_id = row["post_id"]
 
         if post_id not in posts:
@@ -27,6 +30,7 @@ def service_get_list():
 
     return {
         "result": list(posts.values()),
+        "total": result["total"],
         "not_exist_flag": not posts,
     }
 

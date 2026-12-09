@@ -149,15 +149,47 @@ def connect_post_tag(conn,post_id,tag):
             cursor.close()
 #############################
 
-def get_post_list():
+def get_post_list(page=1, page_size=5, tag=None):
     conn = None
     cursor = None
+
+    offset = (page - 1) * page_size
+    conditions = "p.is_notice = 0"
+    parameters = []
+
+    if tag is not None:
+        conditions += """
+            AND EXISTS (
+                SELECT 1
+                FROM post_tags AS filter_pt
+                INNER JOIN tags AS filter_t
+                    ON filter_t.tag_id = filter_pt.tag_id
+                WHERE filter_pt.post_id = p.post_id
+                  AND filter_t.tag_name = %s
+            )
+        """
+        parameters.append(tag)
 
     try:
         conn = get_connect()
         cursor = conn.cursor()
 
-        sql = """
+        # 전체 개수와 목록을 같은 데이터 스냅샷에서 조회
+        cursor.execute(
+            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"
+        )
+        conn.begin()
+
+        count_sql = f"""
+            SELECT COUNT(*) AS total
+            FROM post AS p
+            WHERE {conditions}
+        """
+
+        cursor.execute(count_sql, tuple(parameters))
+        total = cursor.fetchone()["total"]
+
+        list_sql = f"""
             SELECT
                 p.user_id,
                 p.post_id,
@@ -169,11 +201,17 @@ def get_post_list():
                 t.tag_id,
                 t.tag_name
             FROM (
-                SELECT *
-                FROM post
-                WHERE is_notice = 0
-                ORDER BY created_at DESC, post_id DESC
-                LIMIT 5
+                SELECT
+                    p.post_id,
+                    p.user_id,
+                    p.title,
+                    p.views,
+                    p.is_notice,
+                    p.created_at
+                FROM post AS p
+                WHERE {conditions}
+                ORDER BY p.created_at DESC, p.post_id DESC
+                LIMIT %s OFFSET %s
             ) AS p
             INNER JOIN users AS u
                 ON u.user_id = p.user_id
@@ -184,17 +222,29 @@ def get_post_list():
             ORDER BY
                 p.created_at DESC,
                 p.post_id DESC,
-                t.tag_id;
+                t.tag_id
         """
 
-        cursor.execute(sql)
+        cursor.execute(
+            list_sql,
+            (*parameters, page_size, offset),
+        )
+        rows = cursor.fetchall()
 
-        result = cursor.fetchall()
+        conn.commit()
 
-        return result
-    except Exception as e:
+        return {
+            "rows": rows,
+            "total": total,
+        }
+
+    except Exception:
+        if conn is not None:
+            conn.rollback()
+
         logger.exception("投稿一覧の取り出しに失敗しました。")
         raise
+
     finally:
         if cursor is not None:
             cursor.close()

@@ -1,4 +1,4 @@
-from fastapi import APIRouter,HTTPException,Header,Path
+from fastapi import APIRouter,HTTPException,Header,Path,Query
 
 from app.schemas.post import PostRequest
 from app.services.post_service import service_post_register,service_get_list,service_get_post_detail
@@ -8,19 +8,21 @@ router = APIRouter()
 
 # indexメニューに表示する投稿一覧を取得
 @router.get("")
-def router_get_list():
-    result = service_get_list()
+def router_get_list(
+    page: int = Query(default=1, ge=1, le=1_000_000),
+    page_size: int = Query(default=5, ge=5, le=5),
+    tag: str | None = Query(default=None, max_length=50),
+):
+    result = service_get_list(page, page_size, tag)
 
-    if result["not_exist_flag"] == True:
-        return {
-            "posts": [],
-            "message" : "まだ投稿が登録されていません。"
-        }
-    elif result["not_exist_flag"] == False:
-        return {
-            "posts" : result["result"]
-            ,"message" : ""
-        }
+    return {
+        "posts": result["result"],
+        "total": result["total"],
+        "message": (
+            "該当する投稿がありません。"
+            if result["not_exist_flag"] else ""
+        ),
+    }
 
 # post詳細
 @router.get("/{post_id}")
