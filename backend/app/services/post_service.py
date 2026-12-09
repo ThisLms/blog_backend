@@ -1,4 +1,4 @@
-from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list
+from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list,get_post_detail
 
 def service_get_list():
     result = get_post_list()
@@ -28,6 +28,33 @@ def service_get_list():
     return {
         "result": list(posts.values()),
         "not_exist_flag": not posts,
+    }
+
+def service_get_post_detail(post_id):
+    result = get_post_detail(post_id)
+
+    if not result:
+        return None
+
+    post = result[0]
+
+    return {
+        "post_id": post["post_id"],
+        "user_name": post["user_name"],
+        "title": post["title"],
+        "content": post["content"],
+        "views": post["views"],
+        "is_notice": post["is_notice"],
+        "created_at": post["created_at"],
+        "updated_at": post["updated_at"],
+        "tags": [
+            {
+                "tag_id": row["tag_id"],
+                "tag_name": row["tag_name"],
+            }
+            for row in result
+            if row["tag_id"] is not None
+        ],
     }
 
 def service_post_register(data,user_id):

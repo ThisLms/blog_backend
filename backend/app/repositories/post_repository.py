@@ -201,3 +201,49 @@ def get_post_list():
 
         if conn is not None:
             conn.close()
+
+def get_post_detail(post_id):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_connect()
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                p.post_id,
+                u.user_name,
+                p.title,
+                p.content,
+                p.views,
+                p.is_notice,
+                p.created_at,
+                p.updated_at,
+                t.tag_id,
+                t.tag_name
+            FROM post AS p
+            INNER JOIN users AS u
+                ON u.user_id = p.user_id
+            LEFT JOIN post_tags AS pt
+                ON pt.post_id = p.post_id
+            LEFT JOIN tags AS t
+                ON t.tag_id = pt.tag_id
+            WHERE p.post_id = %s
+            ORDER BY t.tag_id;
+        """
+
+        cursor.execute(sql,(post_id,))
+
+        result = cursor.fetchall()
+
+        return result
+    except Exception as e:
+        logger.exception("該当する投稿が見つかりませんでした。")
+        raise
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if conn is not None:
+            conn.close()
