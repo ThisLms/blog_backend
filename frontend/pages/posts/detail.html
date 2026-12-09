@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/posts/detail.css">
 </head>
+
 <body>
     <header id="header"></header>
 
@@ -24,12 +26,7 @@
 
             <p id="post-detail-error" role="alert" hidden></p>
 
-            <article
-                id="post-detail-article"
-                class="post-detail-article"
-                aria-labelledby="post-detail-title"
-                hidden
-            >
+            <article id="post-detail-article" class="post-detail-article" aria-labelledby="post-detail-title" hidden>
                 <div class="post-detail-heading">
                     <span id="post-detail-notice" hidden>お知らせ</span>
 
@@ -61,24 +58,20 @@
                         </div>
                     </dl>
 
-                    <ul
-                        id="post-detail-tags"
-                        class="post-detail-tags"
-                        aria-label="投稿タグ"
-                        hidden
-                    ></ul>
+                    <ul id="post-detail-tags" class="post-detail-tags" aria-label="投稿タグ" hidden></ul>
                 </div>
 
-                <div
-                    id="post-detail-content"
-                    class="post-detail-content"
-                ></div>
+                <div id="post-detail-content" class="post-detail-content"></div>
             </article>
         </main>
     </div>
 
     <footer id="footer"></footer>
 
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/posts/detail.js"></script>
 </body>
+
 </html>
