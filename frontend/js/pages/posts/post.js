@@ -19,6 +19,25 @@ async function initPostPage() {
     const postWritePreview = document.querySelector('#post-write-preview');
     const postWriteSubmit = document.querySelector('#post-write-submit');
 
+    const postWriteNoticeField =
+        document.getElementById("post-write-notice-field");
+    const postWriteIsNotice =
+        document.getElementById("post-write-is-notice");
+
+    let canWriteNotice = false;
+
+    try {
+        const storedUserInfo = sessionStorage.getItem("user_info");
+        const userInfo = storedUserInfo ? JSON.parse(storedUserInfo) : null;
+
+        canWriteNotice = userInfo?.authority_name === "ADMIN";
+    } catch (error) {
+        console.error(error);
+    }
+
+    postWriteNoticeField.hidden = !canWriteNotice;
+    postWriteIsNotice.disabled = !canWriteNotice;
+
     function readTags() {
         const tags = new Map();
 
@@ -130,7 +149,7 @@ async function initPostPage() {
         event.preventDefault();
 
         if (postWriteSubmit.disabled) return;
-        
+
         showPostWriteError('');
 
         const title = postWriteTitle.value.trim();
@@ -156,26 +175,31 @@ async function initPostPage() {
             showFieldError(postWriteTags, '各タグは10文字以内で入力してください。');
             return;
         }
-        
+
         // ここに投稿APIへのリクエストを追加する
-        const payload = { title, content, tags };
+        const payload = {
+            title,
+            content,
+            tags,
+            is_notice: canWriteNotice && postWriteIsNotice.checked,
+        };
         const accessToken = sessionStorage.getItem("access_token");
 
         postWriteSubmit.disabled = true;
 
         try {
-            let response = await fetch("https://api.moonlog.dev/posts",{
-                method : "POST"
-                ,headers : {
+            let response = await fetch("https://api.moonlog.dev/posts", {
+                method: "POST"
+                , headers: {
                     Authorization: `Bearer ${accessToken}`
-                    ,"Content-Type": "application/json"
+                    , "Content-Type": "application/json"
                 }
-                ,body : JSON.stringify(payload)
+                , body: JSON.stringify(payload)
             });
-            
+
             // トークンの期間切れなどで現在のトークンが使えない場合
             // Access Tokenを再発行して、再確認する。
-            if(response.status === 401) {
+            if (response.status === 401) {
 
                 // 再認証
                 if (!(await requireAuth())) return;
@@ -193,11 +217,17 @@ async function initPostPage() {
                 });
             }
 
-            if(response.ok) {
+            if (response.ok) {
                 alert("投稿が正常に登録されました。");
                 location.href = "../../index.html";
                 return;
             }
+
+            if (response.status === 403) {
+                showPostWriteError("お知らせを投稿する権限がありません。");
+                return;
+            }
+
 
             showPostWriteError(`投稿に失敗しました (${response.status})。`);
         } catch (error) {

@@ -23,38 +23,35 @@ def transaction():
 # 게시글 등록 트렌젝션 #########
 
 # 1. 댓글 저장
-def save_post(conn,data,user_id):
+def save_post(conn, data, user_id):
     cursor = None
 
     try:
         cursor = conn.cursor()
 
         sql = """
-            INSERT INTO post
-                (
+            INSERT INTO post (
                 user_id,
                 title,
-                content
-                )
-            VALUES
-                (
-                %s,
-                %s,
-                %s
-                );
+                content,
+                is_notice
+            )
+            VALUES (%s, %s, %s, %s);
         """
-        cursor.execute(sql,(
-            user_id
-            ,data.title
-            ,data.content
+
+        cursor.execute(sql, (
+            user_id,
+            data.title,
+            data.content,
+            int(data.is_notice),
         ))
 
-        # post_id반환
         return cursor.lastrowid
-    
+
     except Exception:
         logger.exception("投稿ができませんでした。")
         raise
+
     finally:
         if cursor is not None:
             cursor.close()
@@ -148,6 +145,34 @@ def connect_post_tag(conn,post_id,tag):
         if cursor is not None:
             cursor.close()
 #############################
+
+def get_post_author(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                u.user_id,
+                a.authority_name
+            FROM users AS u
+            INNER JOIN authority AS a
+                ON a.authority_id = u.authority_id
+            WHERE u.user_id = %s
+            FOR UPDATE;
+        """
+
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchone()
+
+    except Exception:
+        logger.exception("投稿者の権限確認に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
 
 def get_post_list(page=1, page_size=5, tag=None):
     conn = None

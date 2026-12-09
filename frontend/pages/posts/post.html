@@ -30,7 +30,6 @@
                         <input id="post-write-title" name="title" type="text" maxlength="100"
                             placeholder="タイトルを入力してください" required>
                     </div>
-
                     <div class="post-write-field">
                         <label for="post-write-tags">タグ（任意）</label>
                         <input id="post-write-tags" name="tags" type="text" placeholder="FastAPI, JWT, MySQL"
@@ -38,6 +37,12 @@
                         <small id="post-write-tags-help">
                             カンマで区切って入力してください。最大5個、各10文字まで。
                         </small>
+                    </div>
+                    <div id="post-write-notice-field" class="post-write-notice-field" hidden>
+                        <label for="post-write-is-notice">
+                            <input id="post-write-is-notice" name="is_notice" type="checkbox">
+                            <span>お知らせとして投稿する</span>
+                        </label>
                     </div>
                 </div>
 

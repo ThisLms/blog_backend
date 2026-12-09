@@ -322,3 +322,34 @@
     outline: 2px solid var(--aqua);
     outline-offset: 2px;
 }
+
+.post-write-page .post-write-notice-field {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--panel);
+}
+
+.post-write-page .post-write-notice-field label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.post-write-page #post-write-is-notice {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.post-write-page #post-write-is-notice:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
