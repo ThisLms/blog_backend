@@ -9,27 +9,76 @@ async function initPostListPage() {
     const next = document.getElementById("post-list-next");
     const pageInfo = document.getElementById("post-list-page-info");
     const heading = document.getElementById("post-list-title");
+    const searchForm = document.getElementById("post-list-search-form");
+    const searchTypeInput = document.getElementById("post-list-search-type");
+    const searchInput = document.getElementById("post-list-search-q");
 
     const pageSize = 5;
     const params = new URLSearchParams(location.search);
-    const pageValue = params.get("page") ?? "1";
+    const pageText = params.get("page") ?? "1";
+    const page = Number(pageText);
+    const searchType = params.get("search_type") ?? "keyword";
+    const rawQuery = params.get("q");
+    const query = rawQuery?.trim() || "";
     const tagFilter = params.get("tag")?.trim() || "";
 
-    function createPageUrl(page) {
+    function createPageUrl(value) {
         const url = new URL(location.href);
-        url.searchParams.set("page", String(page));
+        url.searchParams.set("page", String(value));
 
         return url.pathname + url.search;
     }
 
-    try {
-        const page = Number(pageValue);
+    searchInput.addEventListener("input", () => {
+        searchInput.setCustomValidity("");
+    });
 
-        if (!/^[1-9]\d*$/.test(pageValue) || !Number.isSafeInteger(page)) {
+    searchForm.addEventListener("submit", event => {
+        const value = searchInput.value.trim();
+
+        if (!value || [...value].length > 100) {
+            event.preventDefault();
+            searchInput.setCustomValidity(
+                "検索語は1〜100文字で入力してください。",
+            );
+            searchInput.reportValidity();
+            return;
+        }
+
+        searchInput.setCustomValidity("");
+        searchInput.value = value;
+    });
+
+    try {
+        if (
+            !/^[1-9]\d*$/.test(pageText) ||
+            !Number.isSafeInteger(page) ||
+            page > 1_000_000
+        ) {
             throw new Error("ページ番号が正しくありません。");
         }
 
-        if (tagFilter) {
+        if (!["title", "author", "keyword"].includes(searchType)) {
+            throw new Error("検索対象が正しくありません。");
+        }
+
+        if (
+            rawQuery !== null &&
+            (!query || [...query].length > 100)
+        ) {
+            throw new Error("検索語は1〜100文字で入力してください。");
+        }
+
+        if ([...tagFilter].length > 50) {
+            throw new Error("タグの指定が正しくありません。");
+        }
+
+        searchTypeInput.value = searchType;
+        searchInput.value = query;
+
+        if (query) {
+            heading.textContent = "検索結果";
+        } else if (tagFilter) {
             heading.textContent = `投稿一覧 · ${tagFilter}`;
         }
 
@@ -37,15 +86,22 @@ async function initPostListPage() {
         apiUrl.searchParams.set("page", String(page));
         apiUrl.searchParams.set("page_size", String(pageSize));
 
+        if (query) {
+            apiUrl.searchParams.set("search_type", searchType);
+            apiUrl.searchParams.set("q", query);
+        }
+
         if (tagFilter) {
             apiUrl.searchParams.set("tag", tagFilter);
         }
 
-        const response = await fetch(apiUrl);
+        const response = await fetch(apiUrl, {
+            cache: "no-store",
+        });
 
         if (!response.ok) {
             throw new Error(
-                `投稿一覧を取得できませんでした (${response.status})。`
+                `投稿一覧を取得できませんでした (${response.status})。`,
             );
         }
 
@@ -68,8 +124,7 @@ async function initPostListPage() {
                 post.views >= 0 &&
                 Array.isArray(post.tags) &&
                 post.tags.every(tag =>
-                    tag &&
-                    typeof tag.tag_name === "string"
+                    tag && typeof tag.tag_name === "string"
                 )
             )
         ) {
@@ -80,13 +135,6 @@ async function initPostListPage() {
 
         if (page > totalPages) {
             location.replace(createPageUrl(totalPages));
-            return;
-        }
-
-        if (data.posts.length === 0) {
-            status.textContent = tagFilter
-                ? "このタグの投稿はまだありません。"
-                : "まだ投稿が登録されていません。";
             return;
         }
 
@@ -102,6 +150,7 @@ async function initPostListPage() {
 
             const title = document.createElement("h3");
             const link = document.createElement("a");
+
             link.href = `/pages/posts/detail.html?post_id=${post.post_id}`;
             link.textContent = post.title;
             title.append(link);
@@ -110,10 +159,10 @@ async function initPostListPage() {
             info.className = "post-info";
 
             for (const tag of post.tags) {
-                const tagElement = document.createElement("span");
-                tagElement.className = "tag";
-                tagElement.textContent = tag.tag_name;
-                info.append(tagElement);
+                const chip = document.createElement("span");
+                chip.className = "tag";
+                chip.textContent = tag.tag_name;
+                info.append(chip);
             }
 
             const createdAt = document.createElement("time");
@@ -129,19 +178,28 @@ async function initPostListPage() {
         }
 
         items.replaceChildren(fragment);
+
+        if (data.posts.length === 0) {
+            status.textContent = query || tagFilter
+                ? "条件に一致する投稿はありません。"
+                : "まだ投稿が登録されていません。";
+            return;
+        }
+
         status.hidden = true;
 
         pageInfo.textContent =
             `${page} / ${totalPages} ページ · 全${data.total}件`;
 
+        previous.hidden = page <= 1;
+        next.hidden = page >= totalPages;
+
         if (page > 1) {
             previous.href = createPageUrl(page - 1);
-            previous.hidden = false;
         }
 
         if (page < totalPages) {
             next.href = createPageUrl(page + 1);
-            next.hidden = false;
         }
 
         pagination.hidden = false;

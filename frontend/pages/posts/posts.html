@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/posts/posts.css">
 </head>
+
 <body>
     <header id="header"></header>
 
@@ -19,23 +21,40 @@
                 <a class="post-list-write" href="./post.html">投稿する</a>
             </div>
 
+            <form id="post-list-search-form" class="post-search" action="/pages/posts/posts.html" method="get"
+                role="search" aria-label="投稿検索">
+                <label class="post-search-label" for="post-list-search-type">
+                    検索対象
+                </label>
+
+                <select id="post-list-search-type" name="search_type">
+                    <option value="title">タイトル</option>
+                    <option value="author">投稿者</option>
+                    <option value="keyword" selected>キーワード</option>
+                </select>
+
+                <label class="post-search-label" for="post-list-search-q">
+                    検索語
+                </label>
+
+                <input id="post-list-search-q" name="q" type="search" maxlength="100" placeholder="検索語を入力" required>
+
+                <button type="submit">検索</button>
+            </form>
+
+            <a class="post-list-reset" href="/pages/posts/posts.html">
+                すべての投稿を表示
+            </a>
+
             <p id="post-list-status" role="status" aria-live="polite">
                 読み込み中です。
             </p>
 
             <p id="post-list-error" role="alert" hidden></p>
 
-            <section
-                id="post-list-items"
-                aria-labelledby="post-list-title"
-            ></section>
+            <section id="post-list-items" aria-labelledby="post-list-title"></section>
 
-            <nav
-                id="post-list-pagination"
-                class="post-list-pagination"
-                aria-label="投稿一覧のページ切り替え"
-                hidden
-            >
+            <nav id="post-list-pagination" class="post-list-pagination" aria-label="投稿一覧のページ切り替え" hidden>
                 <a id="post-list-prev" hidden>← 前へ</a>
                 <span id="post-list-page-info"></span>
                 <a id="post-list-next" hidden>次へ →</a>
@@ -48,4 +67,5 @@
     <script defer src="../../js/components/components.js"></script>
     <script defer src="../../js/pages/posts/posts.js"></script>
 </body>
+
 </html>

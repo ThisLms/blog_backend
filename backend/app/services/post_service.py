@@ -14,16 +14,18 @@ from app.repositories.post_repository import (
     ,delete_post_record
     )
 
-def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
+def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_type="keyword",q=None):
     tag = tag.strip() if tag else None
     tag = tag or None
 
     result = get_post_list(
-        page,
-        page_size,
-        tag,
+        page=page,
+        page_size=page_size,
+        tag=tag,
         is_notice=is_notice,
-        user_id=user_id
+        user_id=user_id,
+        search_type=search_type,
+        q=q,
     )
 
     posts = {}

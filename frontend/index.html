@@ -27,11 +27,23 @@
                         <p>開発を通じて学び、成長を記録する場所。</p>
                     </div>
 
-                    <form action="#" method="GET">
-                        <div id="search-bar">
-                            <input type="text" placeholder="キーワードを入力してください">
-                            <input type="submit" value="検索">
-                        </div>
+                    <form class="post-search" action="/pages/posts/posts.html" method="get" role="search"
+                        aria-label="投稿検索">
+                        <label class="post-search-label" for="index-search-type">
+                            検索対象
+                        </label>
+
+                        <select id="index-search-type" name="search_type">
+                            <option value="title">タイトル</option>
+                            <option value="author">投稿者</option>
+                            <option value="keyword" selected>キーワード</option>
+                        </select>
+
+                        <label class="post-search-label" for="index-search-q">検索語</label>
+
+                        <input id="index-search-q" name="q" type="search" maxlength="100" placeholder="検索語を入力" required>
+
+                        <button type="submit">検索</button>
                     </form>
                 </div>
             </section>

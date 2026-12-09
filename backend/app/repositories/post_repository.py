@@ -174,7 +174,7 @@ def get_post_author(conn, user_id):
         if cursor is not None:
             cursor.close()
 
-def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
+def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_type="keyword",q=None):
     conn = None
     cursor = None
 
@@ -203,20 +203,66 @@ def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
         """
         parameters.append(tag)
 
+    if q is not None:
+        # LIKE의 특수문자도 검색어 자체로 취급
+        escaped_q = (
+            q.replace("!", "!!")
+             .replace("%", "!%")
+             .replace("_", "!_")
+        )
+        pattern = f"%{escaped_q}%"
+
+        if search_type == "title":
+            conditions += """
+                AND p.title LIKE %s ESCAPE '!'
+            """
+            parameters.append(pattern)
+
+        elif search_type == "author":
+            conditions += """
+                AND EXISTS (
+                    SELECT 1
+                    FROM users AS search_u
+                    WHERE search_u.user_id = p.user_id
+                      AND search_u.user_name LIKE %s ESCAPE '!'
+                )
+            """
+            parameters.append(pattern)
+
+        elif search_type == "keyword":
+            conditions += """
+                AND (
+                    p.title LIKE %s ESCAPE '!'
+                    OR p.content LIKE %s ESCAPE '!'
+                    OR EXISTS (
+                        SELECT 1
+                        FROM post_tags AS search_pt
+                        INNER JOIN tags AS search_t
+                            ON search_t.tag_id = search_pt.tag_id
+                        WHERE search_pt.post_id = p.post_id
+                          AND search_t.tag_name LIKE %s ESCAPE '!'
+                    )
+                )
+            """
+            parameters.extend((pattern, pattern, pattern))
+
+        else:
+            raise ValueError("未対応の検索種別です。")
+
     try:
         conn = get_connect()
         cursor = conn.cursor()
 
-        # 전체 개수와 목록을 같은 데이터 스냅샷에서 조회
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ"
-        )
+        isolation_sql = """
+            SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+        """
+        cursor.execute(isolation_sql)
         conn.begin()
 
         count_sql = f"""
             SELECT COUNT(*) AS total
             FROM post AS p
-            WHERE {conditions}
+            WHERE {conditions};
         """
 
         cursor.execute(count_sql, tuple(parameters))
@@ -255,7 +301,7 @@ def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None):
             ORDER BY
                 p.created_at DESC,
                 p.post_id DESC,
-                t.tag_id
+                t.tag_id;
         """
 
         cursor.execute(

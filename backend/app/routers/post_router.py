@@ -1,4 +1,5 @@
 from fastapi import APIRouter,HTTPException,Header,Path,Query,Response
+from typing import Literal
 
 from app.schemas.post import PostRequest,PostEditRequest
 from app.services.post_service import service_post_register,service_get_list,service_get_post_detail,service_get_post_editor,service_update_post,service_delete_post
@@ -43,8 +44,25 @@ def router_get_list(
     page: int = Query(default=1, ge=1, le=1_000_000),
     page_size: int = Query(default=5, ge=5, le=5),
     tag: str | None = Query(default=None, max_length=50),
+    search_type: Literal["title", "author", "keyword"] = "keyword",
+    q: str | None = Query(default=None, max_length=100),
 ):
-    result = service_get_list(page, page_size, tag)
+    if q is not None:
+        q = q.strip()
+
+        if not q:
+            raise HTTPException(
+                status_code=422,
+                detail="検索語を入力してください。",
+            )
+
+    result = service_get_list(
+        page=page,
+        page_size=page_size,
+        tag=tag,
+        search_type=search_type,
+        q=q,
+    )
 
     return {
         "posts": result["result"],
