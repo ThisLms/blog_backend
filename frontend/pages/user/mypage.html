@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ | MoonLog</title>
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/user/mypage.css">
+</head>
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="mypage">
+            <h2>マイページ</h2>
+
+            <p id="mypage-status" role="status" aria-live="polite">
+                会員情報を読み込んでいます。
+            </p>
+
+            <p id="mypage-error" role="alert" hidden></p>
+
+            <div id="mypage-content" hidden>
+                <section class="mypage-card" aria-labelledby="mypage-profile-title">
+                    <h3 id="mypage-profile-title">会員情報</h3>
+
+                    <dl class="mypage-profile">
+                        <div>
+                            <dt>ログインID</dt>
+                            <dd id="mypage-login-id"></dd>
+                        </div>
+
+                        <div>
+                            <dt>表示名</dt>
+                            <dd id="mypage-user-name"></dd>
+                        </div>
+
+                        <div>
+                            <dt>メールアドレス</dt>
+                            <dd id="mypage-email"></dd>
+                        </div>
+
+                        <div>
+                            <dt>性別</dt>
+                            <dd id="mypage-gender"></dd>
+                        </div>
+
+                        <div>
+                            <dt>生年月日</dt>
+                            <dd id="mypage-birthday"></dd>
+                        </div>
+
+                        <div>
+                            <dt>自己紹介</dt>
+                            <dd id="mypage-introduction"></dd>
+                        </div>
+
+                        <div>
+                            <dt>登録日</dt>
+                            <dd>
+                                <time id="mypage-join-date"></time>
+                            </dd>
+                        </div>
+
+                        <div>
+                            <dt>権限</dt>
+                            <dd id="mypage-authority"></dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <nav class="mypage-menu" aria-label="会員メニュー">
+                    <a href="./edit.html">会員情報の編集</a>
+                    <a href="./posts.html">自分の投稿</a>
+
+                    <a id="mypage-admin" href="../admin/index.html" hidden>
+                        管理者ページ
+                    </a>
+
+                    <a class="mypage-withdraw" href="./withdraw.html">
+                        退会手続き
+                    </a>
+                </nav>
+            </div>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/user/mypage.js"></script>
+</body>
+</html>

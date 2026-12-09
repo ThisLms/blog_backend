@@ -3,7 +3,7 @@ from pymysql.err import IntegrityError
 
 from app.core.hashed_pw_verify import hash_password
 from app.core.check_form import check_form_email
-from app.repositories.user_repository import repository_signup
+from app.repositories.user_repository import repository_signup,repository_get_profile
 
 def service_signup(data):
     email = data.email.strip()
@@ -53,3 +53,7 @@ def service_signup(data):
     return {
         "flag" : True
     }
+
+# MyPage
+def service_get_profile(user_id):
+    return repository_get_profile(user_id)

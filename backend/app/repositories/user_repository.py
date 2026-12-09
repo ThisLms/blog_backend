@@ -58,3 +58,42 @@ def repository_signup(user_info,conn = None):
 
         if owns_connection and conn is not None:
             conn.close()
+
+# MyPage
+def repository_get_profile(user_id):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_connect()
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                u.login_id,
+                u.user_name,
+                u.email,
+                u.gender,
+                u.introduction,
+                u.birthday,
+                u.join_date,
+                a.authority_name
+            FROM users AS u
+            INNER JOIN authority AS a
+                ON a.authority_id = u.authority_id
+            WHERE u.user_id = %s;
+        """
+
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchone()
+
+    except Exception:
+        logger.exception("会員情報の取得に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if conn is not None:
+            conn.close()

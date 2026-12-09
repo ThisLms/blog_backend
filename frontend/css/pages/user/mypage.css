@@ -1,0 +1,135 @@
+.mypage {
+    min-width: 0;
+    color: var(--text);
+}
+
+.mypage [hidden] {
+    display: none !important;
+}
+
+.mypage > h2 {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.mypage #mypage-status,
+.mypage #mypage-error {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mypage #mypage-status {
+    color: var(--muted);
+}
+
+.mypage #mypage-error {
+    color: #ff9b9b;
+}
+
+.mypage .mypage-card {
+    padding: clamp(20px, 4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.mypage .mypage-card h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.mypage .mypage-profile {
+    margin: 0;
+}
+
+.mypage .mypage-profile > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 8px 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mypage .mypage-profile > div:first-child {
+    padding-top: 0;
+}
+
+.mypage .mypage-profile > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.mypage .mypage-profile dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mypage .mypage-profile dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mypage #mypage-introduction {
+    white-space: pre-wrap;
+}
+
+.mypage .mypage-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.mypage .mypage-menu a {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--panel);
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mypage .mypage-menu a:hover {
+    border-color: var(--accent);
+    background-color: var(--panel2);
+}
+
+.mypage .mypage-menu .mypage-withdraw {
+    color: #ff9b9b;
+}
+
+.mypage .mypage-menu .mypage-withdraw:hover {
+    border-color: #ff9b9b;
+}
+
+.mypage a:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+    .layout:has(> .mypage) {
+        flex-direction: column;
+    }
+
+    .layout:has(> .mypage) > #sidebar {
+        width: 100%;
+    }
+
+    .layout > .mypage {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .mypage .mypage-profile > div,
+    .mypage .mypage-menu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
