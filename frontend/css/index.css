@@ -385,3 +385,26 @@ footer {
 .footer-links a:hover {
     color: var(--accent);
 }
+
+.posts article {
+    overflow-wrap: anywhere;
+}
+
+.posts .post-notice-badge {
+    padding: 4px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    background-color: var(--panel2);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.posts article h3 a:hover {
+    color: var(--accent);
+}
+
+.posts article h3 a:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}

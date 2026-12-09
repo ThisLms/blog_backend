@@ -1,64 +1,125 @@
-const recentPostsList = document.getElementById("recent-posts-list");
-const recentPostsStatus = document.getElementById("recent-posts-status");
+'use strict';
 
-fetch("https://api.moonlog.dev/posts")
-    .then((response) => {
+function createPostCard(post) {
+    const article = document.createElement("article");
+
+    const author = document.createElement("span");
+    author.className = "post-author";
+    author.textContent = `投稿者 · ${post.user_name}`;
+
+    const title = document.createElement("h3");
+    const link = document.createElement("a");
+
+    link.href = `/pages/posts/detail.html?post_id=${post.post_id}`;
+    link.textContent = post.title;
+    title.append(link);
+
+    const info = document.createElement("div");
+    info.className = "post-info";
+
+    if (post.is_notice === 1) {
+        const badge = document.createElement("span");
+        badge.className = "post-notice-badge";
+        badge.textContent = "お知らせ";
+        info.append(badge);
+    }
+
+    for (const tag of post.tags) {
+        const tagElement = document.createElement("span");
+        tagElement.className = "tag";
+        tagElement.textContent = tag.tag_name;
+        info.append(tagElement);
+    }
+
+    const createdAt = document.createElement("time");
+    createdAt.dateTime = post.created_at;
+    createdAt.textContent = post.created_at;
+
+    const views = document.createElement("span");
+    views.textContent = `views ${post.views}`;
+
+    info.append(createdAt, views);
+    article.append(author, title, info);
+
+    return article;
+}
+
+async function loadPostSection(
+    apiUrl,
+    listId,
+    statusId,
+    emptyMessage,
+    failureMessage,
+) {
+    const list = document.getElementById(listId);
+    const status = document.getElementById(statusId);
+
+    try {
+        const response = await fetch(apiUrl);
+
         if (!response.ok) {
-            throw new Error(`投稿一覧の取得に失敗しました (${response.status})`);
+            throw new Error(`投稿の取得に失敗しました (${response.status})`);
         }
 
-        return response.json();
-    })
-    .then((data) => {
-        recentPostsList.replaceChildren();
+        const data = await response.json();
+
+        if (
+            !data ||
+            !Array.isArray(data.posts) ||
+            !data.posts.every(post =>
+                post &&
+                Number.isSafeInteger(post.post_id) &&
+                post.post_id > 0 &&
+                typeof post.title === "string" &&
+                typeof post.user_name === "string" &&
+                typeof post.created_at === "string" &&
+                Number.isInteger(post.views) &&
+                post.views >= 0 &&
+                [0, 1].includes(post.is_notice) &&
+                Array.isArray(post.tags) &&
+                post.tags.every(tag =>
+                    tag && typeof tag.tag_name === "string"
+                )
+            )
+        ) {
+            throw new Error("投稿データの形式が正しくありません。");
+        }
+
+        list.replaceChildren();
 
         if (data.posts.length === 0) {
-            recentPostsStatus.textContent =
-                data.message || "まだ投稿が登録されていません。";
+            status.textContent = emptyMessage;
+            status.hidden = false;
             return;
         }
 
+        const fragment = document.createDocumentFragment();
+
         for (const post of data.posts) {
-            const article = document.createElement("article");
-
-            const author = document.createElement("span");
-            author.className = "post-author";
-            author.textContent = `投稿者 · ${post.user_name}`;
-
-            const title = document.createElement("h3");
-            const link = document.createElement("a");
-
-            link.href = `/pages/posts/detail.html?post_id=${post.post_id}`;
-            link.textContent = post.title;
-
-            title.append(link);
-
-            const info = document.createElement("div");
-            info.className = "post-info";
-
-            for (const tag of post.tags) {
-                const tagElement = document.createElement("span");
-                tagElement.className = "tag";
-                tagElement.textContent = tag.tag_name;
-                info.append(tagElement);
-            }
-
-            const createdAt = document.createElement("time");
-            createdAt.dateTime = post.created_at;
-            createdAt.textContent = post.created_at;
-
-            const views = document.createElement("span");
-            views.textContent = `views ${post.views}`;
-
-            info.append(createdAt, views);
-            article.append(author, title, info);
-            recentPostsList.append(article);
+            fragment.append(createPostCard(post));
         }
 
-        recentPostsStatus.hidden = true;
-    })
-    .catch((error) => {
+        list.append(fragment);
+        status.hidden = true;
+    } catch (error) {
         console.error(error);
-        recentPostsStatus.textContent = "投稿一覧を取得できませんでした。時間をおいて再読み込みしてください。";
-        recentPostsStatus.hidden = false;
-    });
+        status.textContent = failureMessage;
+        status.hidden = false;
+    }
+}
+
+loadPostSection(
+    "https://api.moonlog.dev/posts/notices",
+    "notice-posts-list",
+    "notice-posts-status",
+    "現在、お知らせはありません。",
+    "お知らせを取得できませんでした。時間をおいて再読み込みしてください。",
+);
+
+loadPostSection(
+    "https://api.moonlog.dev/posts",
+    "recent-posts-list",
+    "recent-posts-status",
+    "まだ投稿が登録されていません。",
+    "投稿一覧を取得できませんでした。時間をおいて再読み込みしてください。",
+);

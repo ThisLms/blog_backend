@@ -24,6 +24,23 @@ def router_get_list(
         ),
     }
 
+@router.get("/notices")
+def router_get_notices():
+    result = service_get_list(
+        page=1,
+        page_size=5,
+        is_notice=1,
+    )
+
+    return {
+        "posts": result["result"],
+        "total": result["total"],
+        "message": (
+            "現在、お知らせはありません。"
+            if result["not_exist_flag"] else ""
+        ),
+    }
+
 # post詳細
 @router.get("/{post_id}")
 def router_get_post_detail(post_id: int = Path(gt=0)):

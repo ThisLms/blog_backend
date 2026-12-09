@@ -1,10 +1,16 @@
 from app.repositories.post_repository import transaction,save_post,search_tag,save_tag,connect_post_tag,get_post_list,get_post_detail,get_post_author
 
-def service_get_list(page=1, page_size=5, tag=None):
+def service_get_list(page=1, page_size=5, tag=None, is_notice=0):
     tag = tag.strip() if tag else None
     tag = tag or None
 
-    result = get_post_list(page, page_size, tag)
+    result = get_post_list(
+        page,
+        page_size,
+        tag,
+        is_notice=is_notice,
+    )
+
     posts = {}
 
     for row in result["rows"]:

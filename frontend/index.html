@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MoonLog</title>
     <link rel="stylesheet" href="./css/index.css">
 </head>
+
 <body>
 
     <!-- 공통 헤더 -->
@@ -33,22 +35,18 @@
                     </form>
                 </div>
             </section>
-
             <section class="posts">
                 <h2>お知らせ</h2>
-                <article>
-                    <span class="post-author">작성자 · admin</span>
-                    <h3><a href="#">태그 추가 건의 사항</a></h3>
-                    <div class="post-info">
-                        <span class="tag">Announcement</span>
-                        <span>2026-11-05</span>
-                        <span>조회수 128</span>
-                    </div>
-                </article>
+                <p id="notice-posts-status" role="status" aria-live="polite">
+                    読み込み中です。
+                </p>
+                <div id="notice-posts-list"></div>
 
                 <h2>最近の投稿</h2>
 
-                <p id="recent-posts-status" role="status">読み込み中です。</p>
+                <p id="recent-posts-status" role="status" aria-live="polite">
+                    読み込み中です。
+                </p>
                 <div id="recent-posts-list"></div>
             </section>
         </main>
@@ -60,4 +58,5 @@
     <script src="./js/components/components.js"></script>
     <script src="./js/index.js"></script>
 </body>
+
 </html>

@@ -174,13 +174,13 @@ def get_post_author(conn, user_id):
         if cursor is not None:
             cursor.close()
 
-def get_post_list(page=1, page_size=5, tag=None):
+def get_post_list(page=1, page_size=5, tag=None, is_notice=0):
     conn = None
     cursor = None
 
     offset = (page - 1) * page_size
-    conditions = "p.is_notice = 0"
-    parameters = []
+    conditions = "p.is_notice = %s"
+    parameters = [is_notice]
 
     if tag is not None:
         conditions += """
