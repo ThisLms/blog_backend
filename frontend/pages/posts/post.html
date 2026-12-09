@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +7,6 @@
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/posts/post.css">
 </head>
-
 <body>
     <header id="header"></header>
 
@@ -17,66 +15,125 @@
 
         <main class="post-write-page">
             <div class="post-write-heading">
-                <h2>投稿</h2>
-                <p>学んだことや開発の記録を残しましょう。</p>
+                <h2 id="post-write-page-title">投稿</h2>
+                <p id="post-write-page-description">
+                    学んだことや開発の記録を残しましょう。
+                </p>
             </div>
 
-            <p id="post-write-auth-error" class="post-write-error" role="alert" hidden></p>
+            <p id="post-write-auth-error"
+               class="post-write-error"
+               role="alert"
+               hidden></p>
 
             <form id="post-write-form" novalidate hidden>
                 <div id="post-write-edit-fields">
                     <div class="post-write-field">
                         <label for="post-write-title">タイトル</label>
-                        <input id="post-write-title" name="title" type="text" maxlength="100"
-                            placeholder="タイトルを入力してください" required>
+                        <input
+                            id="post-write-title"
+                            name="title"
+                            type="text"
+                            maxlength="100"
+                            placeholder="タイトルを入力してください"
+                            required
+                        >
                     </div>
+
                     <div class="post-write-field">
                         <label for="post-write-tags">タグ（任意）</label>
-                        <input id="post-write-tags" name="tags" type="text" placeholder="FastAPI, JWT, MySQL"
-                            autocomplete="off" aria-describedby="post-write-tags-help">
+                        <input
+                            id="post-write-tags"
+                            name="tags"
+                            type="text"
+                            placeholder="FastAPI, JWT, MySQL"
+                            autocomplete="off"
+                            aria-describedby="post-write-tags-help"
+                        >
                         <small id="post-write-tags-help">
                             カンマで区切って入力してください。最大5個、各10文字まで。
                         </small>
                     </div>
-                    <div id="post-write-notice-field" class="post-write-notice-field" hidden>
+
+                    <div id="post-write-notice-field"
+                         class="post-write-notice-field"
+                         hidden>
                         <label for="post-write-is-notice">
-                            <input id="post-write-is-notice" name="is_notice" type="checkbox">
+                            <input
+                                id="post-write-is-notice"
+                                name="is_notice"
+                                type="checkbox"
+                            >
                             <span>お知らせとして投稿する</span>
                         </label>
                     </div>
                 </div>
 
-                <div class="post-write-tabs" role="tablist" aria-label="投稿編集モード">
-                    <button type="button" id="post-write-edit-tab" role="tab" aria-selected="true"
-                        aria-controls="post-write-edit-panel">編集</button>
-                    <button type="button" id="post-write-preview-tab" role="tab" aria-selected="false"
-                        aria-controls="post-write-preview-panel" tabindex="-1">プレビュー</button>
+                <div class="post-write-tabs"
+                     role="tablist"
+                     aria-label="投稿編集モード">
+                    <button
+                        type="button"
+                        id="post-write-edit-tab"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="post-write-edit-panel"
+                    >編集</button>
+
+                    <button
+                        type="button"
+                        id="post-write-preview-tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="post-write-preview-panel"
+                        tabindex="-1"
+                    >プレビュー</button>
                 </div>
 
-                <section id="post-write-edit-panel" role="tabpanel" aria-labelledby="post-write-edit-tab">
+                <section id="post-write-edit-panel"
+                         role="tabpanel"
+                         aria-labelledby="post-write-edit-tab">
                     <div class="post-write-editor-heading">
                         <label for="post-write-markdown">本文 (Markdown)</label>
                     </div>
+
                     <div class="post-write-editor-pane">
-                        <textarea id="post-write-markdown" name="content" spellcheck="false"
-                            placeholder="# タイトル&#10;&#10;内容を入力してください..." required></textarea>
+                        <textarea
+                            id="post-write-markdown"
+                            name="content"
+                            spellcheck="false"
+                            placeholder="# タイトル&#10;&#10;内容を入力してください..."
+                            required
+                        ></textarea>
                     </div>
                 </section>
 
-                <section id="post-write-preview-panel" role="tabpanel" aria-labelledby="post-write-preview-tab" hidden>
+                <section id="post-write-preview-panel"
+                         role="tabpanel"
+                         aria-labelledby="post-write-preview-tab"
+                         hidden>
                     <article class="post-write-article-preview">
                         <div class="post-write-article-meta">
                             <span id="post-write-preview-tags"></span>
                         </div>
-                        <header class="post-write-article-header">
+
+                        <div class="post-write-article-header">
                             <h1 id="post-write-preview-title"></h1>
-                        </header>
-                        <div id="post-write-preview" class="post-write-markdown-body"></div>
+                        </div>
+
+                        <div id="post-write-preview"
+                             class="post-write-markdown-body"></div>
                     </article>
-                    <p class="post-write-preview-note">これは公開前のプレビューです。投稿はまだ保存されていません。</p>
+
+                    <p class="post-write-preview-note">
+                        これは保存前のプレビューです。
+                    </p>
                 </section>
 
-                <p id="post-write-error" class="post-write-error" role="alert" hidden></p>
+                <p id="post-write-error"
+                   class="post-write-error"
+                   role="alert"
+                   hidden></p>
 
                 <div class="post-write-actions">
                     <button type="button" id="location-home">ホームへ</button>
@@ -95,5 +152,4 @@
     <script defer src="../../js/pages/api/certification.js"></script>
     <script defer src="../../js/pages/posts/post.js"></script>
 </body>
-
 </html>

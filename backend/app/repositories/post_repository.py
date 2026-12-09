@@ -437,10 +437,10 @@ def delete_post_record(conn, post_id):
     try:
         cursor = conn.cursor()
 
-        sql_comment = """
-            DELETE FROM comment
-            WHERE post_id = %s;
-        """
+        # sql_comment = """
+        #     DELETE FROM comment
+        #     WHERE post_id = %s;
+        # """
 
         sql_post_tags = """
             DELETE FROM post_tags
@@ -453,12 +453,12 @@ def delete_post_record(conn, post_id):
         """
 
         # 現在のcommentテーブルはpost削除時のCASCADEがないため先に削除
-        cursor.execute(sql_comment, (post_id,))
-
+        # cursor.execute(sql_comment, (post_id,))
         cursor.execute(sql_post_tags, (post_id,))
-
         cursor.execute(sql_post, (post_id,))
-
+    except Exception:
+        logger.exception("投稿の削除に失敗しました。")
+        raise
     finally:
         if cursor is not None:
             cursor.close()

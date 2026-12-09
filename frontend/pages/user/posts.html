@@ -14,48 +14,29 @@
         <aside id="sidebar"></aside>
 
         <main class="my-posts-page">
-            <a class="my-posts-back" href="./mypage.html">← マイページへ</a>
+            <a class="my-posts-back" href="./mypage.html">
+                ← マイページへ
+            </a>
+
             <h2>自分の投稿</h2>
 
             <p id="my-posts-status" role="status" aria-live="polite">
                 読み込み中です。
             </p>
+
             <p id="my-posts-error" role="alert" hidden></p>
 
             <div id="my-posts-list"></div>
 
-            <nav id="my-posts-pagination" aria-label="ページ切り替え" hidden>
+            <nav
+                id="my-posts-pagination"
+                aria-label="ページ切り替え"
+                hidden
+            >
                 <a id="my-posts-prev" hidden>← 前へ</a>
                 <span id="my-posts-page-info"></span>
                 <a id="my-posts-next" hidden>次へ →</a>
             </nav>
-
-            <dialog id="my-post-edit-dialog" aria-labelledby="my-post-edit-title">
-                <form id="my-post-edit-form" novalidate>
-                    <h3 id="my-post-edit-title">投稿の編集</h3>
-
-                    <label for="my-post-edit-title-input">タイトル</label>
-                    <input id="my-post-edit-title-input"
-                           type="text" maxlength="100" required>
-
-                    <label for="my-post-edit-tags">タグ（カンマ区切り）</label>
-                    <input id="my-post-edit-tags" type="text"
-                           aria-describedby="my-post-edit-tags-help">
-                    <small id="my-post-edit-tags-help">
-                        最大5個、各10文字まで。
-                    </small>
-
-                    <label for="my-post-edit-content">本文（Markdown）</label>
-                    <textarea id="my-post-edit-content" rows="14" required></textarea>
-
-                    <p id="my-post-edit-error" role="alert" hidden></p>
-
-                    <div class="my-posts-actions">
-                        <button id="my-post-edit-cancel" type="button">閉じる</button>
-                        <button id="my-post-edit-save" type="submit">保存する</button>
-                    </div>
-                </form>
-            </dialog>
         </main>
     </div>
 

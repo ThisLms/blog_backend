@@ -1,29 +1,43 @@
 'use strict';
 
 async function initPostPage() {
-    // false - ログインしていない場合はログインページに遷移される
     if (!(await requireAuth())) return;
 
-    const postWriteForm = document.querySelector('#post-write-form');
-    const postWriteTitle = document.querySelector('#post-write-title');
-    const postWriteTags = document.querySelector('#post-write-tags');
-    const postWriteMarkdown = document.querySelector('#post-write-markdown');
-    const postWriteError = document.querySelector('#post-write-error');
-    const postWriteEditFields = document.querySelector('#post-write-edit-fields');
-    const postWriteEditTab = document.querySelector('#post-write-edit-tab');
-    const postWritePreviewTab = document.querySelector('#post-write-preview-tab');
-    const postWriteEditPanel = document.querySelector('#post-write-edit-panel');
-    const postWritePreviewPanel = document.querySelector('#post-write-preview-panel');
-    const postWritePreviewTitle = document.querySelector('#post-write-preview-title');
-    const postWritePreviewTags = document.querySelector('#post-write-preview-tags');
-    const postWritePreview = document.querySelector('#post-write-preview');
-    const postWriteSubmit = document.querySelector('#post-write-submit');
+    const postWriteForm = document.getElementById("post-write-form");
+    const postWriteTitle = document.getElementById("post-write-title");
+    const postWriteTags = document.getElementById("post-write-tags");
+    const postWriteMarkdown = document.getElementById("post-write-markdown");
+    const postWriteError = document.getElementById("post-write-error");
+    const postWriteEditFields = document.getElementById("post-write-edit-fields");
+    const postWriteEditTab = document.getElementById("post-write-edit-tab");
+    const postWritePreviewTab = document.getElementById("post-write-preview-tab");
+    const postWriteEditPanel = document.getElementById("post-write-edit-panel");
+    const postWritePreviewPanel = document.getElementById("post-write-preview-panel");
+    const postWritePreviewTitle = document.getElementById("post-write-preview-title");
+    const postWritePreviewTags = document.getElementById("post-write-preview-tags");
+    const postWritePreview = document.getElementById("post-write-preview");
+    const postWriteSubmit = document.getElementById("post-write-submit");
+    const postWriteClear = document.getElementById("post-write-clear");
+    const postWriteHome = document.getElementById("location-home");
+    const postWriteNoticeField = document.getElementById("post-write-notice-field");
+    const postWriteIsNotice = document.getElementById("post-write-is-notice");
 
-    const postWriteNoticeField =
-        document.getElementById("post-write-notice-field");
-    const postWriteIsNotice =
-        document.getElementById("post-write-is-notice");
+    const params = new URLSearchParams(location.search);
+    const postId = params.get("post_id");
+    const isEditMode = postId !== null;
 
+    if (
+        isEditMode &&
+        (!/^[1-9]\d*$/.test(postId) || !Number.isSafeInteger(Number(postId)))
+    ) {
+        throw new Error("投稿IDが正しくありません。");
+    }
+
+    const returnUrl = isEditMode
+        ? "/pages/user/posts.html"
+        : "/index.html";
+
+    let originalPost = null;
     let canWriteNotice = false;
 
     try {
@@ -35,13 +49,61 @@ async function initPostPage() {
         console.error(error);
     }
 
-    postWriteNoticeField.hidden = !canWriteNotice;
-    postWriteIsNotice.disabled = !canWriteNotice;
+    postWriteNoticeField.hidden = isEditMode || !canWriteNotice;
+    postWriteIsNotice.disabled = isEditMode || !canWriteNotice;
+
+    async function authenticatedFetch(path, options = {}) {
+        function send() {
+            const headers = new Headers(options.headers);
+
+            headers.set(
+                "Authorization",
+                `Bearer ${sessionStorage.getItem("access_token")}`,
+            );
+
+            return fetch(`https://api.moonlog.dev${path}`, {
+                ...options,
+                headers,
+                cache: "no-store",
+            });
+        }
+
+        let response = await send();
+
+        if (response.status === 401) {
+            if (!(await requireAuth())) return null;
+            response = await send();
+        }
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("user_info");
+            location.href = "/pages/auth/login.html";
+            return null;
+        }
+
+        return response;
+    }
+
+    async function requireSuccess(response) {
+        if (response.ok) return;
+
+        const data = await response.json().catch(() => null);
+
+        if (typeof data?.detail === "string") {
+            throw new Error(data.detail);
+        }
+
+        if (response.status === 422) {
+            throw new Error("入力内容を確認してください。");
+        }
+
+        throw new Error(`投稿を処理できませんでした (${response.status})。`);
+    }
 
     function readTags() {
         const tags = new Map();
 
-        // 半角カンマと全角カンマで区切る
         for (const value of postWriteTags.value.split(/[,，]/)) {
             const tag = value.trim();
             const key = tag.toLowerCase();
@@ -60,12 +122,14 @@ async function initPostPage() {
     }
 
     function renderPostWritePreview() {
-        postWritePreviewTitle.textContent = postWriteTitle.value.trim() || '無題の投稿';
+        postWritePreviewTitle.textContent =
+            postWriteTitle.value.trim() || "無題の投稿";
+
         postWritePreviewTags.replaceChildren();
 
         for (const tag of readTags()) {
-            const chip = document.createElement('span');
-            chip.className = 'post-write-preview-tag';
+            const chip = document.createElement("span");
+            chip.className = "post-write-preview-tag";
             chip.textContent = `#${tag}`;
             postWritePreviewTags.append(chip);
         }
@@ -73,28 +137,39 @@ async function initPostPage() {
         const markdown = postWriteMarkdown.value;
 
         if (!markdown.trim()) {
-            postWritePreview.textContent = '本文が入力されていません。';
+            postWritePreview.textContent = "本文が入力されていません。";
             return;
         }
 
-        if (typeof marked === 'undefined' || typeof DOMPurify === 'undefined') {
-            postWritePreview.textContent = 'プレビュー用ライブラリを読み込めませんでした。';
+        if (
+            typeof marked === "undefined" ||
+            typeof DOMPurify === "undefined"
+        ) {
+            postWritePreview.textContent =
+                "プレビュー用ライブラリを読み込めませんでした。";
             return;
         }
 
-        const html = marked.parse(markdown, { gfm: true, breaks: false, async: false });
+        const html = marked.parse(markdown, {
+            gfm: true,
+            breaks: false,
+            async: false,
+        });
+
         postWritePreview.innerHTML = DOMPurify.sanitize(html);
 
-        for (const link of postWritePreview.querySelectorAll('a[href]')) {
-            if (/^https?:\/\//i.test(link.getAttribute('href'))) {
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
+        for (const link of postWritePreview.querySelectorAll("a[href]")) {
+            const href = link.getAttribute("href") || "";
+
+            if (/^https?:\/\//i.test(href)) {
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
             }
         }
     }
 
     function setPostWriteMode(mode, focusTab = false) {
-        const preview = mode === 'preview';
+        const preview = mode === "preview";
 
         if (preview) {
             renderPostWritePreview();
@@ -103,8 +178,10 @@ async function initPostPage() {
         postWriteEditFields.hidden = preview;
         postWriteEditPanel.hidden = preview;
         postWritePreviewPanel.hidden = !preview;
-        postWriteEditTab.setAttribute('aria-selected', String(!preview));
-        postWritePreviewTab.setAttribute('aria-selected', String(preview));
+
+        postWriteEditTab.setAttribute("aria-selected", String(!preview));
+        postWritePreviewTab.setAttribute("aria-selected", String(preview));
+
         postWriteEditTab.tabIndex = preview ? -1 : 0;
         postWritePreviewTab.tabIndex = preview ? 0 : -1;
 
@@ -114,137 +191,185 @@ async function initPostPage() {
     }
 
     function showFieldError(field, message) {
-        setPostWriteMode('edit');
+        setPostWriteMode("edit");
         showPostWriteError(message);
         field.focus();
     }
 
-    postWriteEditTab.addEventListener('click', () => setPostWriteMode('edit'));
-    postWritePreviewTab.addEventListener('click', () => setPostWriteMode('preview'));
+    function setSaving(value) {
+        postWriteSubmit.disabled = value;
+        postWriteClear.disabled = value;
+        postWriteHome.disabled = value;
+    }
+
+    if (isEditMode) {
+        document.title = "投稿の編集 | MoonLog";
+
+        document.getElementById("post-write-page-title").textContent =
+            "投稿の編集";
+
+        document.getElementById("post-write-page-description").textContent =
+            "投稿内容を確認して変更を保存してください。";
+
+        postWriteSubmit.textContent = "変更を保存";
+        postWriteClear.textContent = "元に戻す";
+        postWriteHome.textContent = "自分の投稿へ";
+
+        const response = await authenticatedFetch(`/posts/${postId}/edit`);
+        if (!response) return;
+
+        await requireSuccess(response);
+        const post = await response.json();
+
+        if (
+            !post ||
+            String(post.post_id) !== postId ||
+            typeof post.title !== "string" ||
+            typeof post.content !== "string" ||
+            !Array.isArray(post.tags) ||
+            !post.tags.every(tag => typeof tag === "string")
+        ) {
+            throw new Error("投稿データの形式が正しくありません。");
+        }
+
+        originalPost = {
+            title: post.title,
+            content: post.content,
+            tags: [...post.tags],
+        };
+
+        postWriteTitle.value = originalPost.title;
+        postWriteMarkdown.value = originalPost.content;
+        postWriteTags.value = originalPost.tags.join(", ");
+    }
+
+    postWriteEditTab.addEventListener("click", () => {
+        setPostWriteMode("edit");
+    });
+
+    postWritePreviewTab.addEventListener("click", () => {
+        setPostWriteMode("preview");
+    });
 
     for (const tab of [postWriteEditTab, postWritePreviewTab]) {
-        tab.addEventListener('keydown', (event) => {
-            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        tab.addEventListener("keydown", event => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+                return;
+            }
 
             event.preventDefault();
-            setPostWriteMode(tab === postWriteEditTab ? 'preview' : 'edit', true);
+
+            setPostWriteMode(
+                tab === postWriteEditTab ? "preview" : "edit",
+                true,
+            );
         });
     }
 
-    // indexページへ
-    document.querySelector('#location-home').addEventListener('click', () => {
-        location.href = '../../index.html';
+    postWriteHome.addEventListener("click", () => {
+        location.href = returnUrl;
     });
 
-    // 投稿内容初期化
-    document.querySelector('#post-write-clear').addEventListener('click', () => {
-        postWriteForm.reset();
-        showPostWriteError('');
-        setPostWriteMode('edit');
+    postWriteClear.addEventListener("click", () => {
+        if (isEditMode) {
+            postWriteTitle.value = originalPost.title;
+            postWriteMarkdown.value = originalPost.content;
+            postWriteTags.value = originalPost.tags.join(", ");
+        } else {
+            postWriteForm.reset();
+        }
+
+        showPostWriteError("");
+        setPostWriteMode("edit");
         postWriteTitle.focus();
     });
 
-    // 投稿
-    postWriteForm.addEventListener('submit', async (event) => {
+    postWriteForm.addEventListener("submit", async event => {
         event.preventDefault();
 
         if (postWriteSubmit.disabled) return;
 
-        showPostWriteError('');
+        showPostWriteError("");
 
         const title = postWriteTitle.value.trim();
-        const content = postWriteMarkdown.value.trim();
+        const content = postWriteMarkdown.value;
         const tags = readTags();
 
-        if (!title) {
-            showFieldError(postWriteTitle, 'タイトルを入力してください。');
+        if (!title || [...title].length > 100) {
+            showFieldError(
+                postWriteTitle,
+                "タイトルは1〜100文字で入力してください。",
+            );
             return;
         }
 
-        if (!content) {
-            showFieldError(postWriteMarkdown, '本文を入力してください。');
+        if (!content.trim()) {
+            showFieldError(postWriteMarkdown, "本文を入力してください。");
             return;
         }
 
         if (tags.length > 5) {
-            showFieldError(postWriteTags, 'タグは5個まで入力できます。');
+            showFieldError(postWriteTags, "タグは5個まで入力できます。");
             return;
         }
 
-        if (tags.some((tag) => [...tag].length > 10)) {
-            showFieldError(postWriteTags, '各タグは10文字以内で入力してください。');
+        if (tags.some(tag => [...tag].length > 10)) {
+            showFieldError(
+                postWriteTags,
+                "各タグは10文字以内で入力してください。",
+            );
             return;
         }
 
-        // ここに投稿APIへのリクエストを追加する
-        const payload = {
-            title,
-            content,
-            tags,
-            is_notice: canWriteNotice && postWriteIsNotice.checked,
-        };
-        const accessToken = sessionStorage.getItem("access_token");
+        const payload = {title, content, tags};
 
-        postWriteSubmit.disabled = true;
+        if (!isEditMode) {
+            payload.is_notice =
+                canWriteNotice && postWriteIsNotice.checked;
+        }
+
+        setSaving(true);
 
         try {
-            let response = await fetch("https://api.moonlog.dev/posts", {
-                method: "POST"
-                , headers: {
-                    Authorization: `Bearer ${accessToken}`
-                    , "Content-Type": "application/json"
-                }
-                , body: JSON.stringify(payload)
+            const path = isEditMode ? `/posts/${postId}` : "/posts";
+
+            const response = await authenticatedFetch(path, {
+                method: isEditMode ? "PATCH" : "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
             });
 
-            // トークンの期間切れなどで現在のトークンが使えない場合
-            // Access Tokenを再発行して、再確認する。
-            if (response.status === 401) {
+            if (!response) return;
 
-                // 再認証
-                if (!(await requireAuth())) return;
+            await requireSuccess(response);
 
-                const newAccessToken = sessionStorage.getItem("access_token");
+            alert(
+                isEditMode
+                    ? "投稿を更新しました。"
+                    : "投稿が正常に登録されました。",
+            );
 
-                // 再提出
-                response = await fetch("https://api.moonlog.dev/posts", {
-                    method: "POST",
-                    headers: {
-                        Authorization: `Bearer ${newAccessToken}`,
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(payload)
-                });
-            }
-
-            if (response.ok) {
-                alert("投稿が正常に登録されました。");
-                location.href = "../../index.html";
-                return;
-            }
-
-            if (response.status === 403) {
-                showPostWriteError("お知らせを投稿する権限がありません。");
-                return;
-            }
-
-
-            showPostWriteError(`投稿に失敗しました (${response.status})。`);
+            location.href = returnUrl;
         } catch (error) {
             console.error(error);
-            showPostWriteError("投稿を完了できませんでした。もう一度お試しください。");
+            showPostWriteError(
+                error.message || "投稿を完了できませんでした。",
+            );
         } finally {
-            postWriteSubmit.disabled = false;
+            setSaving(false);
         }
     });
 
     postWriteForm.hidden = false;
 }
 
-initPostPage().catch((error) => {
+initPostPage().catch(error => {
     console.error(error);
 
-    const errorMessage = document.querySelector('#post-write-auth-error');
-    errorMessage.textContent = '認証状態を確認できませんでした。ページを再読み込みしてください。';
+    const errorMessage = document.getElementById("post-write-auth-error");
+    errorMessage.textContent =
+        error.message || "投稿画面を読み込めませんでした。";
     errorMessage.hidden = false;
 });
