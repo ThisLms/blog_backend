@@ -353,18 +353,3 @@
     outline: 2px solid var(--aqua);
     outline-offset: 3px;
 }
-
-.post-list-page .post-search {
-    margin-bottom: 12px;
-}
-
-.post-list-page .post-list-reset {
-    display: inline-block;
-    margin-bottom: 24px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.post-list-page .post-list-reset:hover {
-    color: var(--accent);
-}
