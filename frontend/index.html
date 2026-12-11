@@ -1,25 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ja">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MoonLog</title>
+
     <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/pages/home.css">
 </head>
 
 <body>
-
-    <!-- 공통 헤더 -->
     <header id="header"></header>
 
     <div class="layout">
-
-        <!-- 공통 사이드 메뉴 -->
         <aside id="sidebar"></aside>
 
-        <!-- 페이지별 내용 -->
-        <main>
+        <main class="home-page">
             <section class="intro">
                 <div id="top-title">
                     <div>
@@ -27,44 +24,78 @@
                         <p>開発を通じて学び、成長を記録する場所。</p>
                     </div>
 
-                    <form class="post-search" action="/pages/posts/posts.html" method="get" role="search"
+                    <form class="post-search"
+                        action="/pages/posts/posts.html"
+                        method="get"
+                        role="search"
                         aria-label="投稿検索">
-                        <label class="post-search-label" for="index-search-type">
+
+                        <label class="post-search-label"
+                            for="index-search-type">
                             検索対象
                         </label>
 
                         <select id="index-search-type" name="search_type">
                             <option value="title">タイトル</option>
                             <option value="author">投稿者</option>
-                            <option value="keyword" selected>キーワード</option>
+                            <option value="keyword" selected>
+                                キーワード
+                            </option>
                         </select>
 
-                        <label class="post-search-label" for="index-search-q">検索語</label>
+                        <label class="post-search-label"
+                            for="index-search-q">
+                            検索語
+                        </label>
 
-                        <input id="index-search-q" name="q" type="search" maxlength="100" placeholder="検索語を入力" required>
+                        <input id="index-search-q"
+                            name="q"
+                            type="search"
+                            maxlength="100"
+                            placeholder="検索語を入力"
+                            required>
 
                         <button type="submit">検索</button>
                     </form>
                 </div>
             </section>
-            <section class="posts">
-                <h2>お知らせ</h2>
-                <p id="notice-posts-status" role="status" aria-live="polite">
-                    読み込み中です。
-                </p>
-                <div id="notice-posts-list"></div>
 
-                <h2>最近の投稿</h2>
+            <div class="posts home-post-columns">
+                <section class="home-post-column"
+                    aria-labelledby="notice-posts-title">
 
-                <p id="recent-posts-status" role="status" aria-live="polite">
-                    読み込み中です。
-                </p>
-                <div id="recent-posts-list"></div>
-            </section>
+                    <h2 id="notice-posts-title">お知らせ</h2>
+
+                    <p id="notice-posts-status"
+                        class="home-post-status"
+                        role="status"
+                        aria-live="polite">
+                        読み込み中です。
+                    </p>
+
+                    <div id="notice-posts-list"
+                        class="home-post-list"></div>
+                </section>
+
+                <section class="home-post-column"
+                    aria-labelledby="recent-posts-title">
+
+                    <h2 id="recent-posts-title">最近の投稿</h2>
+
+                    <p id="recent-posts-status"
+                        class="home-post-status"
+                        role="status"
+                        aria-live="polite">
+                        読み込み中です。
+                    </p>
+
+                    <div id="recent-posts-list"
+                        class="home-post-list"></div>
+                </section>
+            </div>
         </main>
     </div>
 
-    <!-- 공통 푸터 -->
     <footer id="footer"></footer>
 
     <script src="./js/components/components.js"></script>
