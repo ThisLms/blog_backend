@@ -2,7 +2,8 @@ from fastapi import APIRouter,HTTPException,Header,Response,Query
 
 
 from app.schemas.signup import SignupRequest
-from app.services.user_service import service_signup,service_get_profile
+from app.schemas.user_edit import UserEditRequest
+from app.services.user_service import service_signup,service_get_profile,service_update_profile
 from app.services.auth_service import service_verify
 from app.services.post_service import service_get_list
 
@@ -79,6 +80,65 @@ def router_get_my_posts(
         "posts": result["result"],
         "total": result["total"],
     }
+
+@router.patch("/me")
+def router_update_profile(
+    data: UserEditRequest,
+    response: Response,
+    authorization: str | None = Header(default=None),
+):
+    auth_result = service_verify(authorization)
+
+    if not auth_result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=auth_result["status"],
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    result = service_update_profile(
+        data,
+        auth_result["user_id"],
+    )
+
+    if not result["flag"]:
+        error_code = result["error_code"]
+
+        if error_code == "USER_NOT_FOUND":
+            raise HTTPException(
+                status_code=401,
+                detail="invalid",
+                headers={
+                    "WWW-Authenticate": "Bearer",
+                    "Cache-Control": "no-store",
+                },
+            )
+
+        if error_code == "EMAIL_DUPLICATE":
+            raise HTTPException(
+                status_code=409,
+                detail="このメールアドレスは既に使用されています。",
+                headers={"Cache-Control": "no-store"},
+            )
+
+        if error_code == "E016":
+            raise HTTPException(
+                status_code=422,
+                detail="入力内容を確認してください。",
+                headers={"Cache-Control": "no-store"},
+            )
+
+        raise HTTPException(
+            status_code=500,
+            detail="会員情報の更新に失敗しました。",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["profile"]
 
 @router.post("/")
 def router_join_member(data: SignupRequest):

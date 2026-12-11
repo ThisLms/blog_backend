@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会員情報の編集 | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/user/edit.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="profile-edit-page">
+            <section class="profile-edit-card"
+                aria-labelledby="profile-edit-title">
+
+                <h2 id="profile-edit-title">会員情報の編集</h2>
+
+                <p id="profile-edit-status" role="status" aria-live="polite">
+                    会員情報を読み込んでいます。
+                </p>
+
+                <p id="profile-edit-error" role="alert" hidden></p>
+
+                <form id="profile-edit-form" hidden>
+                    <fieldset id="profile-edit-fields">
+                        <legend class="profile-edit-legend">
+                            編集する会員情報
+                        </legend>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-login-id">
+                                ログインID
+                            </label>
+
+                            <input id="profile-edit-login-id"
+                                type="text"
+                                autocomplete="username"
+                                aria-describedby="profile-edit-login-id-hint"
+                                readonly>
+
+                            <p id="profile-edit-login-id-hint"
+                                class="profile-edit-hint">
+                                ログインIDは変更できません。
+                            </p>
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-user-name">
+                                表示名
+                            </label>
+
+                            <input id="profile-edit-user-name"
+                                name="user_name"
+                                type="text"
+                                autocomplete="nickname"
+                                maxlength="25"
+                                required>
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-email">
+                                メールアドレス
+                            </label>
+
+                            <input id="profile-edit-email"
+                                name="email"
+                                type="email"
+                                autocomplete="email"
+                                maxlength="70"
+                                required>
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-gender">
+                                性別（任意）
+                            </label>
+
+                            <select id="profile-edit-gender" name="gender">
+                                <option value="">未選択</option>
+                                <option value="1">男性</option>
+                                <option value="2">女性</option>
+                            </select>
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-birthday">
+                                生年月日（任意）
+                            </label>
+
+                            <input id="profile-edit-birthday"
+                                name="birthday"
+                                type="date"
+                                min="1000-01-01"
+                                max="9999-12-31"
+                                autocomplete="bday">
+                        </div>
+
+                        <div class="profile-edit-field">
+                            <label for="profile-edit-introduction">
+                                自己紹介（任意）
+                            </label>
+
+                            <textarea id="profile-edit-introduction"
+                                name="introduction"
+                                rows="6"
+                                maxlength="2000"
+                                aria-describedby="profile-edit-introduction-hint"></textarea>
+
+                            <p id="profile-edit-introduction-hint"
+                                class="profile-edit-hint">
+                                2,000文字以内で入力してください。
+                            </p>
+                        </div>
+
+                        <div class="profile-edit-actions">
+                            <button id="profile-edit-submit" type="submit">
+                                変更を保存する
+                            </button>
+
+                            <a href="./mypage.html">
+                                マイページに戻る
+                            </a>
+                        </div>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/user/edit.js"></script>
+</body>
+</html>

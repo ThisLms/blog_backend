@@ -60,12 +60,14 @@ def repository_signup(user_info,conn = None):
             conn.close()
 
 # MyPage
-def repository_get_profile(user_id):
-    conn = None
+def repository_get_profile(user_id, conn=None):
+    owns_connection = conn is None
     cursor = None
 
     try:
-        conn = get_connect()
+        if owns_connection:
+            conn = get_connect()
+
         cursor = conn.cursor()
 
         sql = """
@@ -89,6 +91,71 @@ def repository_get_profile(user_id):
 
     except Exception:
         logger.exception("会員情報の取得に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if owns_connection and conn is not None:
+            conn.close()
+
+def repository_update_profile(user_id, user_info):
+    conn = None
+    cursor = None
+
+    try:
+        conn = get_connect()
+        conn.begin()
+        cursor = conn.cursor()
+
+        # 存在確認と更新を同じトランザクションで行う
+        select_sql = """
+            SELECT user_id
+            FROM users
+            WHERE user_id = %s
+            FOR UPDATE;
+        """
+
+        cursor.execute(select_sql, (user_id,))
+
+        if cursor.fetchone() is None:
+            conn.commit()
+            return None
+
+        update_sql = """
+            UPDATE users
+            SET
+                user_name = %s,
+                email = %s,
+                gender = %s,
+                birthday = %s,
+                introduction = %s
+            WHERE user_id = %s;
+        """
+
+        cursor.execute(update_sql, (
+            user_info["user_name"],
+            user_info["email"],
+            user_info["gender"],
+            user_info["birthday"],
+            user_info["introduction"],
+            user_id,
+        ))
+
+        profile = repository_get_profile(user_id, conn=conn)
+
+        if profile is None:
+            raise RuntimeError("更新した会員情報を取得できませんでした。")
+
+        conn.commit()
+        return profile
+
+    except Exception:
+        if conn is not None:
+            conn.rollback()
+
+        logger.exception("会員情報の更新に失敗しました。")
         raise
 
     finally:
