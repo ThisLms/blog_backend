@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>退会手続き | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/user/withdraw.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="withdraw-page">
+            <section class="withdraw-card" aria-labelledby="withdraw-title">
+                <h2 id="withdraw-title">退会手続き</h2>
+
+                <p id="withdraw-status" role="status" aria-live="polite">
+                    会員情報を読み込んでいます。
+                </p>
+
+                <p id="withdraw-error" role="alert" hidden></p>
+
+                <div id="withdraw-content" hidden>
+                    <dl class="withdraw-profile">
+                        <div>
+                            <dt>ログインID</dt>
+                            <dd id="withdraw-login-id"></dd>
+                        </div>
+
+                        <div>
+                            <dt>表示名</dt>
+                            <dd id="withdraw-user-name"></dd>
+                        </div>
+
+                        <div>
+                            <dt>削除される投稿</dt>
+                            <dd id="withdraw-post-count"></dd>
+                        </div>
+                    </dl>
+
+                    <div class="withdraw-warning">
+                        <h3>退会前にご確認ください</h3>
+
+                        <ul>
+                            <li>アカウントと自分の投稿が削除されます。</li>
+                            <li>削除した情報は復元できません。</li>
+                            <li>すべてのログインセッションが無効になります。</li>
+                        </ul>
+                    </div>
+
+                    <form id="withdraw-form" hidden>
+                        <fieldset id="withdraw-fields">
+                            <legend class="withdraw-legend">
+                                本人確認と削除への同意
+                            </legend>
+
+                            <div class="withdraw-field">
+                                <label for="withdraw-password">
+                                    現在のパスワード
+                                </label>
+
+                                <input id="withdraw-password"
+                                    name="password"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    maxlength="15"
+                                    required>
+                            </div>
+
+                            <label class="withdraw-confirm"
+                                for="withdraw-confirm">
+                                <input id="withdraw-confirm"
+                                    type="checkbox"
+                                    required>
+
+                                <span>
+                                    アカウントとすべての投稿が削除され、
+                                    復元できないことを理解しました。
+                                </span>
+                            </label>
+
+                            <button id="withdraw-submit" type="submit">
+                                退会してデータを削除する
+                            </button>
+                        </fieldset>
+                    </form>
+                </div>
+
+                <a class="withdraw-back" href="./mypage.html">
+                    マイページに戻る
+                </a>
+            </section>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/user/withdraw.js"></script>
+</body>
+</html>

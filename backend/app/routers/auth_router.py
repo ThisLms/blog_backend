@@ -3,6 +3,7 @@ from fastapi import APIRouter,HTTPException,Response,Cookie,Header
 
 from app.schemas.login import LoginRequest
 from app.config.exceptions import InvalidRefreshToken
+from app.services.user_service import service_get_profile
 from app.services.auth_service import service_login,service_logout,service_verify,service_refresh_token
 
 router = APIRouter()
@@ -67,25 +68,31 @@ def router_logout(refresh_token: str | None = Cookie(default=None)):
 
 # 認証・認可に関する
 @router.get("/me")
-def router_authorization(authorization : str | None = Header(default=None)):
+def router_authorization(response: Response,authorization: str | None = Header(default=None)):
     result = service_verify(authorization)
 
-    if result["flag"] == False:
-        if result["status"] == "expire": # refresh token 再発行
-            raise HTTPException (
-                status_code=401
-                ,detail=result["status"]
-            )
-        if result["status"] == "invalid" : # ログイン画面に遷移する
-            raise HTTPException (
-                status_code=401
-                ,detail=result["status"]
-            )
-        if result["status"] == "not" : # ログイン画面に遷移する
-            raise HTTPException (
-                status_code=401
-                ,detail=result["status"]
-            )
+    if not result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=result["status"],
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    if service_get_profile(result["user_id"]) is None:
+        raise HTTPException(
+            status_code=401,
+            detail="invalid",
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    response.headers["Cache-Control"] = "no-store"
+    return None
 
 @router.post("/refresh")
 def router_refresh_token(response: Response, refresh_token: str | None = Cookie(default=None)):

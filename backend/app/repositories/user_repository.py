@@ -1,4 +1,5 @@
 import logging
+from contextlib import contextmanager
 
 from app.db.connection import get_connect
 
@@ -164,3 +165,108 @@ def repository_update_profile(user_id, user_info):
 
         if conn is not None:
             conn.close()
+
+@contextmanager
+def transaction():
+    conn = get_connect()
+
+    try:
+        conn.begin()
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+
+def get_withdrawal_user(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                u.user_id,
+                u.login_id,
+                u.user_name,
+                u.hashed_password,
+                a.authority_name
+            FROM users AS u
+            INNER JOIN authority AS a
+                ON a.authority_id = u.authority_id
+            WHERE u.user_id = %s
+            FOR UPDATE;
+        """
+
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchone()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def get_withdrawal_posts(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                post_id,
+                is_notice
+            FROM post
+            WHERE user_id = %s
+            ORDER BY post_id
+            FOR UPDATE;
+        """
+
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchall()
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def delete_user_posts(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            DELETE FROM post
+            WHERE user_id = %s;
+        """
+
+        cursor.execute(sql, (user_id,))
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def delete_user_account(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            DELETE FROM users
+            WHERE user_id = %s;
+        """
+
+        cursor.execute(sql, (user_id,))
+
+        if cursor.rowcount != 1:
+            raise RuntimeError("削除対象の会員を確認できませんでした。")
+
+    finally:
+        if cursor is not None:
+            cursor.close()

@@ -3,11 +3,91 @@ from fastapi import APIRouter,HTTPException,Header,Response,Query
 
 from app.schemas.signup import SignupRequest
 from app.schemas.user_edit import UserEditRequest
-from app.services.user_service import service_signup,service_get_profile,service_update_profile
+from app.schemas.user_withdraw import UserWithdrawRequest
 from app.services.auth_service import service_verify
 from app.services.post_service import service_get_list
+from app.services.user_service import (
+    service_signup
+    ,service_get_profile
+    ,service_update_profile
+    ,service_get_withdrawal
+    ,service_withdraw
+    )
 
 router = APIRouter()
+
+def get_withdrawal_authenticated_user_id(authorization):
+    result = service_verify(authorization)
+
+    if not result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=result["status"],
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    return result["user_id"]
+
+
+def check_withdrawal_result(result):
+    if result["flag"]:
+        return
+
+    error_code = result["error_code"]
+
+    if error_code == "USER_NOT_FOUND":
+        raise HTTPException(
+            status_code=401,
+            detail="invalid",
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    errors = {
+        "CONFIRM_REQUIRED": (
+            422,
+            "削除への同意を確認してください。",
+        ),
+        "PASSWORD_MISMATCH": (
+            403,
+            "現在のパスワードが一致しません。",
+        ),
+        "ADMIN_WITHDRAW_FORBIDDEN": (
+            403,
+            "管理者は退会できません。運営を引き継ぎ、"
+            "一般会員に変更してから手続きしてください。",
+        ),
+        "WITHDRAW_FORBIDDEN": (
+            403,
+            "このアカウントでは退会手続きを行えません。",
+        ),
+        "NOTICE_EXISTS": (
+            409,
+            "自分のお知らせが残っています。"
+            "管理者に引き継ぎまたは削除を依頼してください。",
+        ),
+        "POST_COUNT_CHANGED": (
+            409,
+            "投稿件数が変わりました。"
+            "ページを再読み込みして削除対象を確認してください。",
+        ),
+    }
+
+    status_code, message = errors.get(
+        error_code,
+        (500, "退会処理に失敗しました。"),
+    )
+
+    raise HTTPException(
+        status_code=status_code,
+        detail=message,
+        headers={"Cache-Control": "no-store"},
+    )
 
 @router.get("/me")
 def router_get_profile(
@@ -139,6 +219,43 @@ def router_update_profile(
 
     response.headers["Cache-Control"] = "no-store"
     return result["profile"]
+
+@router.get("/me/withdrawal")
+def router_get_withdrawal(
+    response: Response,
+    authorization: str | None = Header(default=None),
+):
+    user_id = get_withdrawal_authenticated_user_id(authorization)
+
+    result = service_get_withdrawal(user_id)
+    check_withdrawal_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["result"]
+
+
+@router.delete("/me", status_code=204)
+def router_withdraw(
+    data: UserWithdrawRequest,
+    authorization: str | None = Header(default=None),
+):
+    user_id = get_withdrawal_authenticated_user_id(authorization)
+
+    result = service_withdraw(data, user_id)
+    check_withdrawal_result(result)
+
+    response = Response(status_code=204)
+    response.headers["Cache-Control"] = "no-store"
+
+    response.delete_cookie(
+        key="refresh_token",
+        path="/",
+        httponly=True,
+        secure=True,
+        samesite="lax",
+    )
+
+    return response
 
 @router.post("/")
 def router_join_member(data: SignupRequest):
