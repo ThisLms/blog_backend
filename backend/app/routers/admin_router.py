@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import (
     APIRouter,
     Header,
@@ -8,6 +10,11 @@ from fastapi import (
 )
 
 from app.schemas.admin_user import AdminUserAuthorityRequest
+from app.schemas.admin_notice import (
+    AdminNoticeWriteRequest,
+    AdminNoticeStatusRequest,
+    AdminNoticeOwnerRequest,
+)
 from app.services.auth_service import service_verify
 from app.services.admin_service import (
     service_get_admin,
@@ -15,10 +22,12 @@ from app.services.admin_service import (
     service_get_admin_user,
     service_change_user_authority,
 )
-
+from app.services.admin_notice_service import (
+    service_get_admin_notice_list,
+    service_admin_notice_action,
+)
 
 router = APIRouter()
-
 
 def check_admin_result(result):
     if result["flag"]:
@@ -74,6 +83,62 @@ def check_admin_result(result):
         headers={"Cache-Control": "no-store"},
     )
 
+def check_admin_notice_result(result):
+    if result["flag"]:
+        return
+
+    error_code = result["error_code"]
+
+    if error_code in {
+        "ACTOR_NOT_FOUND",
+        "ADMIN_REQUIRED",
+        "USER_NOT_FOUND",
+        "RETRY_REQUIRED",
+    }:
+        check_admin_result(result)
+        return
+
+    errors = {
+        "POST_NOT_FOUND": (
+            404,
+            "投稿が見つかりませんでした。",
+        ),
+        "INVALID_NOTICE": (
+            422,
+            "タイトル・本文・タグを確認してください。"
+            "本文はUTF-8で65,535バイト以内にしてください。",
+        ),
+        "NOT_A_NOTICE": (
+            409,
+            "この投稿は現在お知らせではありません。"
+            "一覧を読み直してください。",
+        ),
+        "NOTICE_STATE_CHANGED": (
+            409,
+            "投稿の区分が変更されています。"
+            "一覧を読み直してください。",
+        ),
+        "OWNER_NOT_ADMIN": (
+            409,
+            "引き継ぎ先には現在の管理者を指定してください。",
+        ),
+        "NOTICE_OWNER_CHANGED": (
+            409,
+            "投稿者が変更されています。"
+            "一覧を読み直してください。",
+        ),
+    }
+
+    status_code, message = errors.get(
+        error_code,
+        (500, "お知らせの処理に失敗しました。"),
+    )
+
+    raise HTTPException(
+        status_code=status_code,
+        detail=message,
+        headers={"Cache-Control": "no-store"},
+    )
 
 def get_authenticated_admin(authorization):
     auth_result = service_verify(authorization)
@@ -157,3 +222,142 @@ def router_change_user_authority(
         "user_id": result["user_id"],
         "authority_name": result["authority_name"],
     }
+
+@router.get("/posts")
+def router_get_admin_notice_list(
+    response: Response,
+    page: int = Query(default=1, ge=1, le=1_000_000),
+    kind: Literal["notice", "normal"] = "notice",
+    search_type: Literal["title", "author"] = "title",
+    q: str | None = Query(default=None, max_length=100),
+    authorization: str | None = Header(default=None),
+):
+    get_authenticated_admin(authorization)
+
+    result = service_get_admin_notice_list(
+        page,
+        kind,
+        search_type,
+        q,
+    )
+
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+@router.post("/posts", status_code=201)
+def router_create_admin_notice(
+    data: AdminNoticeWriteRequest,
+    response: Response,
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "create",
+        data=data,
+    )
+    check_admin_notice_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return {"post_id": result["post_id"]}
+
+@router.get("/posts/{post_id}/edit")
+def router_get_admin_notice_editor(
+    response: Response,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "editor",
+        post_id=post_id,
+    )
+    check_admin_notice_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["post"]
+
+@router.patch("/posts/{post_id}")
+def router_update_admin_notice(
+    data: AdminNoticeWriteRequest,
+    response: Response,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "update",
+        post_id=post_id,
+        data=data,
+    )
+    check_admin_notice_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return {"post_id": result["post_id"]}
+
+
+@router.patch("/posts/{post_id}/notice")
+def router_change_admin_notice_status(
+    data: AdminNoticeStatusRequest,
+    response: Response,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "status",
+        post_id=post_id,
+        data=data,
+    )
+    check_admin_notice_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return {"post_id": result["post_id"]}
+
+
+@router.patch("/posts/{post_id}/owner")
+def router_change_admin_notice_owner(
+    data: AdminNoticeOwnerRequest,
+    response: Response,
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "owner",
+        post_id=post_id,
+        data=data,
+    )
+    check_admin_notice_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return {"post_id": result["post_id"]}
+
+
+@router.delete("/posts/{post_id}", status_code=204)
+def router_delete_admin_notice(
+    post_id: int = Path(gt=0),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_admin_notice_action(
+        admin["user_id"],
+        "delete",
+        post_id=post_id,
+    )
+    check_admin_notice_result(result)
+
+    return Response(
+        status_code=204,
+        headers={"Cache-Control": "no-store"},
+    )

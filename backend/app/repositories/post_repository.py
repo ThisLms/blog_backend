@@ -399,14 +399,18 @@ def get_post_for_change(conn, post_id):
         cursor = conn.cursor()
 
         sql = """
-            SELECT post_id, user_id, title, content
+            SELECT
+                post_id,
+                user_id,
+                title,
+                content,
+                is_notice
             FROM post
             WHERE post_id = %s
             FOR UPDATE;
         """
 
-        cursor.execute(sql,(post_id,))
-
+        cursor.execute(sql, (post_id,))
         return cursor.fetchone()
 
     finally:

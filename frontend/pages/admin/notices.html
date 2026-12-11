@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ管理 | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/notices.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-page admin-notices-page">
+            <h2 id="admin-notices-title">お知らせ管理</h2>
+
+            <p id="admin-notices-status" role="status" aria-live="polite">
+                読み込み中です。
+            </p>
+            <p id="admin-notices-error" role="alert" hidden></p>
+            <p id="admin-notices-message"
+                role="status" aria-live="polite" hidden></p>
+
+            <div id="admin-notices-content" hidden>
+                <a class="admin-notice-create"
+                    href="../posts/post.html?admin=1">
+                    お知らせを作成する
+                </a>
+
+                <form id="admin-notices-search"
+                    class="post-search"
+                    action="./notices.html"
+                    method="get"
+                    role="search">
+
+                    <label class="post-search-label"
+                        for="admin-notices-kind">投稿区分</label>
+                    <select id="admin-notices-kind" name="kind">
+                        <option value="notice">お知らせ</option>
+                        <option value="normal">一般投稿</option>
+                    </select>
+
+                    <label class="post-search-label"
+                        for="admin-notices-search-type">検索対象</label>
+                    <select id="admin-notices-search-type"
+                        name="search_type">
+                        <option value="title">タイトル</option>
+                        <option value="author">投稿者</option>
+                    </select>
+
+                    <label class="post-search-label"
+                        for="admin-notices-q">検索語</label>
+                    <input id="admin-notices-q"
+                        name="q" type="search"
+                        maxlength="100"
+                        placeholder="検索語を入力">
+
+                    <button type="submit">検索</button>
+                </form>
+
+                <p class="admin-notice-help">
+                    一般投稿をお知らせに変更する場合も、投稿者は維持されます。
+                </p>
+
+                <section id="admin-notices-list"
+                    aria-labelledby="admin-notices-title"></section>
+
+                <nav id="admin-notices-pagination"
+                    class="admin-notice-pagination"
+                    aria-label="ページ切り替え"
+                    hidden>
+                    <a id="admin-notices-prev" hidden>← 前へ</a>
+                    <span id="admin-notices-page-info"></span>
+                    <a id="admin-notices-next" hidden>次へ →</a>
+                </nav>
+
+                <section id="admin-notices-owner-panel"
+                    class="admin-notice-owner-panel"
+                    aria-labelledby="admin-notices-owner-title"
+                    hidden>
+
+                    <h3 id="admin-notices-owner-title">
+                        お知らせの引き継ぎ
+                    </h3>
+                    <p id="admin-notices-owner-description"></p>
+
+                    <p class="admin-notice-help">
+                        引き継ぎ先は現在の管理者に限られます。
+                        <a href="./users.html"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            会員管理で会員IDを確認する
+                        </a>
+                    </p>
+
+                    <form id="admin-notices-owner-form">
+                        <label for="admin-notices-owner-id">
+                            引き継ぎ先の会員ID
+                        </label>
+                        <input id="admin-notices-owner-id"
+                            type="number"
+                            min="1"
+                            max="2147483647"
+                            step="1"
+                            required>
+                        <button type="submit">引き継ぐ</button>
+                    </form>
+                </section>
+            </div>
+
+            <a class="admin-back" href="./index.html">
+                管理者ページに戻る
+            </a>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/admin/notices.js"></script>
+</body>
+</html>

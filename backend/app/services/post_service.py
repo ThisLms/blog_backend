@@ -14,6 +14,20 @@ from app.repositories.post_repository import (
     ,delete_post_record
     )
 
+def can_change_owned_post(conn, post, user_id):
+    if post["user_id"] != user_id:
+        return False
+
+    if post["is_notice"] == 1:
+        author = get_post_author(conn, user_id)
+
+        return (
+            author is not None
+            and author["authority_name"] == "ADMIN"
+        )
+
+    return True
+
 def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_type="keyword",q=None):
     tag = tag.strip() if tag else None
     tag = tag or None
@@ -147,7 +161,7 @@ def service_get_post_editor(post_id, user_id):
                 ,"error_code": "E009"
                 }
 
-        if post["user_id"] != user_id:
+        if not can_change_owned_post(conn, post, user_id):
             return {
                 "flag": False
                 ,"error_code": "E007"
@@ -191,7 +205,7 @@ def service_update_post(post_id, data, user_id):
                 ,"error_code": "E009"
                 }
 
-        if post["user_id"] != user_id:
+        if not can_change_owned_post(conn, post, user_id):
             return {
                 "flag": False
                 ,"error_code": "E007"
@@ -232,7 +246,7 @@ def service_delete_post(post_id, user_id):
                 ,"error_code": "E009"
                 }
 
-        if post["user_id"] != user_id:
+        if not can_change_owned_post(conn, post, user_id):
             return {
                 "flag": False
                 ,"error_code": "E007"

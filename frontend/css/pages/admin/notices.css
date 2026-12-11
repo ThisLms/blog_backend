@@ -1,0 +1,155 @@
+.admin-notices-page #admin-notices-title {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.admin-notices-page #admin-notices-status,
+.admin-notices-page #admin-notices-error,
+.admin-notices-page #admin-notices-message {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-notices-page #admin-notices-status {
+    color: var(--muted);
+}
+
+.admin-notices-page #admin-notices-error {
+    color: #ff9b9b;
+}
+
+.admin-notices-page #admin-notices-message {
+    color: var(--accent);
+}
+
+.admin-notices-page .admin-notice-create {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 12px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-notices-page .admin-notice-create:hover {
+    background-color: var(--aqua);
+    border-color: var(--aqua);
+}
+
+.admin-notices-page .admin-notice-help {
+    margin: 16px 0 24px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-notices-page .admin-notice-help a {
+    color: var(--accent);
+}
+
+.admin-notices-page #admin-notices-list {
+    display: grid;
+    gap: 15px;
+}
+
+.admin-notices-page .admin-notice-card {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-notices-page .admin-notice-card h3 {
+    margin: 0 0 12px;
+}
+
+.admin-notices-page .admin-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.admin-notices-page .admin-notice-actions button,
+.admin-notices-page .admin-notice-actions a,
+.admin-notices-page #admin-notices-owner-form button {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-notices-page .admin-notice-actions .admin-notice-delete {
+    color: #ff9b9b;
+}
+
+.admin-notices-page .admin-notice-actions button:hover:not(:disabled),
+.admin-notices-page .admin-notice-actions a:hover,
+.admin-notices-page #admin-notices-owner-form button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.admin-notices-page button:disabled,
+.admin-notices-page input:disabled,
+.admin-notices-page select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-notices-page .admin-notice-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.admin-notices-page .admin-notice-pagination a {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+}
+
+.admin-notices-page .admin-notice-owner-panel {
+    margin-top: 30px;
+    padding: clamp(20px, 4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.admin-notices-page .admin-notice-owner-panel h3 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.admin-notices-page #admin-notices-owner-description {
+    overflow-wrap: anywhere;
+}
+
+.admin-notices-page #admin-notices-owner-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.admin-notices-page #admin-notices-owner-id {
+    max-width: 100%;
+    padding: 10px 12px;
+    margin: 0 8px 10px 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
