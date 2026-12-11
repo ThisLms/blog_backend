@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,9 +25,7 @@
 
             <p id="admin-error" role="alert" hidden></p>
 
-            <section id="admin-content"
-                aria-labelledby="admin-menu-title"
-                hidden>
+            <section id="admin-content" aria-labelledby="admin-menu-title" hidden>
 
                 <div class="admin-summary">
                     <h3 id="admin-menu-title">管理メニュー</h3>
@@ -36,23 +35,19 @@
 
                 <ul class="admin-menu">
                     <li>
-                        <button class="admin-menu-item"
-                            type="button"
-                            disabled>
+                        <a class="admin-menu-item" href="./users.html">
                             <span class="admin-menu-text">
                                 <span class="admin-menu-name">会員管理</span>
                                 <span class="admin-menu-description">
                                     会員情報の確認と権限の管理
                                 </span>
                             </span>
-                            <span class="admin-menu-badge">準備中</span>
-                        </button>
+                            <span class="admin-menu-badge">開く</span>
+                        </a>
                     </li>
 
                     <li>
-                        <button class="admin-menu-item"
-                            type="button"
-                            disabled>
+                        <button class="admin-menu-item" type="button" disabled>
                             <span class="admin-menu-text">
                                 <span class="admin-menu-name">お知らせ管理</span>
                                 <span class="admin-menu-description">
@@ -64,9 +59,7 @@
                     </li>
 
                     <li>
-                        <button class="admin-menu-item"
-                            type="button"
-                            disabled>
+                        <button class="admin-menu-item" type="button" disabled>
                             <span class="admin-menu-text">
                                 <span class="admin-menu-name">投稿管理</span>
                                 <span class="admin-menu-description">
@@ -78,9 +71,7 @@
                     </li>
 
                     <li>
-                        <button class="admin-menu-item"
-                            type="button"
-                            disabled>
+                        <button class="admin-menu-item" type="button" disabled>
                             <span class="admin-menu-text">
                                 <span class="admin-menu-name">管理者操作履歴</span>
                                 <span class="admin-menu-description">
@@ -105,4 +96,5 @@
     <script defer src="../../js/pages/api/certification.js"></script>
     <script defer src="../../js/pages/admin/index.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,202 @@
+.admin-users-page #admin-users-title {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.admin-users-page #admin-users-status,
+.admin-users-page #admin-users-error,
+.admin-users-page #admin-users-message {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-users-page #admin-users-status {
+    color: var(--muted);
+}
+
+.admin-users-page #admin-users-error {
+    color: #ff9b9b;
+}
+
+.admin-users-page #admin-users-message {
+    color: var(--accent);
+}
+
+.admin-users-page .admin-users-reset {
+    display: inline-block;
+    margin: 12px 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-users-page .admin-users-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.admin-users-page .admin-users-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+.admin-users-page .admin-users-table caption {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.admin-users-page .admin-users-table th,
+.admin-users-page .admin-users-table td {
+    padding: 16px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.admin-users-page .admin-users-table th {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.admin-users-page .admin-users-table th:nth-child(1) {
+    width: 70px;
+}
+
+.admin-users-page .admin-users-table th:nth-child(3),
+.admin-users-page .admin-users-table th:nth-child(4) {
+    width: 100px;
+}
+
+.admin-users-page .admin-users-member-name {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.admin-users-page .admin-users-member-id {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-users-page button,
+.admin-users-page select {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel2);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-users-page button {
+    cursor: pointer;
+}
+
+.admin-users-page button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.admin-users-page button:disabled,
+.admin-users-page select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-users-page .admin-users-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.admin-users-page .admin-users-pagination a {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+}
+
+.admin-users-page .admin-users-detail {
+    margin-top: 30px;
+    padding: clamp(20px, 4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.admin-users-page .admin-users-detail h3 {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+.admin-users-page #admin-users-detail-fields {
+    margin: 0 0 24px;
+}
+
+.admin-users-page #admin-users-detail-fields > div {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 8px 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-users-page #admin-users-detail-fields dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-users-page #admin-users-detail-fields dd {
+    min-width: 0;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.admin-users-page #admin-users-self-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-users-page #admin-users-role-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.admin-users-page #admin-users-role-fields label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.admin-users-page #admin-users-authority {
+    margin-right: 8px;
+    color-scheme: dark;
+}
+
+@media (max-width: 520px) {
+    .admin-users-page #admin-users-detail-fields > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-users-page #admin-users-role-fields select,
+    .admin-users-page #admin-users-role-fields button {
+        width: 100%;
+        margin: 0 0 10px;
+    }
+}

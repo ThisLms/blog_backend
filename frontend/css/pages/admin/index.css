@@ -148,3 +148,11 @@
         align-items: flex-start;
     }
 }
+.admin-page a.admin-menu-item:hover {
+    border-color: var(--accent);
+    background-color: var(--panel2);
+}
+
+.admin-page a.admin-menu-item .admin-menu-badge {
+    color: var(--accent);
+}
