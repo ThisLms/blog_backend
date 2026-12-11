@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者ページ | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/index.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-page">
+            <h2 id="admin-title">管理者ページ</h2>
+
+            <p id="admin-status" role="status" aria-live="polite">
+                管理者権限を確認しています。
+            </p>
+
+            <p id="admin-error" role="alert" hidden></p>
+
+            <section id="admin-content"
+                aria-labelledby="admin-menu-title"
+                hidden>
+
+                <div class="admin-summary">
+                    <h3 id="admin-menu-title">管理メニュー</h3>
+                    <p id="admin-user-name"></p>
+                    <p>利用する管理機能を選択してください。</p>
+                </div>
+
+                <ul class="admin-menu">
+                    <li>
+                        <button class="admin-menu-item"
+                            type="button"
+                            disabled>
+                            <span class="admin-menu-text">
+                                <span class="admin-menu-name">会員管理</span>
+                                <span class="admin-menu-description">
+                                    会員情報の確認と権限の管理
+                                </span>
+                            </span>
+                            <span class="admin-menu-badge">準備中</span>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="admin-menu-item"
+                            type="button"
+                            disabled>
+                            <span class="admin-menu-text">
+                                <span class="admin-menu-name">お知らせ管理</span>
+                                <span class="admin-menu-description">
+                                    お知らせの作成・編集・管理
+                                </span>
+                            </span>
+                            <span class="admin-menu-badge">準備中</span>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="admin-menu-item"
+                            type="button"
+                            disabled>
+                            <span class="admin-menu-text">
+                                <span class="admin-menu-name">投稿管理</span>
+                                <span class="admin-menu-description">
+                                    投稿の検索・確認・削除
+                                </span>
+                            </span>
+                            <span class="admin-menu-badge">準備中</span>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="admin-menu-item"
+                            type="button"
+                            disabled>
+                            <span class="admin-menu-text">
+                                <span class="admin-menu-name">管理者操作履歴</span>
+                                <span class="admin-menu-description">
+                                    管理者による操作の記録を確認
+                                </span>
+                            </span>
+                            <span class="admin-menu-badge">準備中</span>
+                        </button>
+                    </li>
+                </ul>
+            </section>
+
+            <a class="admin-back" href="../user/mypage.html">
+                マイページに戻る
+            </a>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/admin/index.js"></script>
+</body>
+</html>
