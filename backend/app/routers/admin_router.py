@@ -22,16 +22,12 @@ from app.services.admin_service import (
     service_get_admin_user,
     service_change_user_authority,
 )
-# from app.services.admin_notice_service import (
-#     service_get_admin_notice_list,
-#     service_admin_notice_action,
-# )
-
 from app.services.admin_notice_service import service_admin_notice_action
 from app.services.admin_post_service import (
     service_get_admin_post_list,
     service_delete_admin_normal_post,
 )
+from app.services.admin_dashboard_service import service_get_admin_dashboard
 
 router = APIRouter()
 
@@ -413,3 +409,16 @@ def router_delete_admin_post(
         status_code=204,
         headers={"Cache-Control": "no-store"},
     )
+
+@router.get("/dashboard")
+def router_get_admin_dashboard(
+    response: Response,
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_get_admin_dashboard(admin["user_id"])
+    check_admin_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["result"]

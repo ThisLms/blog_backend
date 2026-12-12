@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ダッシュボード | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/dashboard.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-page admin-dashboard-page">
+            <div class="dashboard-heading">
+                <h2 id="admin-dashboard-title">ダッシュボード</h2>
+
+                <button id="admin-dashboard-refresh" type="button">
+                    再読み込み
+                </button>
+            </div>
+
+            <p id="admin-dashboard-status"
+                role="status"
+                aria-live="polite">
+                運営情報を読み込んでいます。
+            </p>
+
+            <p id="admin-dashboard-error" role="alert" hidden></p>
+
+            <div id="admin-dashboard-content" hidden>
+                <p class="dashboard-description">
+                    現在登録されている情報を表示しています。
+                    退会・削除済みのデータは含まれません。
+                </p>
+
+                <section aria-labelledby="dashboard-summary-title">
+                    <h3 id="dashboard-summary-title">現在の登録状況</h3>
+
+                    <dl class="dashboard-stats">
+                        <div>
+                            <dt>会員数（管理者を含む）</dt>
+                            <dd id="dashboard-user-count">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>管理者数</dt>
+                            <dd id="dashboard-admin-count">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>一般投稿数</dt>
+                            <dd id="dashboard-post-count">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>お知らせ数</dt>
+                            <dd id="dashboard-notice-count">—</dd>
+                        </div>
+                    </dl>
+                </section>
+
+                <div class="dashboard-recent-grid">
+                    <section class="dashboard-panel"
+                        aria-labelledby="dashboard-users-title">
+
+                        <div class="dashboard-panel-heading">
+                            <h3 id="dashboard-users-title">最近の会員登録</h3>
+                            <a href="./users.html">会員管理へ</a>
+                        </div>
+
+                        <p id="dashboard-users-empty"
+                            class="dashboard-empty"
+                            hidden>
+                            会員は登録されていません。
+                        </p>
+
+                        <ul id="dashboard-recent-users"
+                            class="dashboard-list"></ul>
+                    </section>
+
+                    <section class="dashboard-panel"
+                        aria-labelledby="dashboard-posts-title">
+
+                        <div class="dashboard-panel-heading">
+                            <h3 id="dashboard-posts-title">最近の投稿</h3>
+                            <a href="./posts.html">投稿管理へ</a>
+                        </div>
+
+                        <p class="dashboard-panel-description">
+                            お知らせを含む最新5件
+                        </p>
+
+                        <p id="dashboard-posts-empty"
+                            class="dashboard-empty"
+                            hidden>
+                            投稿は登録されていません。
+                        </p>
+
+                        <ul id="dashboard-recent-posts"
+                            class="dashboard-list"></ul>
+                    </section>
+                </div>
+
+                <p id="admin-dashboard-updated"
+                    class="dashboard-updated"></p>
+            </div>
+
+            <a class="admin-back" href="./index.html">
+                管理者ページに戻る
+            </a>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/admin/dashboard.js"></script>
+</body>
+</html>

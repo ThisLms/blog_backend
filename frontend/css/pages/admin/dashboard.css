@@ -1,0 +1,208 @@
+.admin-dashboard-page .dashboard-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-dashboard-page #admin-dashboard-title {
+    margin: 0;
+    font-size: 28px;
+}
+
+.admin-dashboard-page #admin-dashboard-refresh {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-dashboard-page #admin-dashboard-refresh:hover:not(:disabled) {
+    border-color: var(--accent);
+    background-color: var(--panel2);
+}
+
+.admin-dashboard-page #admin-dashboard-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-dashboard-page #admin-dashboard-status,
+.admin-dashboard-page #admin-dashboard-error {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-page #admin-dashboard-status {
+    color: var(--muted);
+}
+
+.admin-dashboard-page #admin-dashboard-error {
+    color: #ff9b9b;
+}
+
+.admin-dashboard-page .dashboard-description,
+.admin-dashboard-page .dashboard-updated,
+.admin-dashboard-page .dashboard-empty,
+.admin-dashboard-page .dashboard-panel-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-dashboard-page .dashboard-description {
+    margin: 0 0 24px;
+}
+
+.admin-dashboard-page #dashboard-summary-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.admin-dashboard-page .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 28px;
+}
+
+.admin-dashboard-page .dashboard-stats > div {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.admin-dashboard-page .dashboard-stats dt {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-page .dashboard-stats dd {
+    margin: 12px 0 0;
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-page .dashboard-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.admin-dashboard-page .dashboard-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+}
+
+.admin-dashboard-page .dashboard-panel-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.admin-dashboard-page .dashboard-panel-heading h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.admin-dashboard-page .dashboard-panel-heading a {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.admin-dashboard-page .dashboard-panel-description {
+    margin: 0 0 12px;
+}
+
+.admin-dashboard-page .dashboard-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-dashboard-page .dashboard-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.admin-dashboard-page .dashboard-row:first-child {
+    padding-top: 0;
+}
+
+.admin-dashboard-page .dashboard-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.admin-dashboard-page .dashboard-item-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.admin-dashboard-page .dashboard-item-heading a {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-dashboard-page .dashboard-badge {
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background-color: var(--panel2);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-dashboard-page .dashboard-badge-notice {
+    color: var(--accent);
+}
+
+.admin-dashboard-page .dashboard-meta {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-dashboard-page .dashboard-updated {
+    margin: 20px 0 0;
+}
+
+@media (max-width: 1100px) {
+    .admin-dashboard-page .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-dashboard-page .dashboard-recent-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .admin-dashboard-page .dashboard-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
