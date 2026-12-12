@@ -11,6 +11,8 @@ from app.repositories.admin_repository import (
     update_user_authority,
 )
 
+from app.repositories.admin_activity_repository import insert_admin_activity
+
 
 def service_get_admin(user_id):
     profile = repository_get_profile(user_id)
@@ -132,6 +134,18 @@ def service_change_user_authority(data, actor_id, target_id):
                         }
 
                 update_user_authority(conn, target_id, new_id)
+
+                insert_admin_activity(
+                    conn,
+                    actor_id,
+                    "USER_AUTHORITY_CHANGED",
+                    "user",
+                    target_id,
+                    {
+                        "before": data.expected_authority_name,
+                        "after": data.authority_name,
+                    },
+                )
 
     except OperationalError as exc:
         # デッドロック・ロック待ちタイムアウトはロールバック後に通知

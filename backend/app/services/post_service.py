@@ -13,6 +13,7 @@ from app.repositories.post_repository import (
     ,delete_post_tag_links
     ,delete_post_record
     )
+from app.repositories.admin_activity_repository import insert_admin_activity
 
 def can_change_owned_post(conn, post, user_id):
     if post["user_id"] != user_id:
@@ -146,6 +147,15 @@ def service_post_register(data, user_id):
         for tag_id in set(id_tags):
             connect_post_tag(conn, post_id, tag_id)
 
+        if data.is_notice:
+            insert_admin_activity(
+                conn,
+                user_id,
+                "NOTICE_CREATED",
+                "post",
+                post_id,
+            )
+
     return {
         "post_id": post_id,
         "flag": True,
@@ -230,6 +240,18 @@ def service_update_post(post_id, data, user_id):
         for tag_id in tag_ids:
             connect_post_tag(conn, post_id, tag_id)
 
+        if post["is_notice"] == 1:
+            insert_admin_activity(
+                conn,
+                user_id,
+                "NOTICE_UPDATED",
+                "post",
+                post_id,
+                {
+                    "fields": ["title", "content", "tags"],
+                },
+            )
+
     return {
         "flag": True
         ,"post_id": post_id
@@ -253,6 +275,18 @@ def service_delete_post(post_id, user_id):
                 }
 
         delete_post_record(conn, post_id)
+
+        if post["is_notice"] == 1:
+            insert_admin_activity(
+                conn,
+                user_id,
+                "NOTICE_DELETED",
+                "post",
+                post_id,
+                {
+                    "owner_user_id": post["user_id"],
+                },
+            )
 
     return {
         "flag": True

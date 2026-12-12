@@ -10,6 +10,8 @@ from fastapi import (
 )
 
 from app.schemas.admin_user import AdminUserAuthorityRequest
+from app.schemas.admin_activity import AdminActivityAction
+from app.services.admin_activity_service import service_get_admin_activities
 from app.schemas.admin_notice import (
     AdminNoticeWriteRequest,
     AdminNoticeStatusRequest,
@@ -418,6 +420,31 @@ def router_get_admin_dashboard(
     admin = get_authenticated_admin(authorization)
 
     result = service_get_admin_dashboard(admin["user_id"])
+    check_admin_result(result)
+
+    response.headers["Cache-Control"] = "no-store"
+    return result["result"]
+
+@router.get("/activities")
+def router_get_admin_activities(
+    response: Response,
+    page: int = Query(default=1, ge=1, le=1_000_000),
+    action: AdminActivityAction | None = Query(default=None),
+    actor_user_id: int | None = Query(
+        default=None,
+        ge=1,
+        le=2_147_483_647,
+    ),
+    authorization: str | None = Header(default=None),
+):
+    admin = get_authenticated_admin(authorization)
+
+    result = service_get_admin_activities(
+        admin["user_id"],
+        page,
+        action,
+        actor_user_id,
+    )
     check_admin_result(result)
 
     response.headers["Cache-Control"] = "no-store"

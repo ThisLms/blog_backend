@@ -1,0 +1,126 @@
+.admin-activities-page #admin-activities-title {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.admin-activities-page #admin-activities-status,
+.admin-activities-page #admin-activities-error {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-activities-page #admin-activities-status {
+    color: var(--muted);
+}
+
+.admin-activities-page #admin-activities-error {
+    color: #ff9b9b;
+}
+
+.admin-activities-page .activity-note {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-activities-page #admin-activities-actor {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+}
+
+.admin-activities-page .activity-list {
+    display: grid;
+    gap: 15px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-activities-page .activity-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background-color: var(--panel);
+    overflow-wrap: anywhere;
+}
+
+.admin-activities-page .activity-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.admin-activities-page .activity-action {
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.admin-activities-page .activity-log-id {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-activities-page .activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admin-activities-page .activity-description {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.admin-activities-page .activity-time {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-activities-page .activity-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.admin-activities-page .activity-pagination a {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+}
+
+.admin-activities-page .activity-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.admin-activities-page button:disabled,
+.admin-activities-page input:disabled,
+.admin-activities-page select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

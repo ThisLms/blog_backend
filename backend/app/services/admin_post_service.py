@@ -10,6 +10,7 @@ from app.repositories.post_repository import (
     delete_post_record,
 )
 from app.services.post_service import service_get_list
+from app.repositories.admin_activity_repository import insert_admin_activity
 
 
 def service_get_admin_post_list(page, kind, search_type, q):
@@ -84,6 +85,17 @@ def service_delete_admin_normal_post(actor_id, post_id):
                 }
 
             delete_post_record(conn, post_id)
+
+            insert_admin_activity(
+                conn,
+                actor_id,
+                "POST_DELETED",
+                "post",
+                post_id,
+                {
+                    "owner_user_id": post["user_id"],
+                },
+            )
 
     except OperationalError as exc:
         if exc.args and exc.args[0] in (1205, 1213):

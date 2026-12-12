@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者操作履歴 | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/activities.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-page admin-activities-page">
+            <h2 id="admin-activities-title">管理者操作履歴</h2>
+
+            <p id="admin-activities-status"
+                role="status"
+                aria-live="polite">
+                操作履歴を読み込んでいます。
+            </p>
+
+            <p id="admin-activities-error" role="alert" hidden></p>
+
+            <div id="admin-activities-content" hidden>
+                <p class="activity-note">
+                    成功した管理操作の記録です。
+                    閲覧や失敗した操作は含まれません。
+                    記録日時は日本時間で表示しています。
+                </p>
+
+                <form id="admin-activities-search"
+                    class="post-search"
+                    action="./activities.html"
+                    method="get"
+                    role="search">
+
+                    <label class="post-search-label"
+                        for="admin-activities-action">操作種別</label>
+
+                    <select id="admin-activities-action" name="action">
+                        <option value="">すべての操作</option>
+                        <option value="USER_AUTHORITY_CHANGED">会員権限変更</option>
+                        <option value="NOTICE_CREATED">お知らせ作成</option>
+                        <option value="NOTICE_UPDATED">お知らせ保存</option>
+                        <option value="NOTICE_DELETED">お知らせ削除</option>
+                        <option value="NOTICE_STATUS_CHANGED">投稿区分変更</option>
+                        <option value="NOTICE_OWNER_CHANGED">お知らせ引き継ぎ</option>
+                        <option value="POST_DELETED">一般投稿削除</option>
+                    </select>
+
+                    <label class="post-search-label"
+                        for="admin-activities-actor">実行者の会員ID</label>
+
+                    <input id="admin-activities-actor"
+                        name="actor_user_id"
+                        type="number"
+                        min="1"
+                        max="2147483647"
+                        step="1"
+                        placeholder="実行者ID（任意）">
+
+                    <button type="submit">絞り込む</button>
+                </form>
+
+                <ul id="admin-activities-list"
+                    class="activity-list"
+                    aria-labelledby="admin-activities-title"></ul>
+
+                <nav id="admin-activities-pagination"
+                    class="activity-pagination"
+                    aria-label="操作履歴のページ切り替え"
+                    hidden>
+                    <a id="admin-activities-prev" hidden>← 前へ</a>
+                    <span id="admin-activities-page-info"></span>
+                    <a id="admin-activities-next" hidden>次へ →</a>
+                </nav>
+            </div>
+
+            <div class="activity-links">
+                <a href="./activities.html">条件を解除して再読み込み</a>
+                <a href="./index.html">管理者ページに戻る</a>
+            </div>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/admin/activities.js"></script>
+</body>
+</html>

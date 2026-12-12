@@ -21,26 +21,7 @@ from app.repositories.post_repository import (
     delete_post_tag_links,
     delete_post_record,
 )
-# from app.services.post_service import service_get_list
-
-
-# def service_get_admin_notice_list(page, kind, search_type, q):
-#     q = q.strip() if q else None
-#     q = q or None
-
-#     result = service_get_list(
-#         page=page,
-#         page_size=5,
-#         is_notice=1 if kind == "notice" else 0,
-#         search_type=search_type,
-#         q=q,
-#     )
-
-#     return {
-#         "posts": result["result"],
-#         "total": result["total"],
-#     }
-
+from app.repositories.admin_activity_repository import insert_admin_activity
 
 def validate_notice_content(data):
     if not data.title.strip() or not data.content.strip():
@@ -144,6 +125,14 @@ def service_admin_notice_action(
                 created_post_id = save_post(conn, notice, actor_id)
                 save_notice_tags(conn, created_post_id, data.tags)
 
+                insert_admin_activity(
+                    conn,
+                    actor_id,
+                    "NOTICE_CREATED",
+                    "post",
+                    created_post_id,
+                )
+
                 result = {
                     "flag": True,
                     "post_id": created_post_id,
@@ -170,6 +159,18 @@ def service_admin_notice_action(
                             conn,
                             post_id,
                             data.is_notice,
+                        )
+
+                        insert_admin_activity(
+                            conn,
+                            actor_id,
+                            "NOTICE_STATUS_CHANGED",
+                            "post",
+                            post_id,
+                            {
+                                "before": post["is_notice"],
+                                "after": int(data.is_notice),
+                            },
                         )
 
                 else:
@@ -203,8 +204,30 @@ def service_admin_notice_action(
                         )
                         save_notice_tags(conn, post_id, data.tags)
 
+                        insert_admin_activity(
+                            conn,
+                            actor_id,
+                            "NOTICE_UPDATED",
+                            "post",
+                            post_id,
+                            {
+                                "fields": ["title", "content", "tags"],
+                            },
+                        )
+
                     elif action == "delete":
                         delete_post_record(conn, post_id)
+
+                        insert_admin_activity(
+                            conn,
+                            actor_id,
+                            "NOTICE_DELETED",
+                            "post",
+                            post_id,
+                            {
+                                "owner_user_id": post["user_id"],
+                            },
+                        )
 
                     elif action == "owner":
                         target = users.get(data.user_id)
@@ -232,6 +255,18 @@ def service_admin_notice_action(
                                 conn,
                                 post_id,
                                 data.user_id,
+                            )
+
+                            insert_admin_activity(
+                                conn,
+                                actor_id,
+                                "NOTICE_OWNER_CHANGED",
+                                "post",
+                                post_id,
+                                {
+                                    "before_user_id": post["user_id"],
+                                    "after_user_id": data.user_id,
+                                },
                             )
 
                 if action != "editor":
