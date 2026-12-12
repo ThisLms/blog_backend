@@ -22,9 +22,15 @@ from app.services.admin_service import (
     service_get_admin_user,
     service_change_user_authority,
 )
-from app.services.admin_notice_service import (
-    service_get_admin_notice_list,
-    service_admin_notice_action,
+# from app.services.admin_notice_service import (
+#     service_get_admin_notice_list,
+#     service_admin_notice_action,
+# )
+
+from app.services.admin_notice_service import service_admin_notice_action
+from app.services.admin_post_service import (
+    service_get_admin_post_list,
+    service_delete_admin_normal_post,
 )
 
 router = APIRouter()
@@ -158,6 +164,43 @@ def get_authenticated_admin(authorization):
 
     return result["admin"]
 
+def check_admin_normal_post_result(result):
+    if result["flag"]:
+        return
+
+    error_code = result["error_code"]
+
+    if error_code in {
+        "ACTOR_NOT_FOUND",
+        "ADMIN_REQUIRED",
+        "RETRY_REQUIRED",
+    }:
+        check_admin_result(result)
+        return
+
+    errors = {
+        "POST_NOT_FOUND": (
+            404,
+            "投稿が見つかりませんでした。",
+        ),
+        "POST_TYPE_CHANGED": (
+            409,
+            "この投稿は現在一般投稿ではありません。"
+            "一覧を読み直してください。",
+        ),
+    }
+
+    status_code, message = errors.get(
+        error_code,
+        (500, "投稿の削除に失敗しました。"),
+    )
+
+    raise HTTPException(
+        status_code=status_code,
+        detail=message,
+        headers={"Cache-Control": "no-store"},
+    )
+
 
 @router.get("/me")
 def router_get_admin(
@@ -224,17 +267,17 @@ def router_change_user_authority(
     }
 
 @router.get("/posts")
-def router_get_admin_notice_list(
+def router_get_admin_post_list(
     response: Response,
     page: int = Query(default=1, ge=1, le=1_000_000),
     kind: Literal["notice", "normal"] = "notice",
-    search_type: Literal["title", "author"] = "title",
+    search_type: Literal["title", "author", "keyword"] = "title",
     q: str | None = Query(default=None, max_length=100),
     authorization: str | None = Header(default=None),
 ):
     get_authenticated_admin(authorization)
 
-    result = service_get_admin_notice_list(
+    result = service_get_admin_post_list(
         page,
         kind,
         search_type,
@@ -344,18 +387,27 @@ def router_change_admin_notice_owner(
 
 
 @router.delete("/posts/{post_id}", status_code=204)
-def router_delete_admin_notice(
+def router_delete_admin_post(
     post_id: int = Path(gt=0),
+    kind: Literal["notice", "normal"] = Query(default="notice"),
     authorization: str | None = Header(default=None),
 ):
     admin = get_authenticated_admin(authorization)
 
-    result = service_admin_notice_action(
-        admin["user_id"],
-        "delete",
-        post_id=post_id,
-    )
-    check_admin_notice_result(result)
+    if kind == "normal":
+        result = service_delete_admin_normal_post(
+            admin["user_id"],
+            post_id,
+        )
+        check_admin_normal_post_result(result)
+
+    else:
+        result = service_admin_notice_action(
+            admin["user_id"],
+            "delete",
+            post_id=post_id,
+        )
+        check_admin_notice_result(result)
 
     return Response(
         status_code=204,

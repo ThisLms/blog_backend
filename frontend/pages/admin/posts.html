@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投稿管理 | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/index.css">
+    <link rel="stylesheet" href="../../css/pages/admin/posts.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-page admin-posts-page">
+            <h2 id="admin-posts-title">投稿管理</h2>
+
+            <p id="admin-posts-status"
+                role="status"
+                aria-live="polite">
+                読み込み中です。
+            </p>
+
+            <p id="admin-posts-error" role="alert" hidden></p>
+
+            <p id="admin-posts-message"
+                role="status"
+                aria-live="polite"
+                hidden></p>
+
+            <div id="admin-posts-content" hidden>
+                <form id="admin-posts-search"
+                    class="post-search"
+                    action="./posts.html"
+                    method="get"
+                    role="search">
+
+                    <label class="post-search-label"
+                        for="admin-posts-search-type">
+                        検索対象
+                    </label>
+
+                    <select id="admin-posts-search-type"
+                        name="search_type">
+                        <option value="title">タイトル</option>
+                        <option value="author">投稿者</option>
+                        <option value="keyword">キーワード</option>
+                    </select>
+
+                    <label class="post-search-label"
+                        for="admin-posts-q">
+                        検索語
+                    </label>
+
+                    <input id="admin-posts-q"
+                        name="q"
+                        type="search"
+                        maxlength="100"
+                        placeholder="検索語を入力">
+
+                    <button type="submit">検索</button>
+                </form>
+
+                <div class="admin-posts-help">
+                    <p>
+                        一般投稿の確認と削除ができます。
+                        投稿内容の編集は作成者が行います。
+                    </p>
+
+                    <a href="./posts.html">すべての一般投稿を表示</a>
+                    <a href="./notices.html">お知らせ管理へ</a>
+                </div>
+
+                <section id="admin-posts-list"
+                    aria-labelledby="admin-posts-title"></section>
+
+                <nav id="admin-posts-pagination"
+                    class="admin-posts-pagination"
+                    aria-label="投稿一覧のページ切り替え"
+                    hidden>
+                    <a id="admin-posts-prev" hidden>← 前へ</a>
+                    <span id="admin-posts-page-info"></span>
+                    <a id="admin-posts-next" hidden>次へ →</a>
+                </nav>
+            </div>
+
+            <a class="admin-back" href="./index.html">
+                管理者ページに戻る
+            </a>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/admin/posts.js"></script>
+</body>
+</html>

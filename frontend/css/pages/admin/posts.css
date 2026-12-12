@@ -1,0 +1,114 @@
+.admin-posts-page #admin-posts-title {
+    margin: 0 0 24px;
+    font-size: 28px;
+}
+
+.admin-posts-page #admin-posts-status,
+.admin-posts-page #admin-posts-error,
+.admin-posts-page #admin-posts-message {
+    margin: 0 0 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.admin-posts-page #admin-posts-status {
+    color: var(--muted);
+}
+
+.admin-posts-page #admin-posts-error {
+    color: #ff9b9b;
+}
+
+.admin-posts-page #admin-posts-message {
+    color: var(--accent);
+}
+
+.admin-posts-page .admin-posts-help {
+    margin: 16px 0 24px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.admin-posts-page .admin-posts-help p {
+    margin: 0 0 10px;
+}
+
+.admin-posts-page .admin-posts-help a {
+    display: inline-block;
+    margin-right: 16px;
+    color: var(--accent);
+}
+
+.admin-posts-page #admin-posts-list {
+    display: grid;
+    gap: 15px;
+}
+
+.admin-posts-page .admin-post-card {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-posts-page .admin-post-card h3 {
+    margin: 0 0 12px;
+}
+
+.admin-posts-page .admin-post-card .tag {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.admin-posts-page .admin-post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.admin-posts-page .admin-post-actions a,
+.admin-posts-page .admin-post-actions button {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+}
+
+.admin-posts-page .admin-post-actions button {
+    color: #ff9b9b;
+    cursor: pointer;
+}
+
+.admin-posts-page .admin-post-actions a:hover,
+.admin-posts-page .admin-post-actions button:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.admin-posts-page button:disabled,
+.admin-posts-page input:disabled,
+.admin-posts-page select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-posts-page .admin-posts-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 13px;
+}
+
+.admin-posts-page .admin-posts-pagination a {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background-color: var(--panel);
+}

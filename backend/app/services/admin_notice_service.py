@@ -21,25 +21,25 @@ from app.repositories.post_repository import (
     delete_post_tag_links,
     delete_post_record,
 )
-from app.services.post_service import service_get_list
+# from app.services.post_service import service_get_list
 
 
-def service_get_admin_notice_list(page, kind, search_type, q):
-    q = q.strip() if q else None
-    q = q or None
+# def service_get_admin_notice_list(page, kind, search_type, q):
+#     q = q.strip() if q else None
+#     q = q or None
 
-    result = service_get_list(
-        page=page,
-        page_size=5,
-        is_notice=1 if kind == "notice" else 0,
-        search_type=search_type,
-        q=q,
-    )
+#     result = service_get_list(
+#         page=page,
+#         page_size=5,
+#         is_notice=1 if kind == "notice" else 0,
+#         search_type=search_type,
+#         q=q,
+#     )
 
-    return {
-        "posts": result["result"],
-        "total": result["total"],
-    }
+#     return {
+#         "posts": result["result"],
+#         "total": result["total"],
+#     }
 
 
 def validate_notice_content(data):
