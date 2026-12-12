@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ - MoonLog</title>
+
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/pages/contact.css">
+
+    <script src="../js/components/components.js" defer></script>
+    <script src="../js/pages/api/certification.js" defer></script>
+    <script src="../js/pages/contact.js" defer></script>
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="contact-page">
+            <section class="contact-card" aria-labelledby="contact-title">
+                <p class="contact-eyebrow">CONTACT</p>
+                <h1 id="contact-title">お問い合わせ</h1>
+
+                <p class="contact-description">
+                    不具合の報告や改善のご提案などをお送りください。
+                    ログインしている会員の方が利用できます。
+                </p>
+
+                <p id="contact-status"
+                   class="contact-status"
+                   role="status"
+                   aria-live="polite">
+                    認証状態を確認しています。
+                </p>
+
+                <form id="contact-form" hidden>
+                    <fieldset id="contact-fields">
+                        <legend class="contact-visually-hidden">
+                            お問い合わせ内容
+                        </legend>
+
+                        <div class="contact-field">
+                            <label for="contact-category">お問い合わせの種類</label>
+                            <select id="contact-category" name="category" required>
+                                <option value="">選択してください</option>
+                                <option value="bug">不具合報告</option>
+                                <option value="feature">改善提案</option>
+                                <option value="question">利用に関する質問</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="contact-subject">件名</label>
+                            <input id="contact-subject"
+                                   name="subject"
+                                   type="text"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="contact-message">お問い合わせ内容</label>
+                            <textarea id="contact-message"
+                                      name="message"
+                                      rows="10"
+                                      maxlength="2000"
+                                      aria-describedby="contact-message-hint"
+                                      required></textarea>
+
+                            <p id="contact-message-hint" class="contact-hint">
+                                2,000文字以内で入力してください。
+                                不具合の場合は、発生したページ、操作手順、
+                                期待した結果、実際の結果、利用環境をご記入ください。
+                            </p>
+                        </div>
+
+                        <div class="contact-field">
+                            <label for="contact-email">
+                                返信先メールアドレス（任意）
+                            </label>
+                            <input id="contact-email"
+                                   name="reply_email"
+                                   type="email"
+                                   autocomplete="email"
+                                   maxlength="254"
+                                   aria-describedby="contact-email-hint">
+
+                            <p id="contact-email-hint" class="contact-hint">
+                                返信を希望する場合に入力してください。
+                                すべてのお問い合わせへの返信をお約束するものではありません。
+                            </p>
+                        </div>
+
+                        <div class="contact-information">
+                            <p>
+                                入力内容と会員IDは、対応のため運営用のSlackに送信されます。
+                            </p>
+                            <p>
+                                パスワード、認証トークンなどの秘密情報は入力しないでください。
+                                送信は60秒に1回までです。
+                            </p>
+                            <a href="/pages/etc/privacy.html">
+                                プライバシーポリシー
+                            </a>
+                        </div>
+
+                        <label class="contact-consent" for="contact-consent">
+                            <input id="contact-consent"
+                                   name="consent"
+                                   type="checkbox"
+                                   required>
+                            <span>
+                                上記の送信内容と取り扱いを確認し、同意します。
+                            </span>
+                        </label>
+
+                        <button class="contact-submit" type="submit">
+                            送信する
+                        </button>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+</body>
+
+</html>

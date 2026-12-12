@@ -5,6 +5,7 @@ from app.routers.auth_router import router as auth_router
 from app.routers.user_router import router as user_rouetr
 from app.routers.post_router import router as post_router
 from app.routers.admin_router import router as admin_router
+from app.routers.inquiry_router import router as inquiry_router
 
 app = FastAPI(
     title="blog for developer API",
@@ -24,6 +25,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
+    expose_headers=["Retry-After"]
 )
 
 # rooter 추가
@@ -49,6 +51,12 @@ app.include_router(
     admin_router,
     prefix="/admin",
     tags=["admin"],
+)
+
+app.include_router(
+    inquiry_router,
+    prefix="/inquiries",
+    tags=["inquiries"],
 )
 
 @app.get("/")

@@ -1,0 +1,191 @@
+.contact-page {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-page [hidden] {
+    display: none !important;
+}
+
+.contact-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 35px);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.contact-eyebrow {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.contact-card h1 {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 4vw, 30px);
+}
+
+.contact-description {
+    margin: 0 0 24px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#contact-fields {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.contact-field {
+    margin-bottom: 22px;
+}
+
+.contact-field > label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.contact-field textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.contact-field input:focus-visible,
+.contact-field select:focus-visible,
+.contact-field textarea:focus-visible,
+.contact-submit:focus-visible,
+.contact-consent input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.contact-hint {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.contact-information {
+    margin: 0 0 20px;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-information p {
+    margin: 0 0 8px;
+}
+
+.contact-information a {
+    color: var(--aqua);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.contact-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+.contact-consent input {
+    flex: 0 0 auto;
+    margin-top: 5px;
+    accent-color: var(--accent);
+}
+
+.contact-submit {
+    padding: 12px 28px;
+    color: var(--bg);
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#contact-fields:disabled {
+    opacity: 0.65;
+}
+
+#contact-fields:disabled .contact-submit {
+    cursor: wait;
+}
+
+.contact-status {
+    margin: 0 0 22px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.contact-status[data-state="success"] {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.contact-status[data-state="error"] {
+    color: #ffb4b4;
+    border-color: #b65c66;
+}
+
+.contact-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 800px) {
+    .layout:has(> .contact-page) {
+        flex-direction: column;
+    }
+
+    .layout:has(> .contact-page) > #sidebar {
+        width: 100%;
+    }
+
+    .contact-page {
+        width: 100%;
+    }
+}
