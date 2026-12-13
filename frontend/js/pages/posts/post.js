@@ -130,6 +130,10 @@ async function initPostPage() {
             user_name: admin.user_name,
             authority_name: admin.authority_name,
         }));
+
+        window.dispatchEvent(
+            new Event("moonlog:user-info-changed")
+        );
     } else {
         try {
             const storedUserInfo = sessionStorage.getItem("user_info");

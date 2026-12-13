@@ -42,6 +42,9 @@ async function requireAuth() {
 
             sessionStorage.setItem("access_token", data_refresh.access_token);
             sessionStorage.setItem("user_info", JSON.stringify(data_refresh.user_info));
+            window.dispatchEvent(
+                new Event("moonlog:user-info-changed")
+            );
             return true
         }
 

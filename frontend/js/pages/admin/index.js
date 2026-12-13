@@ -74,6 +74,10 @@ async function initAdminPage() {
             authority_name: admin.authority_name,
         }));
 
+        window.dispatchEvent(
+            new Event("moonlog:user-info-changed")
+        );
+
         content.hidden = false;
     } catch (cause) {
         console.error(cause);

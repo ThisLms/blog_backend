@@ -185,6 +185,10 @@ async function initProfileEditPage() {
                 authority_name: profile.authority_name,
             }));
 
+            window.dispatchEvent(
+                new Event("moonlog:user-info-changed")
+            );
+
             location.href = "./mypage.html";
         } catch (cause) {
             console.error(cause);

@@ -1,16 +1,106 @@
-<h1>
-    <a href="/index.html"><img src="/assets/icons/headerlogo.png" width="200px"></a>
+<h1 class="header-brand">
+    <a href="/index.html" aria-label="MoonLog ホーム">
+        <img
+            src="/assets/icons/headerlogo.png"
+            width="200"
+            alt="MoonLog"
+        >
+    </a>
 </h1>
 
-<nav>
-    <div id="login-user-name">
-        <p id="user-name" hidden></p>
+<nav class="header-nav" aria-label="アカウント">
+    <div id="login-before-user" class="header-guest">
+        <a class="header-signup" href="/pages/user/signup.html">
+            会員登録
+        </a>
+
+        <a class="header-login" href="/pages/auth/login.html">
+            ログイン
+        </a>
     </div>
-    <div id="login-before-user">
-        <a href="/pages/auth/login.html">Login</a>
-    </div>
+
     <div id="login-after-user" hidden>
-        <a href="/pages/user/mypage.html">MyPage</a>
-        <button type="button" id="logout-button">Logout</button>
+        <details id="header-account" class="header-account">
+            <summary
+                id="header-account-summary"
+                class="header-account-summary"
+            >
+                <span
+                    id="header-user-avatar"
+                    class="header-user-avatar"
+                    aria-hidden="true"
+                >ML</span>
+
+                <span class="header-user-text">
+                    <span class="header-user-caption">
+                        アカウント
+                    </span>
+
+                    <span id="user-name" class="header-user-name">
+                        アカウント
+                    </span>
+                </span>
+
+                <span
+                    id="header-user-badge"
+                    class="header-user-badge"
+                    hidden
+                ></span>
+
+                <span class="header-chevron" aria-hidden="true">
+                    ▾
+                </span>
+            </summary>
+
+            <div class="header-account-panel">
+                <p class="header-panel-caption">
+                    アカウント情報
+                </p>
+
+                <p
+                    id="header-account-name"
+                    class="header-account-name"
+                >
+                    アカウント
+                </p>
+
+                <ul class="header-account-links">
+                    <li>
+                        <a href="/pages/user/mypage.html">
+                            マイページ
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/pages/user/posts.html">
+                            自分の投稿
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/pages/user/edit.html">
+                            会員情報の編集
+                        </a>
+                    </li>
+
+                    <li id="header-admin-link" hidden>
+                        <a href="/pages/admin/index.html">
+                            管理者ページ
+                        </a>
+                    </li>
+                </ul>
+
+                <button id="logout-button" type="button">
+                    ログアウト
+                </button>
+            </div>
+        </details>
     </div>
 </nav>
+
+<p
+    id="header-account-error"
+    class="header-account-error"
+    role="alert"
+    hidden
+></p>
