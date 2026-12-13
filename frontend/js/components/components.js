@@ -521,6 +521,89 @@ function initializeMoonlogSidebar(sidebar) {
     renderSidebar();
 }
 
+function initializeMoonlogFooter(footer) {
+    const year = footer.querySelector("#footer-year");
+    const backToTop = footer.querySelector("#footer-back-to-top");
+    const startYear = 2026;
+
+    function updateCopyright() {
+        const currentYear = new Date().getFullYear();
+
+        year.textContent = currentYear > startYear
+            ? `${startYear}–${currentYear}`
+            : String(startYear);
+    }
+
+    backToTop.addEventListener("click", (event) => {
+        // 別タブで開く操作などは、リンク本来の動作を維持する。
+        if (
+            event.defaultPrevented
+            || event.button !== 0
+            || event.ctrlKey
+            || event.metaKey
+            || event.shiftKey
+            || event.altKey
+        ) {
+            return;
+        }
+
+        const header = document.getElementById("header");
+
+        if (!header) {
+            return;
+        }
+
+        event.preventDefault();
+
+        // キーボード操作の位置もヘッダーに移動する。
+        const focusTarget = header.querySelector("a[href]") || header;
+
+        if (
+            focusTarget === header
+            && !header.hasAttribute("tabindex")
+        ) {
+            header.tabIndex = -1;
+        }
+
+        focusTarget.focus({ preventScroll: true });
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: reduceMotion ? "instant" : "smooth",
+        });
+
+        // 投稿ID・検索条件・復帰先は維持し、ハッシュだけ変更する。
+        // 戻る操作に不要な履歴は追加しない。
+        try {
+            const url = new URL(location.href);
+            url.hash = "header";
+
+            window.history.replaceState(
+                window.history.state,
+                "",
+                url.pathname + url.search + url.hash
+            );
+        } catch {
+            // URL更新が制限されても、上部への移動は成立させる。
+        }
+    });
+
+    window.addEventListener("pageshow", updateCopyright);
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+            updateCopyright();
+        }
+    });
+
+    updateCopyright();
+}
+
 async function loadMoonlogComponent(
     id,
     path,
@@ -584,5 +667,6 @@ void loadMoonlogComponent(
 
 void loadMoonlogComponent(
     "footer",
-    "/components/footer.html"
+    "/components/footer.html",
+    initializeMoonlogFooter
 );
