@@ -178,8 +178,12 @@ async function initAdminDashboardPage() {
             );
 
             const link = createElement("a", post.title);
-            link.href =
-                `/pages/posts/detail.html?post_id=${post.post_id}`;
+            const detailParams = new URLSearchParams({
+                post_id: String(post.post_id),
+                return_to: location.pathname + location.search,
+            });
+
+            link.href = `/pages/posts/detail.html?${detailParams.toString()}`;
 
             const badge = createElement(
                 "span",

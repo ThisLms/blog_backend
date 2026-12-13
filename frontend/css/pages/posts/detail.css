@@ -302,3 +302,138 @@
         width: 100%;
     }
 }
+/* 복사 결과 안내 */
+.post-detail-page .post-detail-copy-status {
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* 목차 */
+.post-detail-page .post-detail-toc {
+    margin: 0 0 28px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+}
+
+.post-detail-page .post-detail-toc summary {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.post-detail-page #post-detail-toc-list {
+    max-height: 320px;
+    margin: 14px 0 0;
+    padding-left: 24px;
+    overflow-y: auto;
+}
+
+.post-detail-page #post-detail-toc-list > li {
+    margin: 8px 0;
+    padding-inline-start: calc(var(--toc-depth, 0) * 12px);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page #post-detail-toc-list a {
+    color: var(--aqua);
+}
+
+.post-detail-page #post-detail-toc-list a:hover {
+    color: var(--accent);
+}
+
+/* 제목으로 이동했을 때 위쪽 여백 확보 */
+.post-detail-page .post-detail-content h1,
+.post-detail-page .post-detail-content h2,
+.post-detail-page .post-detail-content h3,
+.post-detail-page .post-detail-content h4,
+.post-detail-page .post-detail-content h5,
+.post-detail-page .post-detail-content h6 {
+    scroll-margin-top: 24px;
+}
+
+/* 코드 블록과 복사 버튼 */
+.post-detail-page .post-detail-code-block {
+    min-width: 0;
+    margin: 0 0 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.post-detail-page .post-detail-code-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel2);
+}
+
+.post-detail-page .post-detail-code-copy {
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.post-detail-page .post-detail-code-copy:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.post-detail-page .post-detail-code-copy:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* 기존 pre 스타일 중 바깥 박스와 겹치는 부분만 조정 */
+.post-detail-page .post-detail-content .post-detail-code-block > pre {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+/* 자동 복사 실패 시에만 표시 */
+.post-detail-page .post-detail-code-manual {
+    display: block;
+    width: calc(100% - 24px);
+    min-height: 120px;
+    max-height: 320px;
+    margin: 12px;
+    padding: 12px;
+    resize: vertical;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font: 13px/1.6 Consolas, "Courier New", monospace;
+    white-space: pre;
+    overflow-wrap: normal;
+    color-scheme: dark;
+}
+
+/* 키보드 포커스 */
+.post-detail-page .post-detail-toc summary:focus-visible,
+.post-detail-page .post-detail-code-copy:focus-visible,
+.post-detail-page .post-detail-code-manual:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}

@@ -151,7 +151,13 @@ async function initPostListPage() {
             const title = document.createElement("h3");
             const link = document.createElement("a");
 
-            link.href = `/pages/posts/detail.html?post_id=${post.post_id}`;
+            const detailParams = new URLSearchParams({
+                post_id: String(post.post_id),
+                return_to: location.pathname + location.search,
+            });
+
+            link.href =
+                `/pages/posts/detail.html?${detailParams.toString()}`;
             link.textContent = post.title;
             title.append(link);
 

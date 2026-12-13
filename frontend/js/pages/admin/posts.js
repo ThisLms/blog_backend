@@ -189,8 +189,12 @@ async function initAdminPostsPage() {
             "post-author",
         );
 
-        const detailUrl =
-            `/pages/posts/detail.html?post_id=${post.post_id}`;
+        const detailParams = new URLSearchParams({
+            post_id: String(post.post_id),
+            return_to: location.pathname + location.search,
+        });
+
+        const detailUrl = `/pages/posts/detail.html?${detailParams.toString()}`;
 
         const title = createElement("h3");
         const titleLink = createElement("a", post.title);
