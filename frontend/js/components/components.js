@@ -281,6 +281,245 @@ function initializeMoonlogHeader(header) {
     renderAccount();
 }
 
+function moonlogSidebarLocation(pathname) {
+    const path = pathname === "/"
+        ? "/index.html"
+        : pathname;
+
+    const exact = new Set([
+        "/index.html",
+        "/pages/posts/posts.html",
+        "/pages/posts/post.html",
+        "/pages/contact.html",
+        "/pages/user/mypage.html",
+        "/pages/user/posts.html",
+        "/pages/admin/index.html",
+    ]);
+
+    if (exact.has(path)) {
+        return {
+            path,
+            current: "page",
+        };
+    }
+
+    if (path === "/pages/posts/detail.html") {
+        return {
+            path: "/pages/posts/posts.html",
+            current: "location",
+        };
+    }
+
+    if (
+        [
+            "/pages/user/edit.html",
+            "/pages/user/withdraw.html",
+        ].includes(path)
+    ) {
+        return {
+            path: "/pages/user/mypage.html",
+            current: "location",
+        };
+    }
+
+    if (
+        [
+            "/pages/admin/dashboard.html",
+            "/pages/admin/users.html",
+            "/pages/admin/posts.html",
+            "/pages/admin/notices.html",
+            "/pages/admin/activities.html",
+        ].includes(path)
+    ) {
+        return {
+            path: "/pages/admin/index.html",
+            current: "location",
+        };
+    }
+
+    return null;
+}
+
+
+function initializeMoonlogSidebar(sidebar) {
+    const panel =
+        sidebar.querySelector("#sidebar-panel");
+
+    const accountGroup =
+        sidebar.querySelector("#sidebar-account-group");
+
+    const adminGroup =
+        sidebar.querySelector("#sidebar-admin-group");
+
+    const guest =
+        sidebar.querySelector("#sidebar-guest");
+
+    const status =
+        sidebar.querySelector("#sidebar-session-status");
+
+    const form =
+        sidebar.querySelector("#sidebar-search-form");
+
+    const input =
+        sidebar.querySelector("#sidebar-search-q");
+
+    const links = [
+        ...sidebar.querySelectorAll("a[data-sidebar-link]"),
+    ];
+
+    const media = window.matchMedia(
+        "(max-width: 800px)"
+    );
+
+    function applyViewport() {
+        // PC에서는 펼침, 모바일에서는 접힘을 기본으로 한다.
+        panel.open = !media.matches;
+    }
+
+    function renderSidebar() {
+        let token = null;
+        let info = null;
+        let storageError = false;
+
+        try {
+            token = sessionStorage.getItem("access_token");
+
+            const raw =
+                sessionStorage.getItem("user_info");
+
+            try {
+                info = raw ? JSON.parse(raw) : null;
+            } catch {
+                // 잘못된 표시 정보로 메뉴 전체를 중단하지 않는다.
+            }
+
+        } catch {
+            storageError = true;
+        }
+
+        const hasToken =
+            !storageError && Boolean(token);
+
+        accountGroup.hidden = !hasToken;
+
+        adminGroup.hidden =
+            !hasToken
+            || info?.authority_name !== "ADMIN";
+
+        guest.hidden = storageError || hasToken;
+
+        status.hidden = !storageError;
+
+        status.textContent = storageError
+            ? "アカウント表示を読み込めません。"
+              + "ブラウザーの保存設定を確認してください。"
+            : "";
+
+        const active = moonlogSidebarLocation(
+            location.pathname
+        );
+
+        for (const link of links) {
+            link.removeAttribute("aria-current");
+
+            // 숨긴 메뉴에는 현재 위치 표시를 남기지 않는다.
+            if (link.closest("[hidden]")) {
+                continue;
+            }
+
+            const target = new URL(
+                link.getAttribute("href"),
+                location.href
+            );
+
+            if (
+                active
+                && target.pathname === active.path
+            ) {
+                link.setAttribute(
+                    "aria-current",
+                    active.current
+                );
+            }
+        }
+    }
+
+    input.addEventListener("input", () => {
+        input.setCustomValidity("");
+    });
+
+    form.addEventListener("submit", event => {
+        const query = input.value.trim();
+
+        if (
+            !query
+            || [...query].length > 100
+        ) {
+            event.preventDefault();
+
+            input.setCustomValidity(
+                "検索語は1〜100文字で入力してください。"
+            );
+
+            input.reportValidity();
+            return;
+        }
+
+        input.setCustomValidity("");
+        input.value = query;
+    });
+
+    // 최초 초기화 때만 검색어를 채운다.
+    // 사용자 정보 갱신으로 입력 중인 검색어를 지우지 않는다.
+    const params = new URLSearchParams(location.search);
+
+    if (
+        location.pathname === "/pages/posts/posts.html"
+        && (
+            params.get("search_type") ?? "keyword"
+        ) === "keyword"
+    ) {
+        const query = params.get("q")?.trim() || "";
+
+        if ([...query].length <= 100) {
+            input.value = query;
+        }
+    }
+
+    if (typeof media.addEventListener === "function") {
+        media.addEventListener(
+            "change",
+            applyViewport
+        );
+
+    } else {
+        media.addListener(applyViewport);
+    }
+
+    window.addEventListener(
+        "moonlog:user-info-changed",
+        renderSidebar
+    );
+
+    window.addEventListener(
+        "focus",
+        renderSidebar
+    );
+
+    window.addEventListener("pageshow", () => {
+        applyViewport();
+        renderSidebar();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+            renderSidebar();
+        }
+    });
+
+    applyViewport();
+    renderSidebar();
+}
 
 async function loadMoonlogComponent(
     id,
@@ -339,7 +578,8 @@ void loadMoonlogComponent(
 
 void loadMoonlogComponent(
     "sidebar",
-    "/components/sidebar.html"
+    "/components/sidebar.html",
+    initializeMoonlogSidebar
 );
 
 void loadMoonlogComponent(

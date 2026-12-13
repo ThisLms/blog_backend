@@ -401,77 +401,309 @@ hr {
 /* =========================
    Sidebar
 ========================= */
-aside {
-    width: 270px;
+#sidebar {
     flex-shrink: 0;
+    width: 270px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
 
-    padding: 25px;
-
-    background-color: var(--panel);
     border: 1px solid var(--line);
     border-radius: 10px;
+    background: var(--panel);
 }
 
-aside h3 {
-    margin: 0 0 20px;
-    font-size: 17px;
+#sidebar [hidden] {
+    display: none !important;
 }
 
-/* 검색 영역 */
-#search-bar {
-    display: flex;
-    gap: 5px;
-    margin-bottom: 30px;
+#sidebar .sidebar-panel {
+    margin: 0;
 }
 
-/* 검색 입력창 */
-#search-bar input[type="text"] {
-    flex: 1;
-    min-width: 0;
-    padding: 10px;
+#sidebar .sidebar-toggle {
+    display: none;
+}
 
-    background-color: var(--bg);
+#sidebar .sidebar-toggle::-webkit-details-marker {
+    display: none;
+}
+
+#sidebar .sidebar-panel:not([open]) > .sidebar-body {
+    display: none;
+}
+
+#sidebar .sidebar-body {
+    padding: 22px;
+}
+
+/* 소개 */
+#sidebar .sidebar-intro {
+    margin-bottom: 22px;
+}
+
+#sidebar .sidebar-eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+#sidebar .sidebar-intro h2 {
+    margin: 0;
     color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* 검색 */
+#sidebar .sidebar-search {
+    margin: 0 0 24px;
+}
+
+#sidebar .sidebar-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#sidebar .sidebar-search-row {
+    display: flex;
+    gap: 7px;
+    min-width: 0;
+}
+
+#sidebar #sidebar-search-q {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 10px;
 
     border: 1px solid var(--line);
-    border-radius: 5px;
-    outline: none;
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 12px;
+    color-scheme: dark;
 }
 
-#search-bar input[type="text"]:focus {
-    border-color: var(--accent);
+#sidebar #sidebar-search-q::placeholder {
+    color: var(--muted);
 }
 
-/* 검색 버튼 */
-#search-bar input[type="submit"] {
-    padding: 10px;
-    flex-shrink: 0;
+#sidebar .sidebar-search button {
+    flex: 0 0 auto;
+    padding: 9px 12px;
 
-    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
     color: var(--bg);
 
-    border: none;
-    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
 }
 
-#search-bar input[type="submit"]:hover {
-    background-color: var(--aqua);
+#sidebar .sidebar-search button:hover {
+    border-color: var(--aqua);
+    background: var(--aqua);
 }
 
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.sidebar-menu a {
+#sidebar #sidebar-search-help {
+    margin: 8px 0 0;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 10px;
+    line-height: 1.7;
 }
 
-.sidebar-menu a:hover {
+/* 메뉴 그룹 */
+#sidebar .sidebar-group + .sidebar-group {
+    margin-top: 22px;
+}
+
+#sidebar .sidebar-group h3 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#sidebar .sidebar-links {
+    display: grid;
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#sidebar .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 11px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text);
+}
+
+#sidebar .sidebar-link:hover {
+    border-color: var(--line);
+    background: var(--panel2);
+}
+
+#sidebar .sidebar-link-number {
+    display: inline-flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--muted);
+
+    font: 11px/1 Consolas, monospace;
+}
+
+#sidebar .sidebar-link-copy {
+    display: block;
+    min-width: 0;
+}
+
+#sidebar .sidebar-link-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#sidebar .sidebar-link-description {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* 현재 대표 화면 */
+#sidebar .sidebar-link[aria-current="page"] {
+    border-color: var(--accent);
+    background: var(--panel2);
+}
+
+#sidebar .sidebar-link[aria-current="page"] .sidebar-link-label,
+#sidebar .sidebar-link[aria-current="page"] .sidebar-link-number {
     color: var(--accent);
+}
+
+/* 현재 화면이 속한 영역 */
+#sidebar .sidebar-link[aria-current="location"] {
+    border-color: var(--line);
+    background: var(--panel2);
+    box-shadow: inset 3px 0 var(--aqua);
+}
+
+#sidebar .sidebar-link[aria-current="location"] .sidebar-link-label {
+    color: var(--aqua);
+}
+
+/* 로그인 안내 */
+#sidebar .sidebar-guest {
+    margin-top: 22px;
+    padding: 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+#sidebar .sidebar-guest p {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+#sidebar .sidebar-guest a {
+    color: var(--aqua);
+    font-size: 12px;
+}
+
+/* 계정 표시 오류 */
+#sidebar .sidebar-status {
+    margin: 0 0 18px;
+    color: #ffb4b4;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* 키보드 포커스 */
+#sidebar a:focus-visible,
+#sidebar input:focus-visible,
+#sidebar button:focus-visible,
+#sidebar summary:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+/* 모바일 */
+@media (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    #sidebar {
+        width: 100%;
+    }
+
+    .layout > main {
+        width: 100%;
+    }
+
+    #sidebar .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px 18px;
+
+        list-style: none;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    #sidebar .sidebar-panel[open] > .sidebar-toggle {
+        border-bottom: 1px solid var(--line);
+    }
+
+    #sidebar .sidebar-toggle-arrow {
+        color: var(--muted);
+    }
+
+    #sidebar .sidebar-panel[open] .sidebar-toggle-arrow {
+        transform: rotate(180deg);
+    }
+
+    #sidebar .sidebar-body {
+        padding: 18px;
+    }
 }
 
 /* =========================

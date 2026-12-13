@@ -1,16 +1,183 @@
-<h3>Menu</h3>
-<nav class="sidebar-menu">
-    <a href="/pages/posts/posts.html">投稿一覧</a>
-    <a href="/pages/posts/post.html">投稿</a>
-    <a href="/pages/contact.html">問い合わせ</a>
-</nav>
+<details id="sidebar-panel" class="sidebar-panel" open>
+    <summary class="sidebar-toggle">
+        <span>メニュー・検索</span>
 
-<hr>
-<!-- 
-<h3>Categories</h3>
-<nav class="sidebar-menu">
-    <a href="/pages/posts.html?tag=Python">Python</a>
-    <a href="/pages/posts.html?tag=JavaScript">JavaScript</a>
-    <a href="/pages/posts.html?tag=HTML-CSS">HTML / CSS</a>
-    <a href="/pages/posts.html?tag=HTML-CSS">NetWork</a>
-</nav> -->
+        <span class="sidebar-toggle-arrow" aria-hidden="true">
+            ▾
+        </span>
+    </summary>
+
+    <div class="sidebar-body">
+        <div class="sidebar-intro">
+            <p class="sidebar-eyebrow">NAVIGATION</p>
+            <h2>学びを探す、記録する。</h2>
+        </div>
+
+        <form id="sidebar-search-form" class="sidebar-search" action="/pages/posts/posts.html" method="get"
+            role="search" aria-label="サイドバーの投稿検索">
+            <label for="sidebar-search-q">
+                投稿を検索
+            </label>
+
+            <input type="hidden" name="search_type" value="keyword">
+
+            <div class="sidebar-search-row">
+                <input id="sidebar-search-q" name="q" type="search" maxlength="100" placeholder="キーワードを入力"
+                    aria-describedby="sidebar-search-help" required>
+
+                <button type="submit">検索</button>
+            </div>
+
+            <p id="sidebar-search-help">
+                一般投稿のタイトル・本文・タグを検索
+            </p>
+        </form>
+
+        <p id="sidebar-session-status" class="sidebar-status" role="status" aria-live="polite" hidden></p>
+
+        <nav class="sidebar-navigation" aria-label="サイドメニュー">
+            <section class="sidebar-group" aria-labelledby="sidebar-content-title">
+                <h3 id="sidebar-content-title">読む・書く</h3>
+
+                <ul class="sidebar-links">
+                    <li>
+                        <a class="sidebar-link" href="/index.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                01
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">ホーム</span>
+                                <span class="sidebar-link-description">
+                                    お知らせと最近の投稿
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="sidebar-link" href="/pages/posts/posts.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                02
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">投稿一覧</span>
+                                <span class="sidebar-link-description">
+                                    記事を探して読む
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="sidebar-link" href="/pages/posts/post.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                03
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">
+                                    投稿エディター
+                                </span>
+                                <span class="sidebar-link-description">
+                                    Markdownで学びを記録
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="sidebar-link" href="/pages/contact.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                04
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">
+                                    お問い合わせ
+                                </span>
+                                <span class="sidebar-link-description">
+                                    不具合報告・改善のご提案
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sidebar-account-group" class="sidebar-group" aria-labelledby="sidebar-account-title" hidden>
+                <h3 id="sidebar-account-title">アカウント</h3>
+
+                <ul class="sidebar-links">
+                    <li>
+                        <a class="sidebar-link" href="/pages/user/mypage.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                05
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">
+                                    マイページ
+                                </span>
+                                <span class="sidebar-link-description">
+                                    会員情報とアカウント設定
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="sidebar-link" href="/pages/user/posts.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                06
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">
+                                    自分の投稿
+                                </span>
+                                <span class="sidebar-link-description">
+                                    投稿の確認・編集・削除
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sidebar-admin-group" class="sidebar-group" aria-labelledby="sidebar-admin-title" hidden>
+                <h3 id="sidebar-admin-title">運営</h3>
+
+                <ul class="sidebar-links">
+                    <li>
+                        <a class="sidebar-link" href="/pages/admin/index.html" data-sidebar-link>
+                            <span class="sidebar-link-number" aria-hidden="true">
+                                07
+                            </span>
+
+                            <span class="sidebar-link-copy">
+                                <span class="sidebar-link-label">
+                                    管理者ページ
+                                </span>
+                                <span class="sidebar-link-description">
+                                    会員・投稿・お知らせの管理
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </nav>
+
+        <div id="sidebar-guest" class="sidebar-guest">
+            <p>
+                投稿・お問い合わせはログイン後に利用できます。
+            </p>
+
+            <a href="/pages/auth/login.html">
+                ログインする →
+            </a>
+        </div>
+    </div>
+</details>
