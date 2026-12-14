@@ -22,7 +22,8 @@
                 <form id="signup-form">
                     <div class="signup-field">
                         <label for="signup-login-id">ログインID</label>
-                        <input id="signup-login-id" name="login_id" type="text" autocomplete="username" maxlength="20" required>
+                        <input id="signup-login-id" name="login_id" type="text" autocomplete="username" maxlength="20"
+                            required>
                     </div>
 
                     <div class="signup-field">
@@ -42,6 +43,19 @@
                         <input id="signup-password" name="password" type="password" autocomplete="new-password"
                             minlength="6" maxlength="15" aria-describedby="signup-password-hint" required>
                         <p id="signup-password-hint">6〜15文字で入力してください。</p>
+                    </div>
+
+                    <div class="signup-field">
+                        <label for="signup-password-confirm">
+                            パスワード（確認）
+                        </label>
+
+                        <input id="signup-password-confirm" type="password" autocomplete="new-password" minlength="6"
+                            maxlength="15" aria-describedby="signup-password-confirm-hint" required>
+
+                        <p id="signup-password-confirm-hint">
+                            同じパスワードをもう一度入力してください。
+                        </p>
                     </div>
 
                     <div class="signup-field">
