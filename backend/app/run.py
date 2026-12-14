@@ -6,6 +6,7 @@ from app.routers.user_router import router as user_rouetr
 from app.routers.post_router import router as post_router
 from app.routers.admin_router import router as admin_router
 from app.routers.inquiry_router import router as inquiry_router
+from app.routers.bookmark_router import router as bookmark_router
 
 app = FastAPI(
     title="blog for developer API",
@@ -23,7 +24,7 @@ app.add_middleware(
         "https://www.moonlog.dev",
     ],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type", "Authorization"],
     expose_headers=["Retry-After"]
 )
@@ -57,6 +58,12 @@ app.include_router(
     inquiry_router,
     prefix="/inquiries",
     tags=["inquiries"],
+)
+
+app.include_router(
+    bookmark_router,
+    prefix="/bookmarks",
+    tags=["bookmarks"],
 )
 
 @app.get("/")

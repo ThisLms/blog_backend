@@ -437,3 +437,71 @@
     outline: 2px solid var(--aqua);
     outline-offset: 3px;
 }
+
+/* =========================
+   Bookmark
+========================= */
+
+.post-detail-page .post-detail-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.post-detail-page .post-detail-bookmark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.post-detail-page .post-detail-bookmark svg {
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+}
+
+.post-detail-page .post-detail-bookmark.is-saved {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-detail-page .post-detail-bookmark.is-saved svg {
+    fill: currentColor;
+}
+
+.post-detail-page .post-detail-bookmark:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-detail-page .post-detail-bookmark:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.post-detail-page .post-detail-bookmark:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+.post-detail-page .post-detail-bookmark-status {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}

@@ -5,6 +5,7 @@ function resolvePostReturn(raw, origin) {
     const labels = new Map([
         ["/pages/posts/posts.html", "← 投稿一覧へ"],
         ["/pages/user/posts.html", "← 自分の投稿へ"],
+        ["/pages/user/bookmarks.html", "← ブックマークへ"],
         ["/pages/admin/posts.html", "← 投稿管理へ"],
         ["/pages/admin/notices.html", "← お知らせ管理へ"],
         ["/pages/admin/dashboard.html", "← ダッシュボードへ"],
@@ -421,6 +422,10 @@ async function initPostDetailPage() {
 
         document.title = `${post.title} | MoonLog`;
         article.hidden = false;
+
+        void initializePostBookmark(postId).catch(cause => {
+            console.error(cause);
+        });
 
         // 본문이 비동기로 만들어진 뒤에도
         // 직접 접속한 목차 해시를 적용한다.
