@@ -174,7 +174,31 @@ def get_post_author(conn, user_id):
         if cursor is not None:
             cursor.close()
 
-def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_type="keyword",q=None):
+def get_post_list(
+    page=1,
+    page_size=5,
+    tag=None,
+    is_notice=0,
+    user_id=None,
+    search_type="keyword",
+    q=None,
+    sort="latest",
+):
+    sort_orders = {
+        "latest": "p.created_at DESC, p.post_id DESC",
+        "oldest": "p.created_at ASC, p.post_id ASC",
+        "views": (
+            "COALESCE(p.views, 0) DESC, "
+            "p.created_at DESC, "
+            "p.post_id DESC"
+        ),
+    }
+
+    if sort not in sort_orders:
+        raise ValueError("未対応の並び順です。")
+
+    order_by = sort_orders[sort]
+
     conn = None
     cursor = None
 
@@ -274,7 +298,7 @@ def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_ty
                 p.post_id,
                 u.user_name,
                 p.title,
-                p.views,
+                COALESCE(p.views, 0) AS views,
                 p.is_notice,
                 DATE(p.created_at) AS created_at,
                 t.tag_id,
@@ -289,7 +313,7 @@ def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_ty
                     p.created_at
                 FROM post AS p
                 WHERE {conditions}
-                ORDER BY p.created_at DESC, p.post_id DESC
+                ORDER BY {order_by}
                 LIMIT %s OFFSET %s
             ) AS p
             INNER JOIN users AS u
@@ -299,8 +323,7 @@ def get_post_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_ty
             LEFT JOIN tags AS t
                 ON t.tag_id = pt.tag_id
             ORDER BY
-                p.created_at DESC,
-                p.post_id DESC,
+                {order_by},
                 t.tag_id;
         """
 

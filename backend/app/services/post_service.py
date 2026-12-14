@@ -29,7 +29,16 @@ def can_change_owned_post(conn, post, user_id):
 
     return True
 
-def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search_type="keyword",q=None):
+def service_get_list(
+    page=1,
+    page_size=5,
+    tag=None,
+    is_notice=0,
+    user_id=None,
+    search_type="keyword",
+    q=None,
+    sort="latest",
+):
     tag = tag.strip() if tag else None
     tag = tag or None
 
@@ -41,6 +50,7 @@ def service_get_list(page=1,page_size=5,tag=None,is_notice=0,user_id=None,search
         user_id=user_id,
         search_type=search_type,
         q=q,
+        sort=sort,
     )
 
     posts = {}

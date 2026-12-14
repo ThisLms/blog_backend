@@ -127,3 +127,49 @@
         width: 100%;
     }
 }
+
+/* =========================
+   Post list sorting
+========================= */
+
+.post-list-page .post-list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.post-list-page .post-list-sort-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.post-list-page .post-list-sort-field label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.post-list-page #post-list-sort {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.post-list-page #post-list-sort:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+}

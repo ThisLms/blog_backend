@@ -46,6 +46,7 @@ def router_get_list(
     tag: str | None = Query(default=None, max_length=50),
     search_type: Literal["title", "author", "keyword"] = "keyword",
     q: str | None = Query(default=None, max_length=100),
+    sort: Literal["latest", "oldest", "views"] = "latest",
 ):
     if q is not None:
         q = q.strip()
@@ -62,6 +63,7 @@ def router_get_list(
         tag=tag,
         search_type=search_type,
         q=q,
+        sort=sort,
     )
 
     return {

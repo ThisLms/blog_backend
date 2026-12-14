@@ -12,6 +12,7 @@ async function initPostListPage() {
     const searchForm = document.getElementById("post-list-search-form");
     const searchTypeInput = document.getElementById("post-list-search-type");
     const searchInput = document.getElementById("post-list-search-q");
+    const sortInput = document.getElementById("post-list-sort");
 
     const pageSize = 5;
     const params = new URLSearchParams(location.search);
@@ -21,6 +22,9 @@ async function initPostListPage() {
     const rawQuery = params.get("q");
     const query = rawQuery?.trim() || "";
     const tagFilter = params.get("tag")?.trim() || "";
+
+    const sort = params.get("sort") ?? "latest";
+    const allowedSorts = ["latest", "oldest", "views"];
 
     function createPageUrl(value) {
         const url = new URL(location.href);
@@ -34,10 +38,11 @@ async function initPostListPage() {
     });
 
     searchForm.addEventListener("submit", event => {
+        event.preventDefault();
+
         const value = searchInput.value.trim();
 
         if (!value || [...value].length > 100) {
-            event.preventDefault();
             searchInput.setCustomValidity(
                 "検索語は1〜100文字で入力してください。",
             );
@@ -46,7 +51,42 @@ async function initPostListPage() {
         }
 
         searchInput.setCustomValidity("");
-        searchInput.value = value;
+
+        const selectedSearchType = searchTypeInput.value;
+        const selectedSort = sortInput.value;
+
+        if (
+            !["title", "author", "keyword"].includes(selectedSearchType)
+            || !allowedSorts.includes(selectedSort)
+        ) {
+            return;
+        }
+
+        const url = new URL(location.href);
+
+        url.searchParams.set("search_type", selectedSearchType);
+        url.searchParams.set("q", value);
+        url.searchParams.set("sort", selectedSort);
+        url.searchParams.set("page", "1");
+        url.hash = "";
+
+        location.assign(url.pathname + url.search);
+    });
+
+    sortInput.addEventListener("change", () => {
+        const selectedSort = sortInput.value;
+
+        if (!allowedSorts.includes(selectedSort)) {
+            return;
+        }
+
+        const url = new URL(location.href);
+
+        url.searchParams.set("sort", selectedSort);
+        url.searchParams.set("page", "1");
+        url.hash = "";
+
+        location.assign(url.pathname + url.search);
     });
 
     try {
@@ -61,6 +101,12 @@ async function initPostListPage() {
         if (!["title", "author", "keyword"].includes(searchType)) {
             throw new Error("検索対象が正しくありません。");
         }
+
+        if (!allowedSorts.includes(sort)) {
+            throw new Error("並び順が正しくありません。");
+        }
+
+        sortInput.value = sort;
 
         if (
             rawQuery !== null &&
@@ -85,6 +131,7 @@ async function initPostListPage() {
         const apiUrl = new URL("https://api.moonlog.dev/posts");
         apiUrl.searchParams.set("page", String(page));
         apiUrl.searchParams.set("page_size", String(pageSize));
+        apiUrl.searchParams.set("sort", sort);
 
         if (query) {
             apiUrl.searchParams.set("search_type", searchType);
