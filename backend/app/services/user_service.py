@@ -12,6 +12,8 @@ from app.repositories.user_repository import (
     ,get_withdrawal_posts
     ,delete_user_posts
     ,delete_user_account
+    ,get_password_change_user
+    ,update_user_password
     )
 
 def service_signup(data):
@@ -222,6 +224,44 @@ def service_withdraw(data, user_id):
         delete_user_account(conn, user_id)
 
     # コミットが成功してから成功を返す
+    return {
+        "flag": True,
+    }
+
+def service_change_password(data, user_id):
+    with transaction() as conn:
+        user = get_password_change_user(conn, user_id)
+
+        if user is None:
+            return {
+                "flag": False,
+                "error_code": "USER_NOT_FOUND",
+            }
+
+        if not verify_password(
+            user["hashed_password"],
+            data.current_password,
+        ):
+            return {
+                "flag": False,
+                "error_code": "PASSWORD_MISMATCH",
+            }
+
+        if data.current_password == data.new_password:
+            return {
+                "flag": False,
+                "error_code": "PASSWORD_UNCHANGED",
+            }
+
+        hashed_password = hash_password(data.new_password)
+
+        update_user_password(
+            conn,
+            user_id,
+            hashed_password,
+        )
+
+    # コミット成功後に成功を返す。
     return {
         "flag": True,
     }

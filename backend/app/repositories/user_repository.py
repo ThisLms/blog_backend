@@ -270,3 +270,57 @@ def delete_user_account(conn, user_id):
     finally:
         if cursor is not None:
             cursor.close()
+
+def get_password_change_user(conn, user_id):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                user_id,
+                hashed_password
+            FROM users
+            WHERE user_id = %s
+            FOR UPDATE;
+        """
+
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchone()
+
+    except Exception:
+        logger.exception("パスワード変更対象の取得に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+
+def update_user_password(conn, user_id, hashed_password):
+    cursor = None
+
+    try:
+        cursor = conn.cursor()
+
+        sql = """
+            UPDATE users
+            SET hashed_password = %s
+            WHERE user_id = %s;
+        """
+
+        cursor.execute(sql, (hashed_password, user_id))
+
+        if cursor.rowcount != 1:
+            raise RuntimeError(
+                "パスワード変更対象を確認できませんでした。"
+            )
+
+    except Exception:
+        logger.exception("パスワードの更新に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()

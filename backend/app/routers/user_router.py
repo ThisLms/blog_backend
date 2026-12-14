@@ -3,6 +3,7 @@ from fastapi import APIRouter,HTTPException,Header,Response,Query
 
 from app.schemas.signup import SignupRequest
 from app.schemas.user_edit import UserEditRequest
+from app.schemas.user_password import UserPasswordRequest
 from app.schemas.user_withdraw import UserWithdrawRequest
 from app.services.auth_service import service_verify
 from app.services.post_service import service_get_list
@@ -12,6 +13,7 @@ from app.services.user_service import (
     ,service_update_profile
     ,service_get_withdrawal
     ,service_withdraw
+    ,service_change_password
     )
 
 router = APIRouter()
@@ -219,6 +221,68 @@ def router_update_profile(
 
     response.headers["Cache-Control"] = "no-store"
     return result["profile"]
+
+@router.patch("/me/password", status_code=204)
+def router_change_password(
+    data: UserPasswordRequest,
+    authorization: str | None = Header(default=None),
+):
+    auth_result = service_verify(authorization)
+
+    if not auth_result["flag"]:
+        raise HTTPException(
+            status_code=401,
+            detail=auth_result["status"],
+            headers={
+                "WWW-Authenticate": "Bearer",
+                "Cache-Control": "no-store",
+            },
+        )
+
+    result = service_change_password(
+        data,
+        auth_result["user_id"],
+    )
+
+    if not result["flag"]:
+        error_code = result["error_code"]
+
+        if error_code == "USER_NOT_FOUND":
+            raise HTTPException(
+                status_code=401,
+                detail="invalid",
+                headers={
+                    "WWW-Authenticate": "Bearer",
+                    "Cache-Control": "no-store",
+                },
+            )
+
+        errors = {
+            "PASSWORD_MISMATCH": (
+                403,
+                "現在のパスワードが一致しません。",
+            ),
+            "PASSWORD_UNCHANGED": (
+                409,
+                "現在とは異なるパスワードを入力してください。",
+            ),
+        }
+
+        status_code, message = errors.get(
+            error_code,
+            (500, "パスワードの変更に失敗しました。"),
+        )
+
+        raise HTTPException(
+            status_code=status_code,
+            detail=message,
+            headers={"Cache-Control": "no-store"},
+        )
+
+    return Response(
+        status_code=204,
+        headers={"Cache-Control": "no-store"},
+    )
 
 @router.get("/me/withdrawal")
 def router_get_withdrawal(
