@@ -7,6 +7,7 @@ from app.routers.post_router import router as post_router
 from app.routers.admin_router import router as admin_router
 from app.routers.inquiry_router import router as inquiry_router
 from app.routers.bookmark_router import router as bookmark_router
+from app.routers.image_router import router as image_router
 
 app = FastAPI(
     title="blog for developer API",
@@ -64,6 +65,12 @@ app.include_router(
     bookmark_router,
     prefix="/bookmarks",
     tags=["bookmarks"],
+)
+
+app.include_router(
+    image_router,
+    prefix="/images",
+    tags=["images"],
 )
 
 @app.get("/")

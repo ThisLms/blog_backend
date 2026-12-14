@@ -47,6 +47,8 @@ async function initPostPage() {
 
     let originalPost = null;
     let canWriteNotice = false;
+    let saving = false;
+    let imageUploader = null;
 
     async function authenticatedFetch(path, options = {}) {
         function send() {
@@ -262,9 +264,27 @@ async function initPostPage() {
     }
 
     function setSaving(value) {
-        postWriteSubmit.disabled = value;
-        postWriteClear.disabled = value;
-        postWriteHome.disabled = value;
+        saving = value;
+        imageUploader?.setSaving(value);
+
+        const locked =
+            value || Boolean(imageUploader?.busy);
+
+        postWriteSubmit.disabled = locked;
+        postWriteClear.disabled = locked;
+        postWriteHome.disabled = locked;
+
+        postWriteTitle.disabled = locked;
+        postWriteTags.disabled = locked;
+
+        postWriteEditTab.disabled = locked;
+        postWritePreviewTab.disabled = locked;
+
+        postWriteIsNotice.disabled =
+            locked
+            || adminMode
+            || isEditMode
+            || !canWriteNotice;
     }
 
     if (isEditMode) {
@@ -332,6 +352,15 @@ async function initPostPage() {
         postWriteHome.textContent = "お知らせ管理へ";
     }
 
+    imageUploader = initializePostImageUpload({
+        textarea: postWriteMarkdown,
+        authenticatedFetch,
+        onBusyChange: () => setSaving(saving),
+        isSaving: () => saving,
+    });
+
+    setSaving(false);
+
     postWriteEditTab.addEventListener("click", () => {
         setPostWriteMode("edit");
     });
@@ -372,6 +401,10 @@ async function initPostPage() {
         }
 
         showPostWriteError("");
+        const imageStatus = document.getElementById("post-write-image-status");
+        imageStatus.textContent = "";
+        imageStatus.hidden = true;
+        imageStatus.classList.remove("is-error");
         setPostWriteMode("edit");
         postWriteTitle.focus();
     });
@@ -406,7 +439,6 @@ async function initPostPage() {
         }
 
         if (
-            adminMode &&
             new TextEncoder().encode(content).length > 65_535
         ) {
             showFieldError(

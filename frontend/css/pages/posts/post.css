@@ -353,3 +353,55 @@
     outline: 2px solid var(--aqua);
     outline-offset: 3px;
 }
+
+/* =========================
+   Image upload
+========================= */
+
+.post-write-page .post-write-editor-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.post-write-page #post-write-image-button {
+    min-height: 38px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.post-write-page #post-write-image-button:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-write-page #post-write-image-button:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 2px;
+}
+
+.post-write-page #post-write-image-button:disabled,
+.post-write-page .post-write-tabs button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.post-write-page .post-write-image-note {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.post-write-page .post-write-image-note.is-error {
+    color: #ff9b9b;
+}

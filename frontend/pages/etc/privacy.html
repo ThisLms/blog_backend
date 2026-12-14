@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/etc/privacy.css">
 </head>
+
 <body>
     <header id="header"></header>
     <div class="layout">
@@ -18,7 +20,8 @@
                 <p class="privacy-updated">最終更新日：[公開前に日付を入力]</p>
             </div>
 
-            <p class="privacy-notice">本書はMoonLogのプライバシーポリシーの草案です。実際に取得する情報、認証方法、保存期間、利用する外部サービス、運営者の連絡先を確認し、内容を修正したうえで公開してください。</p>
+            <p class="privacy-notice">
+                本書はMoonLogのプライバシーポリシーの草案です。実際に取得する情報、認証方法、保存期間、利用する外部サービス、運営者の連絡先を確認し、内容を修正したうえで公開してください。</p>
 
             <nav class="privacy-toc" aria-label="プライバシーポリシーの目次">
                 <h3>目次</h3>
@@ -66,11 +69,23 @@
                     <li>セキュリティ・アクセスログ：[ログの保存期間を確定]</li>
                 </ul>
                 <p>保存目的を達成した情報は、適用法令および内部方針に従って安全に削除または匿名化します。法令により保存義務がある場合は、その根拠と期間を明記します。</p>
+                <p>
+                    アップロードした画像は、URLから閲覧できる公開ファイルとして保存します。
+                    画像はWebP形式へ変換し、元のファイル名は保存せず、
+                    EXIF等の付加情報を除去します。
+                </p>
+
+                <p>
+                    画像URLの参照を維持するため、作成の取り消し、
+                    本文からの削除、投稿削除または退会による画像の自動削除は行いません。
+                    退会時には画像と会員IDの関連付けを解除します。
+                </p>
             </section>
 
             <section class="privacy-section" id="privacy-sharing">
                 <h3>04. 個人情報の第三者提供</h3>
-                <p>個人情報の第三者提供の有無は、実際の運営方法に応じて明記します。外部ホスティング、メール配信、分析ツールなどのサービス提供事業者が個人情報を取り扱う場合は、事業者名、取扱目的、対象情報の範囲および国外移転の有無などを確認して記載します。</p>
+                <p>個人情報の第三者提供の有無は、実際の運営方法に応じて明記します。外部ホスティング、メール配信、分析ツールなどのサービス提供事業者が個人情報を取り扱う場合は、事業者名、取扱目的、対象情報の範囲および国外移転の有無などを確認して記載します。
+                </p>
                 <p>
                     お問い合わせの受付および対応のため、Slackを利用します。
                     会員ID、お問い合わせの種類、件名、内容、
@@ -123,4 +138,5 @@
     <footer id="footer"></footer>
     <script src="../../js/components/components.js"></script>
 </body>
+
 </html>
