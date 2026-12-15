@@ -386,7 +386,26 @@ async function initPostDetailPage() {
 
         for (const tag of post.tags) {
             const item = document.createElement("li");
-            item.textContent = tag.tag_name;
+            const link = document.createElement("a");
+
+            const tagParams = new URLSearchParams({
+                tag: tag.tag_name,
+                page: "1",
+                sort: "latest",
+            });
+
+            link.className = "post-detail-tag-link";
+            link.href =
+                "/pages/posts/posts.html?" + tagParams.toString();
+
+            link.textContent = tag.tag_name;
+
+            link.setAttribute(
+                "aria-label",
+                tag.tag_name + "タグの投稿を表示",
+            );
+
+            item.append(link);
             tags.append(item);
         }
 
@@ -453,7 +472,7 @@ async function initPostDetailPage() {
 
         error.textContent = cause instanceof TypeError
             ? "投稿を読み込めませんでした。"
-              + "通信状況を確認して再読み込みしてください。"
+            + "通信状況を確認して再読み込みしてください。"
             : cause.message;
 
         error.hidden = false;

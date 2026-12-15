@@ -123,13 +123,32 @@
 }
 
 .post-detail-page .post-detail-tags > li {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.post-detail-page .post-detail-tag-link {
+    display: block;
     max-width: 100%;
     padding: 4px 10px;
+    border: 1px solid transparent;
     border-radius: 5px;
     background-color: var(--panel2);
     color: var(--aqua);
     font-size: 12px;
+    line-height: 1.7;
+    text-decoration: none;
     overflow-wrap: anywhere;
+}
+
+.post-detail-page .post-detail-tag-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-detail-page .post-detail-tag-link:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
 }
 
 /* Markdown 본문 */
