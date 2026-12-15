@@ -78,6 +78,7 @@ def repository_get_profile(user_id, conn=None):
                 u.email,
                 u.gender,
                 u.introduction,
+                u.introduction_public,
                 u.birthday,
                 u.join_date,
                 a.authority_name
@@ -88,7 +89,14 @@ def repository_get_profile(user_id, conn=None):
         """
 
         cursor.execute(sql, (user_id,))
-        return cursor.fetchone()
+        profile = cursor.fetchone()
+
+        if profile is not None:
+            profile["introduction_public"] = (
+                profile["introduction_public"] == 1
+            )
+
+        return profile
 
     except Exception:
         logger.exception("会員情報の取得に失敗しました。")
@@ -131,7 +139,8 @@ def repository_update_profile(user_id, user_info):
                 email = %s,
                 gender = %s,
                 birthday = %s,
-                introduction = %s
+                introduction = %s,
+                introduction_public = %s
             WHERE user_id = %s;
         """
 
@@ -141,6 +150,7 @@ def repository_update_profile(user_id, user_info):
             user_info["gender"],
             user_info["birthday"],
             user_info["introduction"],
+            int(user_info["introduction_public"]),
             user_id,
         ))
 
@@ -324,3 +334,81 @@ def update_user_password(conn, user_id, hashed_password):
     finally:
         if cursor is not None:
             cursor.close()
+
+def repository_get_public_profile(user_id, page):
+    conn = None
+    cursor = None
+
+    page_size = 5
+    offset = (page - 1) * page_size
+
+    try:
+        conn = get_connect()
+        cursor = conn.cursor()
+
+        sql = """
+            SELECT
+                u.user_id,
+                u.user_name,
+                CASE
+                    WHEN u.introduction_public = 1
+                    THEN u.introduction
+                    ELSE NULL
+                END AS introduction,
+                (
+                    SELECT COUNT(*)
+                    FROM post AS counted
+                    WHERE counted.user_id = u.user_id
+                      AND counted.is_notice = 0
+                ) AS total,
+                selected.post_id,
+                selected.title,
+                COALESCE(selected.views, 0) AS views,
+                DATE(selected.created_at) AS created_at,
+                t.tag_id,
+                t.tag_name
+            FROM users AS u
+            LEFT JOIN (
+                SELECT
+                    post_id,
+                    user_id,
+                    title,
+                    views,
+                    created_at
+                FROM post
+                WHERE user_id = %s
+                  AND is_notice = 0
+                ORDER BY created_at DESC, post_id DESC
+                LIMIT %s OFFSET %s
+            ) AS selected
+                ON selected.user_id = u.user_id
+            LEFT JOIN post_tags AS pt
+                ON pt.post_id = selected.post_id
+            LEFT JOIN tags AS t
+                ON t.tag_id = pt.tag_id
+            WHERE u.user_id = %s
+            ORDER BY
+                selected.created_at DESC,
+                selected.post_id DESC,
+                t.tag_id;
+        """
+
+        cursor.execute(sql, (
+            user_id,
+            page_size,
+            offset,
+            user_id,
+        ))
+
+        return cursor.fetchall()
+
+    except Exception:
+        logger.exception("公開プロフィールの取得に失敗しました。")
+        raise
+
+    finally:
+        if cursor is not None:
+            cursor.close()
+
+        if conn is not None:
+            conn.close()

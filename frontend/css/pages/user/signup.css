@@ -105,3 +105,11 @@
 .signup-login-link a {
     color: var(--accent);
 }
+
+.signup-page .signup-public-hint {
+    margin: 8px 0 20px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}

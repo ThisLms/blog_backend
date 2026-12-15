@@ -165,3 +165,32 @@
         align-items: stretch;
     }
 }
+
+.profile-edit-page .profile-edit-public-setting {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+}
+
+.profile-edit-page .profile-edit-public-setting label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.profile-edit-page .profile-edit-public-setting input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+}
+
+.profile-edit-page .profile-edit-public-setting span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}

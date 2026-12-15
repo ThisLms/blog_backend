@@ -11,6 +11,7 @@ function resolvePostReturn(raw, origin) {
         ["/pages/admin/dashboard.html", "← ダッシュボードへ"],
         ["/index.html", "← ホームへ"],
         ["/", "← ホームへ"],
+        ["/pages/user/profile.html", "← 投稿者の投稿へ"]
     ]);
 
     const fallback = {
@@ -43,7 +44,6 @@ function resolvePostReturn(raw, origin) {
         return fallback;
     }
 }
-
 
 // 정화된 본문 DOM에서 목차를 만든다.
 function buildPostToc(content, container, list, count) {
@@ -129,7 +129,6 @@ function buildPostToc(content, container, list, count) {
 
     return targets;
 }
-
 
 // 복사 버튼은 pre 바깥에 배치해서
 // 복사하는 코드에 버튼 문구가 포함되지 않도록 한다.
@@ -240,7 +239,6 @@ function addPostCodeCopy(content, feedback) {
     });
 }
 
-
 async function initPostDetailPage() {
     const status =
         document.getElementById("post-detail-status");
@@ -341,6 +339,9 @@ async function initPostDetailPage() {
             || typeof post.created_at !== "string"
             || typeof post.updated_at !== "string"
             || !Number.isInteger(post.views)
+            || !Number.isSafeInteger(post.user_id)
+            || post.user_id < 1
+            || post.user_id > 2_147_483_647
             || post.views < 0
             || ![0, 1].includes(post.is_notice)
             || !Array.isArray(post.tags)
@@ -367,6 +368,12 @@ async function initPostDetailPage() {
 
         title.textContent = post.title;
         author.textContent = post.user_name;
+
+        const authorParams = new URLSearchParams({
+            user_id: String(post.user_id),
+        });
+
+        author.href = "/pages/user/profile.html?" + authorParams.toString();
         views.textContent = String(post.views);
 
         notice.hidden = post.is_notice !== 1;

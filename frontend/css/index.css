@@ -1115,3 +1115,14 @@ article h3 {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+a.post-author-link:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a.post-author-link:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}

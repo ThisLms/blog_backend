@@ -92,6 +92,7 @@ def service_get_post_detail(post_id):
 
     return {
         "post_id": post["post_id"],
+        "user_id": post["user_id"],
         "user_name": post["user_name"],
         "title": post["title"],
         "content": post["content"],

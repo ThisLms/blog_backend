@@ -1,4 +1,4 @@
-from fastapi import APIRouter,HTTPException,Header,Response,Query
+from fastapi import APIRouter,HTTPException,Header,Response,Query,Path
 
 
 from app.schemas.signup import SignupRequest
@@ -14,6 +14,7 @@ from app.services.user_service import (
     ,service_get_withdrawal
     ,service_withdraw
     ,service_change_password
+    ,service_get_public_profile
     )
 
 router = APIRouter()
@@ -320,6 +321,25 @@ def router_withdraw(
     )
 
     return response
+
+@router.get("/{user_id}")
+def router_get_public_profile(
+    response: Response,
+    user_id: int = Path(ge=1, le=2_147_483_647),
+    page: int = Query(default=1, ge=1, le=1_000_000),
+):
+    result = service_get_public_profile(user_id, page)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="ユーザーが見つかりません。",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return result
 
 @router.post("/")
 def router_join_member(data: SignupRequest):

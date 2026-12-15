@@ -11,8 +11,8 @@ async function initProfileEditPage() {
     const email = document.getElementById("profile-edit-email");
     const gender = document.getElementById("profile-edit-gender");
     const birthday = document.getElementById("profile-edit-birthday");
-    const introduction =
-        document.getElementById("profile-edit-introduction");
+    const introduction = document.getElementById("profile-edit-introduction");
+    const introductionPublic = document.getElementById("profile-edit-introduction-public");
 
     let submitting = false;
 
@@ -94,6 +94,7 @@ async function initProfileEditPage() {
             typeof value.login_id === "string" &&
             typeof value.user_name === "string" &&
             typeof value.email === "string" &&
+            typeof value.introduction_public === "boolean" &&
             ["ADMIN", "USER"].includes(value.authority_name) &&
             [null, 1, 2].includes(value.gender) &&
             (
@@ -122,6 +123,7 @@ async function initProfileEditPage() {
             gender: gender.value,
             birthday: birthday.value,
             introduction: introduction.value,
+            introduction_public: introductionPublic.checked
         };
 
         if (
@@ -234,6 +236,7 @@ async function initProfileEditPage() {
             : String(profile.gender);
         birthday.value = profile.birthday || "";
         introduction.value = profile.introduction || "";
+        introductionPublic.checked = profile.introduction_public;
 
         form.hidden = false;
     } catch (cause) {

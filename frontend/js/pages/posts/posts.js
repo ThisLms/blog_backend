@@ -168,6 +168,9 @@ async function initPostListPage() {
                 typeof post.user_name === "string" &&
                 typeof post.created_at === "string" &&
                 Number.isInteger(post.views) &&
+                Number.isSafeInteger(post.user_id) &&
+                post.user_id > 0 &&
+                post.user_id <= 2_147_483_647 &&
                 post.views >= 0 &&
                 Array.isArray(post.tags) &&
                 post.tags.every(tag =>
@@ -191,9 +194,16 @@ async function initPostListPage() {
             const article = document.createElement("article");
             article.className = "post-list-card";
 
-            const author = document.createElement("span");
-            author.className = "post-author";
+            const author = document.createElement("a");
+            author.className = "post-author post-author-link";
             author.textContent = `投稿者 · ${post.user_name}`;
+
+            const authorParams = new URLSearchParams({
+                user_id: String(post.user_id),
+            });
+
+            author.href =
+                "/pages/user/profile.html?" + authorParams.toString();
 
             const title = document.createElement("h3");
             const link = document.createElement("a");

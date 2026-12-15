@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公開プロフィール | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/user/profile.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="public-profile-page">
+            <nav class="public-profile-navigation" aria-label="ページ案内">
+                <a href="/pages/posts/posts.html">← 投稿一覧へ</a>
+            </nav>
+
+            <h1>公開プロフィール</h1>
+
+            <p id="public-profile-status" role="status" aria-live="polite">
+                プロフィールを読み込んでいます。
+            </p>
+
+            <p id="public-profile-error" role="alert" hidden></p>
+
+            <div id="public-profile-content" hidden>
+                <section class="public-profile-card"
+                    aria-labelledby="public-profile-name">
+                    <p class="public-profile-label">投稿者</p>
+                    <h2 id="public-profile-name"></h2>
+
+                    <p id="public-profile-introduction" hidden></p>
+                    <p id="public-profile-count"></p>
+                </section>
+
+                <section aria-labelledby="public-profile-posts-title">
+                    <h2 id="public-profile-posts-title">投稿一覧</h2>
+
+                    <p id="public-profile-empty" hidden>
+                        まだ一般投稿はありません。
+                    </p>
+
+                    <div id="public-profile-posts"></div>
+
+                    <nav id="public-profile-pagination"
+                        class="public-profile-pagination"
+                        aria-label="投稿一覧のページ切り替え"
+                        hidden>
+                        <a id="public-profile-prev" hidden>← 前へ</a>
+                        <span id="public-profile-page-info"></span>
+                        <a id="public-profile-next" hidden>次へ →</a>
+                    </nav>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/user/profile.js"></script>
+</body>
+
+</html>

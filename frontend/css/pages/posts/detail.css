@@ -683,3 +683,18 @@ html.moonlog-image-viewer-open body {
     max-height: none;
     margin: 0;
 }
+
+.post-detail-page #post-detail-author-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-page #post-detail-author-name:hover {
+    color: var(--accent);
+}
+
+.post-detail-page #post-detail-author-name:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}

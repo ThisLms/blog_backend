@@ -14,6 +14,7 @@ from app.repositories.user_repository import (
     ,delete_user_account
     ,get_password_change_user
     ,update_user_password
+    ,repository_get_public_profile
     )
 
 def service_signup(data):
@@ -104,6 +105,7 @@ def service_update_profile(data, user_id):
         "gender": int(data.gender) if data.gender else None,
         "birthday": birthday,
         "introduction": data.introduction or None,
+        "introduction_public": data.introduction_public
     }
 
     try:
@@ -264,4 +266,46 @@ def service_change_password(data, user_id):
     # コミット成功後に成功を返す。
     return {
         "flag": True,
+    }
+
+def service_get_public_profile(user_id, page):
+    rows = repository_get_public_profile(user_id, page)
+
+    if not rows:
+        return None
+
+    profile = rows[0]
+    posts = {}
+
+    for row in rows:
+        post_id = row["post_id"]
+
+        if post_id is None:
+            continue
+
+        if post_id not in posts:
+            posts[post_id] = {
+                "post_id": post_id,
+                "title": row["title"],
+                "views": row["views"],
+                "created_at": row["created_at"],
+                "tags": [],
+            }
+
+        if row["tag_id"] is not None:
+            posts[post_id]["tags"].append({
+                "tag_id": row["tag_id"],
+                "tag_name": row["tag_name"],
+            })
+
+    return {
+        "profile": {
+            "user_id": profile["user_id"],
+            "user_name": profile["user_name"],
+            "introduction": profile["introduction"],
+        },
+        "posts": list(posts.values()),
+        "total": profile["total"],
+        "page": page,
+        "page_size": 5,
     }

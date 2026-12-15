@@ -379,6 +379,7 @@ def get_post_detail(post_id):
             select_sql = """
                 SELECT
                     p.post_id,
+                    p.user_id,
                     u.user_name,
                     p.title,
                     p.content,

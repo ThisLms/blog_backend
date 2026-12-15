@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,8 +17,7 @@
         <aside id="sidebar"></aside>
 
         <main class="profile-edit-page">
-            <section class="profile-edit-card"
-                aria-labelledby="profile-edit-title">
+            <section class="profile-edit-card" aria-labelledby="profile-edit-title">
 
                 <h2 id="profile-edit-title">会員情報の編集</h2>
 
@@ -38,14 +38,10 @@
                                 ログインID
                             </label>
 
-                            <input id="profile-edit-login-id"
-                                type="text"
-                                autocomplete="username"
-                                aria-describedby="profile-edit-login-id-hint"
-                                readonly>
+                            <input id="profile-edit-login-id" type="text" autocomplete="username"
+                                aria-describedby="profile-edit-login-id-hint" readonly>
 
-                            <p id="profile-edit-login-id-hint"
-                                class="profile-edit-hint">
+                            <p id="profile-edit-login-id-hint" class="profile-edit-hint">
                                 ログインIDは変更できません。
                             </p>
                         </div>
@@ -55,12 +51,8 @@
                                 表示名
                             </label>
 
-                            <input id="profile-edit-user-name"
-                                name="user_name"
-                                type="text"
-                                autocomplete="nickname"
-                                maxlength="25"
-                                required>
+                            <input id="profile-edit-user-name" name="user_name" type="text" autocomplete="nickname"
+                                maxlength="25" required>
                         </div>
 
                         <div class="profile-edit-field">
@@ -68,11 +60,7 @@
                                 メールアドレス
                             </label>
 
-                            <input id="profile-edit-email"
-                                name="email"
-                                type="email"
-                                autocomplete="email"
-                                maxlength="70"
+                            <input id="profile-edit-email" name="email" type="email" autocomplete="email" maxlength="70"
                                 required>
                         </div>
 
@@ -93,12 +81,8 @@
                                 生年月日（任意）
                             </label>
 
-                            <input id="profile-edit-birthday"
-                                name="birthday"
-                                type="date"
-                                min="1000-01-01"
-                                max="9999-12-31"
-                                autocomplete="bday">
+                            <input id="profile-edit-birthday" name="birthday" type="date" min="1000-01-01"
+                                max="9999-12-31" autocomplete="bday">
                         </div>
 
                         <div class="profile-edit-field">
@@ -106,15 +90,25 @@
                                 自己紹介（任意）
                             </label>
 
-                            <textarea id="profile-edit-introduction"
-                                name="introduction"
-                                rows="6"
-                                maxlength="2000"
+                            <textarea id="profile-edit-introduction" name="introduction" rows="6" maxlength="2000"
                                 aria-describedby="profile-edit-introduction-hint"></textarea>
 
-                            <p id="profile-edit-introduction-hint"
-                                class="profile-edit-hint">
+                            <p id="profile-edit-introduction-hint" class="profile-edit-hint">
                                 2,000文字以内で入力してください。
+                            </p>
+                        </div>
+
+                        <div class="profile-edit-public-setting">
+                            <label for="profile-edit-introduction-public">
+                                <input id="profile-edit-introduction-public" name="introduction_public" type="checkbox"
+                                    aria-describedby="profile-edit-public-hint">
+                                <span>自己紹介を公開プロフィールに表示する</span>
+                            </label>
+
+                            <p id="profile-edit-public-hint" class="profile-edit-hint">
+                                表示名と投稿は公開されます。
+                                自己紹介はチェックして保存した場合のみ公開されます。
+                                メールアドレス、ログインID、性別、生年月日は公開されません。
                             </p>
                         </div>
 
@@ -139,4 +133,5 @@
     <script defer src="../../js/pages/api/certification.js"></script>
     <script defer src="../../js/pages/user/edit.js"></script>
 </body>
+
 </html>
