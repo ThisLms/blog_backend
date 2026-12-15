@@ -442,6 +442,12 @@ async function initPostDetailPage() {
         document.title = `${post.title} | MoonLog`;
         article.hidden = false;
 
+        try {
+            initializePostImageViewer(content);
+        } catch (cause) {
+            console.error(cause);
+        }
+
         void initializePostBookmark(postId).catch(cause => {
             console.error(cause);
         });

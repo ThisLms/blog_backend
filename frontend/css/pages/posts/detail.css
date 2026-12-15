@@ -524,3 +524,162 @@
     line-height: 1.7;
     overflow-wrap: anywhere;
 }
+
+/* =========================
+   Image viewer
+========================= */
+
+.post-detail-page .post-detail-content .post-detail-image-open {
+    display: inline-block;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 0;
+    vertical-align: middle;
+    cursor: zoom-in;
+}
+
+.post-detail-page .post-detail-content .post-detail-image-open img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.post-detail-page .post-detail-content .post-detail-image-open:disabled {
+    cursor: default;
+}
+
+.post-detail-page .post-detail-content .post-detail-image-open:hover:not(:disabled),
+.post-detail-page .post-detail-content .post-detail-image-open:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+/* 확대 창이 열려 있는 동안 배경 스크롤 잠금 */
+html.moonlog-image-viewer-open,
+html.moonlog-image-viewer-open body {
+    overflow: hidden;
+}
+
+/* dialog는 main 밖에 있으므로 자체 ID로 범위를 제한 */
+#post-image-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(1100px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: clamp(16px, 3vw, 24px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+#post-image-dialog:not([open]),
+#post-image-dialog [hidden] {
+    display: none !important;
+}
+
+#post-image-dialog::backdrop {
+    background: rgb(0 0 0 / 80%);
+}
+
+#post-image-dialog .post-image-dialog-heading,
+#post-image-dialog .post-image-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+#post-image-dialog .post-image-dialog-heading {
+    justify-content: space-between;
+}
+
+#post-image-dialog-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+#post-image-dialog-help,
+#post-image-status,
+#post-image-caption {
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+#post-image-dialog button,
+#post-image-dialog .post-image-dialog-actions a {
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel2);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#post-image-dialog button:hover:not(:disabled),
+#post-image-dialog .post-image-dialog-actions a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#post-image-dialog button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#post-image-dialog button:focus-visible,
+#post-image-dialog a:focus-visible,
+#post-image-stage:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+#post-image-stage {
+    min-width: 0;
+    min-height: 80px;
+    max-height: 65vh;
+    max-height: 65dvh;
+    margin-top: 14px;
+    padding: 10px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    text-align: center;
+}
+
+#post-image-dialog .post-image-viewer-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 60vh;
+    max-height: 60dvh;
+    margin: 0 auto;
+}
+
+#post-image-dialog.is-original .post-image-viewer-image {
+    max-width: none;
+    max-height: none;
+    margin: 0;
+}

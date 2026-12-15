@@ -96,6 +96,37 @@
         </main>
     </div>
 
+    <dialog id="post-image-dialog" aria-labelledby="post-image-dialog-title" aria-describedby="post-image-dialog-help">
+        <div class="post-image-dialog-heading">
+            <h2 id="post-image-dialog-title">画像の拡大表示</h2>
+
+            <button id="post-image-close" type="button" autofocus>
+                閉じる
+            </button>
+        </div>
+
+        <p id="post-image-dialog-help">
+            Escキーや、このウィンドウの外側の暗い背景からも閉じられます。
+            原寸表示では画像の領域をスクロールできます。
+        </p>
+
+        <div class="post-image-dialog-actions">
+            <button id="post-image-size" type="button" disabled>
+                原寸で表示
+            </button>
+
+            <a id="post-image-original" target="_blank" rel="noopener noreferrer">
+                原本を別タブで開く
+            </a>
+        </div>
+
+        <p id="post-image-status" role="status" aria-live="polite" hidden></p>
+
+        <div id="post-image-stage" tabindex="0" role="region" aria-label="拡大画像"></div>
+
+        <p id="post-image-caption" hidden></p>
+    </dialog>
+
     <footer id="footer"></footer>
 
     <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
@@ -103,6 +134,7 @@
     <script defer src="../../js/components/components.js"></script>
     <script defer src="../../js/pages/api/certification.js"></script>
     <script defer src="../../js/pages/api/bookmarks.js"></script>
+    <script defer src="../../js/pages/posts/detail-images.js"></script>
     <script defer src="../../js/pages/posts/detail.js"></script>
 </body>
 
