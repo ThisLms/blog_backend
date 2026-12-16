@@ -30,13 +30,20 @@
             <p id="public-profile-error" role="alert" hidden></p>
 
             <div id="public-profile-content" hidden>
-                <section class="public-profile-card"
-                    aria-labelledby="public-profile-name">
+                <section class="public-profile-card" aria-labelledby="public-profile-name">
                     <p class="public-profile-label">投稿者</p>
                     <h2 id="public-profile-name"></h2>
 
                     <p id="public-profile-introduction" hidden></p>
                     <p id="public-profile-count"></p>
+                    <div class="public-profile-follow-actions">
+                        <button id="public-profile-follow" type="button" disabled hidden>
+                            フォロー状態を確認
+                        </button>
+                    </div>
+
+                    <p id="public-profile-follow-status" role="status" aria-live="polite" hidden>
+                    </p>
                 </section>
 
                 <section aria-labelledby="public-profile-posts-title">
@@ -48,9 +55,7 @@
 
                     <div id="public-profile-posts"></div>
 
-                    <nav id="public-profile-pagination"
-                        class="public-profile-pagination"
-                        aria-label="投稿一覧のページ切り替え"
+                    <nav id="public-profile-pagination" class="public-profile-pagination" aria-label="投稿一覧のページ切り替え"
                         hidden>
                         <a id="public-profile-prev" hidden>← 前へ</a>
                         <span id="public-profile-page-info"></span>
@@ -64,6 +69,8 @@
     <footer id="footer"></footer>
 
     <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/api/follows.js"></script>
     <script defer src="../../js/pages/user/profile.js"></script>
 </body>
 

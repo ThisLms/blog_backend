@@ -1,0 +1,89 @@
+.following-page {
+    min-width: 0;
+    color: var(--text);
+}
+
+.following-page [hidden] {
+    display: none !important;
+}
+
+.following-page > h1 {
+    margin: 18px 0 12px;
+    font-size: 28px;
+}
+
+.following-page .following-back {
+    font-size: 14px;
+}
+
+.following-page .following-description,
+.following-page #following-status {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.following-page .following-description {
+    margin-bottom: 24px;
+}
+
+.following-page #following-error {
+    color: #ff9b9b;
+    overflow-wrap: anywhere;
+}
+
+.following-page #following-items {
+    display: grid;
+    gap: 14px;
+}
+
+.following-page .following-card {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(18px, 3vw, 25px);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    overflow-wrap: anywhere;
+}
+
+.following-page .following-card h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.following-page .following-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.following-page .following-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.following-page .following-pagination a {
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+}
+
+.following-page #following-page-info {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.following-page a:hover {
+    color: var(--accent);
+}
+
+.following-page a:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}

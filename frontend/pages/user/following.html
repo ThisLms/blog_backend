@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フォロー中の投稿者 | MoonLog</title>
+
+    <link rel="stylesheet" href="../../css/index.css">
+    <link rel="stylesheet" href="../../css/pages/user/following.css">
+</head>
+
+<body>
+    <header id="header"></header>
+
+    <div class="layout">
+        <aside id="sidebar"></aside>
+
+        <main class="following-page">
+            <a class="following-back" href="./mypage.html">
+                ← マイページへ
+            </a>
+
+            <h1>フォロー中の投稿者</h1>
+
+            <p class="following-description">
+                投稿者の名前から公開プロフィールと投稿を確認できます。
+                現在、メール通知は送信されません。
+            </p>
+
+            <p id="following-status" role="status" aria-live="polite">
+                フォロー一覧を読み込んでいます。
+            </p>
+
+            <p id="following-error" role="alert" hidden></p>
+
+            <div id="following-items"></div>
+
+            <nav
+                id="following-pagination"
+                class="following-pagination"
+                aria-label="フォロー一覧のページ切り替え"
+                hidden>
+                <a id="following-prev" hidden>← 前へ</a>
+                <span id="following-page-info"></span>
+                <a id="following-next" hidden>次へ →</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer id="footer"></footer>
+
+    <script defer src="../../js/components/components.js"></script>
+    <script defer src="../../js/pages/api/certification.js"></script>
+    <script defer src="../../js/pages/api/follows.js"></script>
+    <script defer src="../../js/pages/user/following.js"></script>
+</body>
+
+</html>

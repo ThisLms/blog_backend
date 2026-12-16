@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>マイページ | MoonLog</title>
+
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/user/mypage.css">
 </head>
+
 <body>
     <header id="header"></header>
 
@@ -23,7 +26,9 @@
             <p id="mypage-error" role="alert" hidden></p>
 
             <div id="mypage-content" hidden>
-                <section class="mypage-card" aria-labelledby="mypage-profile-title">
+                <section
+                    class="mypage-card"
+                    aria-labelledby="mypage-profile-title">
                     <h3 id="mypage-profile-title">会員情報</h3>
 
                     <dl class="mypage-profile">
@@ -71,17 +76,27 @@
                     </dl>
                 </section>
 
-                <nav class="mypage-menu" aria-label="会員メニュー">
+                <nav
+                    class="mypage-menu"
+                    aria-label="会員メニュー">
+                    <h3>会員メニュー</h3>
+
                     <a href="./edit.html">会員情報の編集</a>
                     <a href="./password.html">パスワードの変更</a>
                     <a href="./posts.html">自分の投稿</a>
                     <a href="./bookmarks.html">ブックマーク</a>
+                    <a href="./following.html">フォロー中の投稿者</a>
 
-                    <a id="mypage-admin" href="../admin/index.html" hidden>
+                    <a
+                        id="mypage-admin"
+                        href="../admin/index.html"
+                        hidden>
                         管理者ページ
                     </a>
 
-                    <a class="mypage-withdraw" href="./withdraw.html">
+                    <a
+                        class="mypage-withdraw"
+                        href="./withdraw.html">
                         退会手続き
                     </a>
                 </nav>
@@ -95,4 +110,5 @@
     <script defer src="../../js/pages/api/certification.js"></script>
     <script defer src="../../js/pages/user/mypage.js"></script>
 </body>
+
 </html>

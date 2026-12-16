@@ -145,3 +145,46 @@
     outline: 2px solid var(--aqua);
     outline-offset: 3px;
 }
+
+.public-profile-page .public-profile-follow-actions {
+    margin-top: 18px;
+}
+
+.public-profile-page #public-profile-follow {
+    padding: 10px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.public-profile-page #public-profile-follow.is-following {
+    border-color: var(--line);
+    background: var(--panel2);
+    color: var(--text);
+}
+
+.public-profile-page #public-profile-follow:hover:not(:disabled) {
+    border-color: var(--aqua);
+}
+
+.public-profile-page #public-profile-follow:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.public-profile-page #public-profile-follow:focus-visible {
+    outline: 2px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+.public-profile-page #public-profile-follow-status {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}

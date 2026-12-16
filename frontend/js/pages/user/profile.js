@@ -114,7 +114,7 @@ async function initPublicProfilePage() {
             || data.posts.length > pageSize
             || !data.posts.every(isPost)
             || new Set(data.posts.map(post => post.post_id)).size
-                !== data.posts.length
+            !== data.posts.length
         ) {
             throw new Error(
                 "公開プロフィールのデータ形式が正しくありません。",
@@ -236,8 +236,19 @@ async function initPublicProfilePage() {
         pagination.hidden = data.total === 0;
         content.hidden = false;
 
-        document.title =
-            `${data.profile.user_name}のプロフィール | MoonLog`;
+        document.title = `${data.profile.user_name}のプロフィール | MoonLog`;
+            
+        void initializeProfileFollow(userId).catch(cause => {
+            console.error(cause);
+
+            const feedback = document.getElementById(
+                "public-profile-follow-status",
+            );
+
+            feedback.textContent =
+                "フォロー機能を読み込めませんでした。";
+            feedback.hidden = false;
+        });
     } catch (cause) {
         console.error(cause);
 
