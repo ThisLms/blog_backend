@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二段階認証の設定 | MoonLog</title>
     <link rel="stylesheet" href="../../css/index.css">
-    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-1">
+    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-buttons-1">
 </head>
+
 <body>
     <header id="header"></header>
     <div class="layout">
@@ -15,13 +17,13 @@
             <section class="security-card" aria-labelledby="security-title">
                 <h1 id="security-title">二段階認証の設定</h1>
                 <p class="security-help">管理者・一般会員を問わず、二段階認証は任意で設定できます。
-                登録したアプリのコードを確認するまで有効にはなりません。</p>
+                    登録したアプリのコードを確認するまで有効にはなりません。</p>
                 <p id="security-status" role="status" aria-live="polite">認証設定を確認しています。</p>
                 <p id="security-error" role="alert" hidden></p>
                 <form id="security-form" hidden>
                     <p class="security-help">設定の有効化・無効化・再登録・復旧コード再発行が完了すると、
-                    すべての端末で再ログインが必要です。同じ認証コードは再使用できません。
-                    ログイン直後に操作する場合は、アプリの次のコードをお待ちください。</p>
+                        すべての端末で再ログインが必要です。同じ認証コードは再使用できません。
+                        ログイン直後に操作する場合は、アプリの次のコードをお待ちください。</p>
                     <fieldset id="security-fields">
                         <legend>本人確認と設定</legend>
                         <label for="security-action">操作</label>
@@ -30,12 +32,13 @@
                         <input id="security-password" type="password" autocomplete="current-password" required>
                         <div id="security-code-field" hidden>
                             <label for="security-code">現在の認証コード、または未使用の復旧コード</label>
-                            <input id="security-code" type="text" autocomplete="one-time-code" maxlength="35" spellcheck="false">
+                            <input id="security-code" type="text" autocomplete="one-time-code" maxlength="35"
+                                spellcheck="false">
                         </div>
                         <div id="security-recovery-info" class="security-help" hidden>
                             <p>復旧コードで本人確認済みです。復旧ログインから5分以内は、
-                            パスワードと今回の復旧許可で認証アプリの再登録を開始できます。
-                            この許可では二段階認証の無効化や復旧コード再発行はできません。</p>
+                                パスワードと今回の復旧許可で認証アプリの再登録を開始できます。
+                                この許可では二段階認証の無効化や復旧コード再発行はできません。</p>
                             <button id="security-normal-factor" type="button">通常の認証コードで操作する</button>
                         </div>
                         <label id="security-disable-warning" class="security-disable-warning" hidden>
@@ -56,4 +59,5 @@
     <script defer src="../../js/pages/api/mfa.js?v=optional-mfa-1"></script>
     <script defer src="../../js/pages/user/security.js?v=optional-mfa-1"></script>
 </body>
+
 </html>

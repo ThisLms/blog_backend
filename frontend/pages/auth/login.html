@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - MoonLog</title>
     <link rel="stylesheet" href="../../css/index.css">
     <link rel="stylesheet" href="../../css/pages/auth/login.css">
-    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-1">
+    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-buttons-1">
 </head>
+
 <body>
     <!-- 공통 헤더 -->
     <header id="header"></header>
@@ -16,7 +18,7 @@
 
         <!-- 공통 사이드 메뉴 -->
         <aside id="sidebar"></aside>
-        
+
         <!-- 페이지별 내용 -->
         <main class="login-page">
             <section class="login-card" aria-labelledby="login-title">
@@ -25,11 +27,13 @@
                 <form id="login-form" method="post">
                     <div class="login-field">
                         <label for="login-id">ID</label>
-                        <input id="login-id" name="user_id" type="text" autocomplete="username" required placeholder="IDを入力してください">
+                        <input id="login-id" name="user_id" type="text" autocomplete="username" required
+                            placeholder="IDを入力してください">
                     </div>
                     <div class="login-field">
                         <label for="login-password">PW</label>
-                        <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="パスワードを入力してください">
+                        <input id="login-password" name="password" type="password" autocomplete="current-password"
+                            required placeholder="パスワードを入力してください">
                     </div>
                     <p id="login-error" role="alert" aria-live="polite" hidden></p>
                     <button type="submit" disabled>ログイン</button>
@@ -47,4 +51,5 @@
     <script src="../../js/pages/api/mfa.js?v=optional-mfa-1" defer></script>
     <script src="../../js/pages/auth/login.js?v=optional-mfa-1" defer></script>
 </body>
+
 </html>
