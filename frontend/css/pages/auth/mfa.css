@@ -84,7 +84,7 @@
 
 .security-page .security-card {
     width: 100%;
-    max-width: 680px;
+    max-width: 900px;
     margin: 0 auto;
     padding: clamp(18px, 4vw, 30px);
     border: 1px solid var(--line);
@@ -155,7 +155,7 @@
 /* MFA actions: same palette, shape and states as the profile edit page. */
 .mfa-panel button,
 .security-page #security-fields button,
-.mfa-panel > p > a,
+.mfa-panel .mfa-navigation > a,
 .security-page .security-card > p > a {
     box-sizing: border-box;
     display: inline-flex;
@@ -191,7 +191,7 @@
 /* Saving codes / switching methods / navigation are secondary actions. */
 .mfa-panel #mfa-download,
 .security-page #security-fields #security-normal-factor,
-.mfa-panel > p > a,
+.mfa-panel .mfa-navigation > a,
 .security-page .security-card > p > a {
     border-color: var(--line);
     background-color: var(--panel2);
@@ -209,7 +209,7 @@
 
     .mfa-panel #mfa-download:hover:not(:disabled),
     .security-page #security-fields #security-normal-factor:hover:not(:disabled),
-    .mfa-panel > p > a:hover,
+    .mfa-panel .mfa-navigation > a:hover,
     .security-page .security-card > p > a:hover {
         border-color: var(--accent);
         background-color: var(--panel2);
@@ -249,7 +249,7 @@
 @media (max-width: 520px) {
     .mfa-panel button,
     .security-page #security-fields button,
-    .mfa-panel > p > a,
+    .mfa-panel .mfa-navigation > a,
     .security-page .security-card > p > a {
         width: 100%;
     }
@@ -258,8 +258,130 @@
 @media (prefers-reduced-motion: reduce) {
     .mfa-panel button,
     .security-page #security-fields button,
-    .mfa-panel > p > a,
+    .mfa-panel .mfa-navigation > a,
     .security-page .security-card > p > a {
         transition: none;
+    }
+}
+/* Layout is based on the card width, including when the sidebar is present. */
+.security-page .security-card {
+    container-type: inline-size;
+}
+
+.mfa-panel .mfa-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.mfa-panel #mfa-enrollment,
+.mfa-panel #mfa-form,
+.mfa-panel .mfa-recovery-guide {
+    min-width: 0;
+}
+
+.mfa-panel #mfa-enrollment details {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel2);
+}
+
+.mfa-panel #mfa-recovery {
+    margin-top: 20px;
+    padding: clamp(14px, 3vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+}
+
+.mfa-panel #mfa-recovery-title {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.mfa-panel .mfa-recovery-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.mfa-panel #mfa-recovery-codes {
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 2;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.mfa-panel .mfa-recovery-guide > p {
+    margin: 0 0 14px;
+}
+
+.mfa-panel .mfa-recovery-badge {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.mfa-panel .mfa-recovery-guide button {
+    width: 100%;
+}
+
+.mfa-panel .mfa-confirm {
+    align-items: flex-start;
+}
+
+.mfa-panel #mfa-saved {
+    margin-top: 4px;
+}
+
+.mfa-panel .mfa-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+@container (min-width: 640px) {
+    .security-page .mfa-workspace:has(> #mfa-enrollment:not([hidden])) {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .security-page .mfa-recovery-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+}
+
+.security-page .security-field {
+    min-width: 0;
+}
+
+@container (min-width: 640px) {
+    .security-page #security-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 20px;
+    }
+
+    .security-page #security-fields .security-field > label {
+        margin-top: 0;
+    }
+
+    .security-page #security-fields > #security-code-field,
+    .security-page #security-fields > #security-recovery-info,
+    .security-page #security-fields > #security-disable-warning,
+    .security-page #security-fields > button[type="submit"] {
+        grid-column: 1 / -1;
+    }
+
+    .security-page #security-fields > button[type="submit"] {
+        justify-self: end;
+        margin-top: 0;
     }
 }

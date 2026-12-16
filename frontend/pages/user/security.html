@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二段階認証の設定 | MoonLog</title>
     <link rel="stylesheet" href="../../css/index.css">
-    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-buttons-1">
+    <link rel="stylesheet" href="../../css/pages/auth/mfa.css?v=optional-mfa-layout-1">
 </head>
 
 <body>
@@ -26,10 +26,14 @@
                         ログイン直後に操作する場合は、アプリの次のコードをお待ちください。</p>
                     <fieldset id="security-fields">
                         <legend>本人確認と設定</legend>
-                        <label for="security-action">操作</label>
-                        <select id="security-action"></select>
-                        <label for="security-password">現在のパスワード</label>
-                        <input id="security-password" type="password" autocomplete="current-password" required>
+                        <div class="security-field">
+                            <label for="security-action">操作</label>
+                            <select id="security-action"></select>
+                        </div>
+                        <div class="security-field">
+                            <label for="security-password">現在のパスワード</label>
+                            <input id="security-password" type="password" autocomplete="current-password" required>
+                        </div>
                         <div id="security-code-field" hidden>
                             <label for="security-code">現在の認証コード、または未使用の復旧コード</label>
                             <input id="security-code" type="text" autocomplete="one-time-code" maxlength="35"
@@ -56,7 +60,7 @@
     <footer id="footer"></footer>
     <script defer src="../../js/components/components.js?v=optional-mfa-1"></script>
     <script defer src="../../js/pages/api/certification.js?v=optional-mfa-1"></script>
-    <script defer src="../../js/pages/api/mfa.js?v=optional-mfa-1"></script>
+    <script defer src="../../js/pages/api/mfa.js?v=optional-mfa-layout-1"></script>
     <script defer src="../../js/pages/user/security.js?v=optional-mfa-1"></script>
 </body>
 

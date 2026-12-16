@@ -69,6 +69,7 @@ function createMoonlogMfaPanel(host) {
     host.innerHTML = `
         <h3 id="mfa-title">二段階認証</h3>
         <p id="mfa-help"></p>
+        <div class="mfa-workspace">
         <div id="mfa-enrollment" hidden>
             <img id="mfa-qr" alt="認証アプリ登録用QRコード" width="240" height="240">
             <details><summary>手動入力用のキーを表示</summary><code id="mfa-secret"></code></details>
@@ -79,19 +80,27 @@ function createMoonlogMfaPanel(host) {
                 maxlength="35" required spellcheck="false" autocapitalize="off">
             <button id="mfa-submit" type="submit">確認する</button>
         </form>
-        <p id="mfa-error" role="alert" hidden></p>
-        <div id="mfa-recovery" hidden>
-            <p>設定変更が完了し、すべてのログインを解除しました。
-            復旧コードは今回のみ表示します。各コードは1回だけ使用できます。
-            他人と共有せず、安全な場所に保存してください。</p>
-            <pre id="mfa-recovery-codes"></pre>
-            <button id="mfa-download" type="button">テキストで保存</button>
-            <label class="mfa-confirm"><input id="mfa-saved" type="checkbox">保存しました</label>
-            <button id="mfa-continue" type="button" disabled>ログインへ</button>
         </div>
+        <p id="mfa-error" role="alert" hidden></p>
+        <section id="mfa-recovery" aria-labelledby="mfa-recovery-title" hidden>
+            <h4 id="mfa-recovery-title">復旧コードの保管</h4>
+            <div class="mfa-recovery-layout">
+                <pre id="mfa-recovery-codes" aria-label="使い捨ての復旧コード10個"></pre>
+                <div class="mfa-recovery-guide">
+                    <p class="mfa-recovery-badge">今回のみ表示・各コード1回限り</p>
+                    <p>認証アプリを使えないときのログインに使用します。
+                    他人と共有せず、安全な場所に保管してください。</p>
+                    <button id="mfa-download" type="button">テキストで保存</button>
+                    <label class="mfa-confirm"><input id="mfa-saved" type="checkbox">安全な場所に保存しました</label>
+                    <button id="mfa-continue" type="button" disabled>ログインへ</button>
+                </div>
+            </div>
+        </section>
         <p id="mfa-done" role="status" hidden></p>
-        <p><a href="/pages/auth/login.html">ログインへ</a></p>
-        <p id="mfa-cancel"><a href="/pages/user/security.html">登録を中断して設定画面に戻る</a></p>`;
+        <div id="mfa-navigation" class="mfa-navigation">
+            <a href="/pages/auth/login.html">ログインからやり直す</a>
+            <a id="mfa-cancel" href="/pages/user/security.html">設定画面に戻る</a>
+        </div>`;
     const get = id => host.querySelector(`#${id}`);
     const form = get("mfa-form");
     const code = get("mfa-code");
@@ -128,6 +137,8 @@ function createMoonlogMfaPanel(host) {
         form.hidden = true;
         error.hidden = true;
         get("mfa-recovery").hidden = true;
+        get("mfa-done").hidden = true;
+        get("mfa-navigation").hidden = false;
         if (expectsCodes) {
             const values = data.recovery_codes;
             if (!Array.isArray(values) || values.length !== 10 || !values.every(
@@ -137,6 +148,7 @@ function createMoonlogMfaPanel(host) {
             }
             get("mfa-recovery-codes").textContent = values.join("\n");
             get("mfa-recovery").hidden = false;
+            get("mfa-navigation").hidden = true;
             get("mfa-saved").checked = false;
             get("mfa-continue").disabled = true;
             unsaved = true;
@@ -173,6 +185,7 @@ function createMoonlogMfaPanel(host) {
             get("mfa-secret").textContent = data.secret;
         }
         get("mfa-cancel").hidden = !setup;
+        get("mfa-navigation").hidden = false;
         get("mfa-recovery").hidden = true;
         get("mfa-done").hidden = true;
         error.hidden = true;
