@@ -7,7 +7,7 @@
     <title>マイページ | MoonLog</title>
 
     <link rel="stylesheet" href="../../css/index.css">
-    <link rel="stylesheet" href="../../css/pages/user/mypage.css">
+    <link rel="stylesheet" href="../../css/pages/user/mypage.css?v=optional-mfa-1">
 </head>
 
 <body>
@@ -81,6 +81,11 @@
                     aria-label="会員メニュー">
                     <h3>会員メニュー</h3>
 
+                    <div class="mypage-security-summary">
+                        <p id="mypage-mfa-status" role="status" aria-live="polite">二段階認証の状態を確認しています。</p>
+                        <a href="./security.html">二段階認証の設定</a>
+                    </div>
+
                     <a href="./edit.html">会員情報の編集</a>
                     <a href="./password.html">パスワードの変更</a>
                     <a href="./posts.html">自分の投稿</a>
@@ -106,9 +111,10 @@
 
     <footer id="footer"></footer>
 
-    <script defer src="../../js/components/components.js"></script>
-    <script defer src="../../js/pages/api/certification.js"></script>
-    <script defer src="../../js/pages/user/mypage.js"></script>
+    <script defer src="../../js/components/components.js?v=optional-mfa-1"></script>
+    <script defer src="../../js/pages/api/certification.js?v=optional-mfa-1"></script>
+    <script defer src="../../js/pages/api/mfa.js?v=optional-mfa-1"></script>
+    <script defer src="../../js/pages/user/mypage.js?v=optional-mfa-1"></script>
 </body>
 
 </html>

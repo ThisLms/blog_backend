@@ -48,9 +48,11 @@ def repository_insert_refresh_token(token,conn = None):
                 user_id,
                 token_hash,
                 family_id,
-                expires_at
+                expires_at,
+                auth_version,
+                mfa_verified
             )
-            VALUES (%s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s)
         """
 
         cursor.execute(sql, (
@@ -58,6 +60,8 @@ def repository_insert_refresh_token(token,conn = None):
             token["token_hash"],
             token["family_id"],
             token["expires_at"],
+            token["auth_version"],
+            token["mfa_verified"],
         ))
 
         if owns_connection:
@@ -145,7 +149,9 @@ def get_refresh_token_info(conn,token_hash):
                 family_id,
                 expires_at,
                 used_at,
-                revoked_at
+                revoked_at,
+                auth_version,
+                mfa_verified
             FROM refresh_tokens
             WHERE token_hash = %s
             FOR UPDATE

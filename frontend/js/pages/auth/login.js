@@ -1,70 +1,65 @@
-const loginForm = document.querySelector("#login-form");
-const loginError = document.querySelector("#login-error");
-const logoutBtn = document.querySelector("#logout-button")
+"use strict";
 
-loginForm.addEventListener("submit",async function (event) {
+const loginForm = document.getElementById("login-form");
+const loginError = document.getElementById("login-error");
+const loginButton = loginForm.querySelector("button[type='submit']");
+const mfaPanel = createMoonlogMfaPanel(document.getElementById("login-mfa"));
+let loginBusy = false;
+let loginActive = true;
+loginButton.disabled = false;
+
+loginForm.addEventListener("submit", async event => {
     event.preventDefault();
-
-    const userId = document.querySelector("#login-id").value.trim();
-    const password = document.querySelector("#login-password").value;
-
+    if (loginBusy || !loginActive) return;
     loginError.hidden = true;
-    loginError.textContent = "";
-
-    // 아이디나 비밀번호가 입력이 안 된 경우
-    if (!userId || !password) {
-        loginError.textContent = "ID又はパスワードを入力してください。";
+    const loginId = document.getElementById("login-id").value.trim();
+    const passwordInput = document.getElementById("login-password");
+    const password = passwordInput.value;
+    if (!loginId || !password) {
+        loginError.textContent = "IDとパスワードを入力してください。";
         loginError.hidden = false;
         return;
     }
-
-    // 입력 받은 비밀번호의 길이가 설정된 값과 다른 경우
-    if(password.length < 6 || password.length > 15) {
-        loginError.textContent = "パスワードは６桁以上１５桁以下で入力してください。"
+    if ([...loginId].length > 20 || [...password].length > 15) {
+        loginError.textContent = "IDは20文字以内、パスワードは15文字以内で入力してください。";
         loginError.hidden = false;
-        return
+        return;
     }
-    
-    // 입력값 검증 통과
-
+    loginBusy = true;
+    loginButton.disabled = true;
     try {
-        // API에 요청
+        clearMoonlogSession();
         const response = await fetch("https://api.moonlog.dev/auth/login", {
-            method: "POST",
-            credentials: "include", // 리프레시 토큰 저장을 위해서 필요
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                login_id: userId,
-                password: password,
-            }),
+            method: "POST", credentials: "include", cache: "no-store",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({login_id: loginId, password}),
         });
-
-        const data = await response.json();
-
-        // 로그인 성공
-        if (response.ok) {
-            sessionStorage.setItem("access_token", data.access_token); // 토큰 저장
-            sessionStorage.setItem("user_info", JSON.stringify(data.user_info)); // 유저 이름 및 권한 정보 저장
-            window.dispatchEvent(
-                new Event("moonlog:user-info-changed")
-            );    
-            location.href = "../../index.html"; // 인덱스 화면으로 이동
-            return;
-        }
-
-        if (response.status === 401) {
-            loginError.textContent = data.detail;
+        const data = await readMfaResponse(response);
+        if (!loginActive) return;
+        if (data.mfa_required === true) {
+            mfaPanel.begin(data);
+            loginForm.hidden = true;
         } else {
-            loginError.textContent = "ログイン処理中エラーが発生しました。";
+            saveMoonlogSession(data);
+            location.assign("/index.html");
         }
-
-        loginError.hidden = false;
-
-    } catch(error) {
-        console.error(error);
-        loginError.textContent = "サーバーに接続できませんでした。";
-        loginError.hidden = false;
+    } catch (cause) {
+        if (loginActive) {
+            loginError.textContent = cause instanceof TypeError
+                ? "通信に失敗しました。時間をおいて再試行してください。"
+                : cause.message;
+            loginError.hidden = false;
+        }
+    } finally {
+        passwordInput.value = "";
+        loginBusy = false;
+        loginButton.disabled = false;
     }
+});
+window.addEventListener("pagehide", () => {
+    loginActive = false;
+    document.getElementById("login-password").value = "";
+});
+window.addEventListener("pageshow", event => {
+    if (event.persisted) location.reload();
 });

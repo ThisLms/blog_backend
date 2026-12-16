@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.mfa import validate_auth_config
+from app.services.auth_service import service_validate_auth_schema
 from app.routers.auth_router import router as auth_router
 from app.routers.user_router import router as user_rouetr
 from app.routers.post_router import router as post_router
@@ -9,6 +11,7 @@ from app.routers.inquiry_router import router as inquiry_router
 from app.routers.bookmark_router import router as bookmark_router
 from app.routers.image_router import router as image_router
 from app.routers.follow_router import router as follow_router
+from app.routers.mfa_router import router as mfa_router
 
 app = FastAPI(
     title="blog for developer API",
@@ -85,3 +88,8 @@ def test_fast_api():
     return {
         "message" : "Success"
     }
+
+app.include_router(mfa_router, prefix="/auth/mfa", tags=["mfa"])
+
+validate_auth_config()
+service_validate_auth_schema()

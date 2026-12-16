@@ -1,5 +1,5 @@
-from fastapi import APIRouter,HTTPException,Header,Response,Query,Path
-
+from app.routers.auth_router import clear_refresh_cookie_for_user
+from fastapi import APIRouter,HTTPException,Header,Response,Query,Path,Cookie
 
 from app.schemas.signup import SignupRequest
 from app.schemas.user_edit import UserEditRequest
@@ -19,7 +19,7 @@ from app.services.user_service import (
 
 router = APIRouter()
 
-def get_withdrawal_authenticated_user_id(authorization):
+def get_withdrawal_authentication(authorization):
     result = service_verify(authorization)
 
     if not result["flag"]:
@@ -32,8 +32,7 @@ def get_withdrawal_authenticated_user_id(authorization):
             },
         )
 
-    return result["user_id"]
-
+    return result
 
 def check_withdrawal_result(result):
     if result["flag"]:
@@ -41,7 +40,7 @@ def check_withdrawal_result(result):
 
     error_code = result["error_code"]
 
-    if error_code == "USER_NOT_FOUND":
+    if error_code in {"USER_NOT_FOUND", "SESSION_INVALID"}:
         raise HTTPException(
             status_code=401,
             detail="invalid",
@@ -227,6 +226,7 @@ def router_update_profile(
 def router_change_password(
     data: UserPasswordRequest,
     authorization: str | None = Header(default=None),
+    refresh_token: str | None = Cookie(default=None, max_length=128),
 ):
     auth_result = service_verify(authorization)
 
@@ -243,12 +243,13 @@ def router_change_password(
     result = service_change_password(
         data,
         auth_result["user_id"],
+        auth_context=auth_result,
     )
 
     if not result["flag"]:
         error_code = result["error_code"]
 
-        if error_code == "USER_NOT_FOUND":
+        if error_code in {"USER_NOT_FOUND", "SESSION_INVALID"}:
             raise HTTPException(
                 status_code=401,
                 detail="invalid",
@@ -280,17 +281,17 @@ def router_change_password(
             headers={"Cache-Control": "no-store"},
         )
 
-    return Response(
-        status_code=204,
-        headers={"Cache-Control": "no-store"},
-    )
+    response = Response(status_code=204, headers={"Cache-Control": "no-store"})
+    clear_refresh_cookie_for_user(response, refresh_token, auth_result["user_id"])
+    return response
 
 @router.get("/me/withdrawal")
 def router_get_withdrawal(
     response: Response,
     authorization: str | None = Header(default=None),
 ):
-    user_id = get_withdrawal_authenticated_user_id(authorization)
+    auth = get_withdrawal_authentication(authorization)
+    user_id = auth["user_id"]
 
     result = service_get_withdrawal(user_id)
     check_withdrawal_result(result)
@@ -298,27 +299,22 @@ def router_get_withdrawal(
     response.headers["Cache-Control"] = "no-store"
     return result["result"]
 
-
 @router.delete("/me", status_code=204)
 def router_withdraw(
     data: UserWithdrawRequest,
     authorization: str | None = Header(default=None),
+    refresh_token: str | None = Cookie(default=None, max_length=128),
 ):
-    user_id = get_withdrawal_authenticated_user_id(authorization)
+    auth = get_withdrawal_authentication(authorization)
+    user_id = auth["user_id"]
 
-    result = service_withdraw(data, user_id)
+    result = service_withdraw(data, user_id, auth_context=auth)
     check_withdrawal_result(result)
 
     response = Response(status_code=204)
     response.headers["Cache-Control"] = "no-store"
 
-    response.delete_cookie(
-        key="refresh_token",
-        path="/",
-        httponly=True,
-        secure=True,
-        samesite="lax",
-    )
+    clear_refresh_cookie_for_user(response, refresh_token, user_id)
 
     return response
 

@@ -1,3 +1,4 @@
+from app.repositories.mfa_repository import invalidate_authentication, get_auth_context
 from datetime import date
 from pymysql.err import IntegrityError
 
@@ -153,7 +154,6 @@ def get_withdrawal_restriction(user, posts):
 
     return None
 
-
 def service_get_withdrawal(user_id):
     with transaction() as conn:
         user = get_withdrawal_user(conn, user_id)
@@ -178,8 +178,7 @@ def service_get_withdrawal(user_id):
             },
         }
 
-
-def service_withdraw(data, user_id):
+def service_withdraw(data, user_id, auth_context):
     if not data.confirmed:
         return {
             "error_code": "CONFIRM_REQUIRED",
@@ -194,6 +193,12 @@ def service_withdraw(data, user_id):
                 "error_code": "USER_NOT_FOUND",
                 "flag": False,
             }
+
+        current = get_auth_context(conn, user_id, auth_context["sid"])
+        if (current is None or not current["session_active"]
+                or current["auth_version"] != auth_context["auth_version"]
+                or bool(current["mfa_enabled"]) != auth_context["mfa_verified"]):
+            return {"flag": False, "error_code": "SESSION_INVALID"}
 
         if not verify_password(
             user["hashed_password"],
@@ -230,7 +235,7 @@ def service_withdraw(data, user_id):
         "flag": True,
     }
 
-def service_change_password(data, user_id):
+def service_change_password(data, user_id, auth_context):
     with transaction() as conn:
         user = get_password_change_user(conn, user_id)
 
@@ -239,6 +244,12 @@ def service_change_password(data, user_id):
                 "flag": False,
                 "error_code": "USER_NOT_FOUND",
             }
+
+        current = get_auth_context(conn, user_id, auth_context["sid"])
+        if (current is None or not current["session_active"]
+                or current["auth_version"] != auth_context["auth_version"]
+                or bool(current["mfa_enabled"]) != auth_context["mfa_verified"]):
+            return {"flag": False, "error_code": "SESSION_INVALID"}
 
         if not verify_password(
             user["hashed_password"],
@@ -262,6 +273,7 @@ def service_change_password(data, user_id):
             user_id,
             hashed_password,
         )
+        invalidate_authentication(conn, user_id)
 
     # コミット成功後に成功を返す。
     return {

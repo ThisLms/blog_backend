@@ -113,6 +113,11 @@ async function initMyPage() {
         );
 
         content.hidden = false;
+
+        void loadMyMfaSummary().catch(() => {
+            document.getElementById("mypage-mfa-status").textContent =
+                "状態を取得できませんでした。設定画面から確認してください。";
+        });
     } catch (cause) {
         console.error(cause);
 
@@ -127,3 +132,21 @@ async function initMyPage() {
 }
 
 initMyPage();
+
+async function loadMyMfaSummary() {
+    const response = await requestMfaAuthenticated("/auth/mfa");
+    if (response === null) return;
+    const data = await readMfaResponse(response);
+    if (typeof data.enabled !== "boolean") throw new Error("Invalid MFA status");
+    document.getElementById("mypage-mfa-status").textContent = data.enabled
+        ? "二段階認証: 有効"
+        : "二段階認証: 未設定。アカウント保護のため設定できます。";
+}
+
+window.addEventListener("pageshow", event => {
+    if (event.persisted) location.reload();
+});
+
+window.addEventListener("pagehide", () => {
+    document.getElementById("mypage-content").hidden = true;
+});

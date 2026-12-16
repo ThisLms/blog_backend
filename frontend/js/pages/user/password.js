@@ -37,6 +37,7 @@ async function initPasswordChangePage() {
                 "https://api.moonlog.dev/users/me/password",
                 {
                     method: "PATCH",
+                    credentials: "include",
                     headers: {
                         Authorization: `Bearer ${token}`,
                         "Content-Type": "application/json",
@@ -151,9 +152,12 @@ async function initPasswordChangePage() {
             ready = false;
             form.hidden = true;
 
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("user_info");
+            sessionStorage.removeItem("mfa_recovery_ticket");
+            window.dispatchEvent(new Event("moonlog:user-info-changed"));
             status.textContent =
-                "パスワードを変更しました。"
-                + "現在のログイン状態は維持されています。";
+                "パスワードを変更し、すべてのログインを解除しました。新しいパスワードで再ログインしてください。";
             status.hidden = false;
         } catch (cause) {
             console.error(cause);

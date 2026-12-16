@@ -25,6 +25,7 @@ async function initWithdrawPage() {
     function clearSession() {
         sessionStorage.removeItem("access_token");
         sessionStorage.removeItem("user_info");
+        sessionStorage.removeItem("mfa_recovery_ticket");
     }
 
     async function requestWithdrawal(method, payload) {

@@ -235,6 +235,9 @@ function initializeMoonlogHeader(header) {
                 {
                     method: "POST",
                     credentials: "include",
+                    headers: {
+                        Authorization: `Bearer ${sessionStorage.getItem("access_token") || ""}`,
+                    },
                     signal: controller.signal,
                     cache: "no-store",
                 }
@@ -248,6 +251,7 @@ function initializeMoonlogHeader(header) {
 
             sessionStorage.removeItem("access_token");
             sessionStorage.removeItem("user_info");
+            sessionStorage.removeItem("mfa_recovery_ticket");
 
             renderAccount();
 

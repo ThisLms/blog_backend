@@ -1,66 +1,71 @@
-async function requireAuth() {
-    // sessionからトークンを取り出す
-    const stored_token = sessionStorage.getItem("access_token");
+"use strict";
 
-    // トーキンがない場合 -> ログインページに遷移する
-    if(!stored_token) {
+let moonlogAuthCheck = null;
+
+function requireAuth() {
+    // 同じページの複数リクエストが同時にrefreshしないようにする。
+    if (moonlogAuthCheck) return moonlogAuthCheck;
+    moonlogAuthCheck = checkMoonlogAuthentication().finally(() => {
+        moonlogAuthCheck = null;
+    });
+    return moonlogAuthCheck;
+}
+
+async function checkMoonlogAuthentication() {
+    function loginAgain() {
+        sessionStorage.removeItem("access_token");
+        sessionStorage.removeItem("user_info");
+        sessionStorage.removeItem("mfa_recovery_ticket");
+        window.dispatchEvent(new Event("moonlog:user-info-changed"));
         location.href = "/pages/auth/login.html";
         return false;
     }
-
-    // トークンがある場合
-    // apiを呼び出して、トークンを検証する
+    const token = sessionStorage.getItem("access_token");
+    if (!token) return loginAgain();
     const response = await fetch("https://api.moonlog.dev/auth/me", {
-        headers : {
-            Authorization: `Bearer ${stored_token}`
-        }
-    })
+        headers: {Authorization: `Bearer ${token}`}, cache: "no-store",
+    });
+    if (response.ok) return true;
+    if (response.status !== 401) {
+        throw new Error(`認証状態を確認できませんでした (${response.status})。`);
+    }
+    const data = await response.json();
+    if (data.detail === "invalid" || data.detail === "not") return loginAgain();
+    if (data.detail !== "expire") throw new Error("認証エラーを確認できませんでした。");
 
-    // Access tokenに問題がない場合
-    if(response.ok) {
+    async function refresh() {
+        // 別のログインで書き換えられていたら元の要求を継続しない。
+        if (sessionStorage.getItem("access_token") !== token) {
+            location.reload();
+            return false;
+        }
+        const renewed = await fetch("https://api.moonlog.dev/auth/refresh", {
+            method: "POST", credentials: "include", cache: "no-store",
+            headers: {Authorization: `Bearer ${token}`},
+        });
+        if (renewed.status === 401) return loginAgain();
+        if (!renewed.ok) {
+            throw new Error(`トークンを更新できませんでした (${renewed.status})。`);
+        }
+        const result = await renewed.json();
+        if (typeof result?.access_token !== "string" || !result.access_token
+            || typeof result.user_info?.user_name !== "string"
+            || !["ADMIN", "USER"].includes(result.user_info?.authority_name)) {
+            throw new Error("更新結果を確認できませんでした。再ログインしてください。");
+        }
+        if (sessionStorage.getItem("access_token") !== token) {
+            location.reload();
+            return false;
+        }
+        sessionStorage.setItem("access_token", result.access_token);
+        sessionStorage.setItem("user_info", JSON.stringify(result.user_info));
+        window.dispatchEvent(new Event("moonlog:user-info-changed"));
         return true;
     }
 
-    if (response.status !== 401) {
-        throw new Error(`認証状態を確認できませんでした (${response.status})`);
+    // Web Locks are shared by tabs of the same origin (not by www/other origins).
+    if (navigator.locks?.request) {
+        return navigator.locks.request("moonlog-auth-refresh", refresh);
     }
-
-    const data = await response.json();
-
-    if (data.detail === "expire") {
-        const response_refresh = await fetch("https://api.moonlog.dev/auth/refresh",{
-            method : "POST"
-            ,credentials: "include"
-        });
-
-        if(response_refresh.ok) {
-            const data_refresh = await response_refresh.json();
-
-            if (typeof data_refresh?.access_token !== "string" || !data_refresh.access_token) {
-                throw new Error("アクセストークンを取得できませんでした。");
-            }
-
-            sessionStorage.setItem("access_token", data_refresh.access_token);
-            sessionStorage.setItem("user_info", JSON.stringify(data_refresh.user_info));
-            window.dispatchEvent(
-                new Event("moonlog:user-info-changed")
-            );
-            return true
-        }
-
-        if (response_refresh.status !== 401) {
-            throw new Error(`トークンを更新できませんでした (${response_refresh.status})`);
-        }
-
-    } else if (data.detail !== "invalid" && data.detail !== "not") {
-        throw new Error("認証エラーを確認できませんでした。");
-    }
-
-    sessionStorage.removeItem("access_token");
-    sessionStorage.removeItem("user_info"); // 권한 정보 삭제
-
-    alert("ログインしてください。");
-    
-    location.href = "/pages/auth/login.html";
-    return false;
+    return refresh();
 }

@@ -138,3 +138,18 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.mypage .mypage-security-summary {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.mypage #mypage-mfa-status {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}

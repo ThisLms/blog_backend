@@ -1,3 +1,4 @@
+from app.repositories.mfa_repository import invalidate_authentication
 from pymysql.err import OperationalError
 
 from app.repositories.user_repository import repository_get_profile
@@ -134,6 +135,7 @@ def service_change_user_authority(data, actor_id, target_id):
                         }
 
                 update_user_authority(conn, target_id, new_id)
+                invalidate_authentication(conn, target_id)
 
                 insert_admin_activity(
                     conn,

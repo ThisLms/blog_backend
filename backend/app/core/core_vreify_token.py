@@ -1,53 +1,51 @@
 import os
+import re
+import uuid
+
 import jwt
 
-# このファイルはトークンの有効・無効などを検証するための機能のみ
-def verify_token(token : str, expected_type : str):
+def verify_token(token: str, expected_type: str, *, allow_expired=False):
+    invalid = {"flag": False, "error_code": "E003", "status": "invalid"}
     try:
-        # トークンデコーダー又は検証
         payload = jwt.decode(
-            token
-            ,os.environ["TOKEN_KEY"]
-            ,algorithms=os.environ["TOKEN_ALGORITHM"]
+            token,
+            os.environ["TOKEN_KEY"],
+            algorithms=[os.environ["TOKEN_ALGORITHM"]],
+            issuer="moonlog-api",
+            audience="moonlog-web",
+            options={
+                "require": ["sub", "type", "exp", "iat", "auth_version", "mfa_verified", "sid"],
+                "verify_exp": not allow_expired,
+            },
         )
-
-        # トークンの種類や偽造検証
-        ## トークンの種類の検証
+        sub = payload.get("sub")
         if payload.get("type") != expected_type:
-            return {
-                "error_code" : "E003"
-                ,"message" : "Invalid Token Type"
-                ,"status" : "invalid"
-                ,"flag" : False
-            }
-
+            return invalid
+        if not isinstance(sub, str) or not re.fullmatch(r"[1-9][0-9]*", sub):
+            return invalid
+        user_id = int(sub)
+        version = payload.get("auth_version")
+        verified = payload.get("mfa_verified")
+        if not 1 <= user_id <= 2_147_483_647:
+            return invalid
+        if type(version) is not int or not 0 <= version <= 9_223_372_036_854_775_807:
+            return invalid
+        if type(verified) is not bool:
+            return invalid
+        if (type(payload.get("exp")) is not int or type(payload.get("iat")) is not int
+                or payload["exp"] <= payload["iat"]):
+            return invalid
+        sid = payload.get("sid")
         try:
-            user_id = int(payload["sub"])
-        except (KeyError, TypeError, ValueError):
-            return {
-                "error_code": "E003"
-                ,"status": "invalid"
-                ,"flag": False
-            }
-
+            if not isinstance(sid, str) or str(uuid.UUID(sid)) != sid:
+                return invalid
+        except ValueError:
+            return invalid
         return {
-            "message" : "verification Success"
-            ,"user_id": user_id
-            ,"flag" : True
+            "flag": True, "user_id": user_id,
+            "auth_version": version, "mfa_verified": verified, "sid": sid,
         }
-    
     except jwt.ExpiredSignatureError:
-        return {
-            "error_code" : "E003"
-            ,"message" : "Token Expire"
-            ,"status" : "expire"
-            ,"flag" : False
-        }
+        return {**invalid, "status": "expire"}
     except jwt.InvalidTokenError:
-        return {
-            "error_code" : "E003"
-            ,"message" : "Not Valid"
-            ,"status" : "invalid"
-            ,"flag" : False
-        }
-    
+        return invalid
